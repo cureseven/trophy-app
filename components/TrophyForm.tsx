@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createTrophyAction, type CreateTrophyFormState } from "@/lib/actions/trophy";
 import { CelebrationOverlay } from "@/components/CelebrationOverlay";
@@ -18,18 +18,11 @@ function todayString(): string {
 
 export function TrophyForm({ categories }: { categories: Category[] }) {
   const [state, formAction, isPending] = useActionState(createTrophyAction, initialState);
-  const [showCelebration, setShowCelebration] = useState(false);
   const [titleLength, setTitleLength] = useState(0);
   const [memoLength, setMemoLength] = useState(0);
   const router = useRouter();
 
-  useEffect(() => {
-    if (state.success) {
-      setShowCelebration(true);
-    }
-  }, [state.success]);
-
-  if (showCelebration) {
+  if (state.success) {
     return (
       <CelebrationOverlay
         onDone={() => {
