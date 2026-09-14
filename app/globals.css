@@ -1,26 +1,33 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fff8ec;
+  --background-alt: #fff1da;
+  --foreground: #4a3826;
+  --foreground-soft: #9c8768;
+  --accent: #f5a623;
+  --accent-soft: #ffd27d;
+  --accent-strong: #e8871e;
+  --card: #ffffff;
+  --border: #f0e0c4;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-alt: var(--background-alt);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-foreground-soft: var(--foreground-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-strong: var(--accent-strong);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --font-sans: var(--font-rounded);
 }
 
 body {
-  background: var(--background);
+  background: linear-gradient(180deg, var(--background) 0%, var(--background-alt) 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-rounded), "Hiragino Maru Gothic ProN", sans-serif;
+  min-height: 100vh;
 }
