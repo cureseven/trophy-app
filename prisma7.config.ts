@@ -8,7 +8,9 @@ export default defineConfig({
   migrations: {
     path: "prisma/migrations",
   },
+  // マイグレーションコマンド(migrate/db push等)はプーラーを経由しない直接接続を使う。
+  // アプリ実行時のクエリは lib/prisma.ts 側で DATABASE_URL (プーラー経由) を使う。
   datasource: {
-    url: process.env["DATABASE_URL"],
+    url: process.env["DIRECT_URL"] ?? process.env["DATABASE_URL"],
   },
 });
