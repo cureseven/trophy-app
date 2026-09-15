@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { trophySchema } from "@/lib/validations";
@@ -14,16 +15,19 @@ async function requireUserId(): Promise<string> {
   return userId;
 }
 
-export type CreateTrophyFormState = {
+export type SaveTrophyFormState = {
   error?: string;
   success?: boolean;
 };
 
-export async function createTrophyAction(
-  _prevState: CreateTrophyFormState,
+export async function saveTrophyAction(
+  _prevState: SaveTrophyFormState,
   formData: FormData,
-): Promise<CreateTrophyFormState> {
+): Promise<SaveTrophyFormState> {
   const userId = await requireUserId();
+
+  const id = formData.get("id");
+  const trophyId = typeof id === "string" && id.length > 0 ? id : null;
 
   const parsed = trophySchema.safeParse({
     title: formData.get("title"),
@@ -50,20 +54,44 @@ export async function createTrophyAction(
     resolvedCategoryId = category.id;
   }
 
-  await prisma.trophy.create({
-    data: {
-      userId,
-      title,
-      memo: memo && memo.length > 0 ? memo : null,
-      achievedAt: new Date(achievedAt),
-      categoryId: resolvedCategoryId,
-    },
-  });
+  const data = {
+    title,
+    memo: memo && memo.length > 0 ? memo : null,
+    achievedAt: new Date(achievedAt),
+    categoryId: resolvedCategoryId,
+  };
+
+  if (trophyId) {
+    const existing = await prisma.trophy.findUnique({ where: { id: trophyId } });
+    if (!existing || existing.userId !== userId) {
+      return { error: "トロフィーが見つかりません" };
+    }
+    await prisma.trophy.update({ where: { id: trophyId }, data });
+    revalidatePath("/");
+    revalidatePath("/trophies");
+    redirect("/trophies");
+  }
+
+  await prisma.trophy.create({ data: { ...data, userId } });
 
   revalidatePath("/");
   revalidatePath("/trophies");
 
   return { success: true };
+}
+
+export async function deleteTrophyAction(trophyId: string): Promise<void> {
+  const userId = await requireUserId();
+
+  const existing = await prisma.trophy.findUnique({ where: { id: trophyId } });
+  if (!existing || existing.userId !== userId) {
+    throw new Error("トロフィーが見つかりません");
+  }
+
+  await prisma.trophy.delete({ where: { id: trophyId } });
+
+  revalidatePath("/");
+  revalidatePath("/trophies");
 }
 
 export async function getTrophyCount(): Promise<number> {
@@ -96,4 +124,13 @@ export async function getTrophies(categoryId?: string) {
     orderBy: { achievedAt: "desc" },
     include: { category: true },
   });
+}
+
+export async function getTrophyById(trophyId: string) {
+  const userId = await requireUserId();
+  const trophy = await prisma.trophy.findUnique({ where: { id: trophyId } });
+  if (!trophy || trophy.userId !== userId) {
+    return null;
+  }
+  return trophy;
 }

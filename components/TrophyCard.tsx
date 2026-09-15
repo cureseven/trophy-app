@@ -11,7 +11,7 @@ function formatDate(date: Date): string {
 
 export function TrophyCard({ trophy }: { trophy: TrophyCardData }) {
   return (
-    <div className="bg-card rounded-2xl p-4 shadow-sm border border-border flex flex-col items-center text-center gap-2">
+    <div className="bg-card rounded-2xl p-4 shadow-sm border border-border flex flex-col items-center text-center gap-2 transition-shadow hover:shadow-md">
       <div className="text-3xl">🏆</div>
       <p className="font-bold text-foreground text-sm leading-snug break-words w-full">
         {trophy.title}
