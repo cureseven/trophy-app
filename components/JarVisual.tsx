@@ -1,6 +1,8 @@
 "use client";
 
+import { useId } from "react";
 import { motion } from "framer-motion";
+import { TrophyMascotGraphic } from "@/components/TrophyMascot";
 
 type JarVisualProps = {
   count: number;
@@ -10,15 +12,8 @@ type JarVisualProps = {
 
 const JAR_CAPACITY = 30;
 
-const BEAKER_PATH =
-  "M52 44 L66 248 Q68 258 78 258 L142 258 Q152 258 154 248 L165 50 L176 38 L160 44 L148 40 Z";
-
-const TICK_MARKS = [
-  { x1: 56.5, y: 110, x2: 68.5 },
-  { x1: 59.3, y: 150, x2: 71.3 },
-  { x1: 62, y: 190, x2: 74 },
-  { x1: 64.8, y: 230, x2: 76.8 },
-];
+const JAR_PATH =
+  "M70 38 L70 60 Q70 75 50 82 L44 245 Q44 262 60 262 L160 262 Q176 262 176 245 L170 82 Q150 75 150 60 L150 38 Z";
 
 function pseudoRandom(seed: number): number {
   const x = Math.sin(seed * 999) * 10000;
@@ -26,16 +21,18 @@ function pseudoRandom(seed: number): number {
 }
 
 export function JarVisual({ count, size = "large", maxVisible = JAR_CAPACITY }: JarVisualProps) {
+  const uid = useId();
   const isLarge = size === "large";
   const width = isLarge ? 220 : 120;
   const height = isLarge ? 280 : 150;
   const visibleCount = Math.min(count, maxVisible);
   const overflow = count - visibleCount;
+  const trophySize = isLarge ? 20 : 13;
 
-  const innerLeft = 68;
-  const innerRight = 132;
+  const innerLeft = 56;
+  const innerRight = 164;
   const innerBottom = 250;
-  const innerTop = 100;
+  const innerTop = 92;
   const perRow = 6;
 
   const trophies = Array.from({ length: visibleCount }, (_, i) => {
@@ -52,60 +49,56 @@ export function JarVisual({ count, size = "large", maxVisible = JAR_CAPACITY }: 
   return (
     <div className="relative inline-block" style={{ width, height }}>
       <svg viewBox="0 0 220 280" width={width} height={height} className="overflow-visible">
-        {/* ビーカー本体(ガラス) */}
+        {/* 蓋(ネジ蓋) */}
+        <rect x="66" y="10" width="88" height="16" rx="3" fill="var(--accent-strong)" />
+        <rect x="62" y="24" width="96" height="16" rx="3" fill="var(--accent)" />
+        <line x1="62" y1="30" x2="158" y2="30" stroke="rgba(0,0,0,0.08)" strokeWidth="1.5" />
+        <line x1="62" y1="35" x2="158" y2="35" stroke="rgba(0,0,0,0.08)" strokeWidth="1.5" />
+
+        {/* ジャム瓶本体(ガラス) */}
         <path
-          d={BEAKER_PATH}
+          d={JAR_PATH}
           fill="rgba(255,255,255,0.4)"
-          stroke="rgba(150,165,175,0.6)"
+          stroke="rgba(180,190,195,0.55)"
           strokeWidth="3"
           strokeLinejoin="round"
         />
 
         {/* ハイライト */}
         <path
-          d="M60 54 L70 240"
+          d="M56 90 L50 235"
           stroke="rgba(255,255,255,0.85)"
           strokeWidth="6"
           strokeLinecap="round"
         />
 
-        {/* 目盛り */}
-        {TICK_MARKS.map((t) => (
-          <line
-            key={t.y}
-            x1={t.x1}
-            y1={t.y}
-            x2={t.x2}
-            y2={t.y}
-            stroke="rgba(150,165,175,0.6)"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-        ))}
-
-        <clipPath id={`jar-clip-${size}`}>
-          <path d={BEAKER_PATH} />
+        <clipPath id={`jar-clip-${uid}`}>
+          <path d={JAR_PATH} />
         </clipPath>
 
-        <g clipPath={`url(#jar-clip-${size})`}>
+        <g clipPath={`url(#jar-clip-${uid})`}>
           {trophies.map((t, idx) => (
-            <motion.text
+            <motion.svg
               key={t.key}
-              x={t.x}
-              fontSize={isLarge ? 22 : 14}
-              textAnchor="middle"
-              initial={{ opacity: 0, y: t.y - 60, rotate: 0 }}
-              animate={{ opacity: 1, y: t.y, rotate: t.rotate }}
+              x={t.x - trophySize / 2}
+              width={trophySize}
+              height={trophySize}
+              viewBox="0 0 100 100"
+              initial={{ y: t.y - 60 - trophySize / 2, opacity: 0 }}
+              animate={{ y: t.y - trophySize / 2, opacity: 1, rotate: t.rotate }}
               transition={{
                 delay: Math.min(idx * 0.03, 0.9),
                 type: "spring",
                 stiffness: 260,
                 damping: 16,
               }}
-              style={{ transformOrigin: `${t.x}px ${t.y}px` }}
+              style={{ transformOrigin: `${trophySize / 2}px ${trophySize / 2}px` }}
             >
-              🏆
-            </motion.text>
+              <TrophyMascotGraphic
+                cupGradientId={`jar-cup-${uid}-${idx}`}
+                handleGradientId={`jar-handle-${uid}-${idx}`}
+              />
+            </motion.svg>
           ))}
         </g>
       </svg>
