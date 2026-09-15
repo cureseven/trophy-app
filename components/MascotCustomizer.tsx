@@ -21,19 +21,25 @@ type MascotCustomizerProps = {
 export function MascotCustomizer({ initialColor, initialExpression }: MascotCustomizerProps) {
   const [color, setColor] = useState(initialColor);
   const [expression, setExpression] = useState(initialExpression);
-  const [, startTransition] = useTransition();
+  const [savedColor, setSavedColor] = useState(initialColor);
+  const [savedExpression, setSavedExpression] = useState(initialExpression);
+  const [isPending, startTransition] = useTransition();
 
-  function updateColor(next: MascotColorKey) {
+  const isDirty = color !== savedColor || expression !== savedExpression;
+
+  function selectColor(next: MascotColorKey) {
     setColor(next);
-    startTransition(async () => {
-      await updateMascotAction(next, expression);
-    });
   }
 
-  function updateExpression(next: MascotExpressionKey) {
+  function selectExpression(next: MascotExpressionKey) {
     setExpression(next);
+  }
+
+  function handleSave() {
     startTransition(async () => {
-      await updateMascotAction(color, next);
+      await updateMascotAction(color, expression);
+      setSavedColor(color);
+      setSavedExpression(expression);
     });
   }
 
@@ -51,7 +57,7 @@ export function MascotCustomizer({ initialColor, initialExpression }: MascotCust
             <button
               key={key}
               type="button"
-              onClick={() => updateColor(key)}
+              onClick={() => selectColor(key)}
               aria-pressed={color === key}
               className={`flex flex-col items-center gap-1 rounded-2xl p-2 border-2 transition-colors ${
                 color === key ? "border-accent bg-card" : "border-transparent"
@@ -71,7 +77,7 @@ export function MascotCustomizer({ initialColor, initialExpression }: MascotCust
             <button
               key={key}
               type="button"
-              onClick={() => updateExpression(key)}
+              onClick={() => selectExpression(key)}
               aria-pressed={expression === key}
               className={`flex flex-col items-center gap-1 rounded-2xl p-2 border-2 transition-colors ${
                 expression === key ? "border-accent bg-card" : "border-transparent"
@@ -83,6 +89,17 @@ export function MascotCustomizer({ initialColor, initialExpression }: MascotCust
           ))}
         </div>
       </div>
+
+      {!isDirty && <p className="text-sm text-accent-strong font-medium text-center">保存済みです</p>}
+
+      <button
+        type="button"
+        onClick={handleSave}
+        disabled={isPending || !isDirty}
+        className="w-full rounded-full bg-accent hover:bg-accent-strong transition-colors text-white font-bold py-3 shadow-md disabled:opacity-60"
+      >
+        {isPending ? "保存中..." : "保存する"}
+      </button>
     </div>
   );
 }
