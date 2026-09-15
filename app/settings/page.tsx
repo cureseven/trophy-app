@@ -1,10 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { ChevronRight } from "lucide-react";
 import { auth } from "@/auth";
-import { getTrophies } from "@/lib/actions/trophy";
 import { getFollowCounts } from "@/lib/actions/follow";
-import { PasswordChangeForm } from "@/components/PasswordChangeForm";
-import { TrophyVisibilityToggle } from "@/components/TrophyVisibilityToggle";
 
 export default async function SettingsPage() {
   const session = await auth();
@@ -15,7 +13,7 @@ export default async function SettingsPage() {
     redirect("/login");
   }
 
-  const [trophies, counts] = await Promise.all([getTrophies(), getFollowCounts(userId)]);
+  const counts = await getFollowCounts(userId);
 
   return (
     <main className="flex-1 w-full max-w-2xl mx-auto px-4 py-8 pb-24 space-y-8">
@@ -36,27 +34,13 @@ export default async function SettingsPage() {
       </section>
 
       <section>
-        <h2 className="text-lg font-bold text-foreground mb-3">パスワード変更</h2>
-        <PasswordChangeForm />
-      </section>
-
-      <section>
-        <h2 className="text-lg font-bold text-foreground mb-3">トロフィーの公開設定</h2>
-        {trophies.length === 0 ? (
-          <p className="text-sm text-foreground-soft">まだトロフィーがありません</p>
-        ) : (
-          <div className="space-y-2">
-            {trophies.map((t) => (
-              <div
-                key={t.id}
-                className="flex items-center justify-between bg-card rounded-2xl p-4 border border-border gap-4"
-              >
-                <span className="text-sm font-medium text-foreground truncate">{t.title}</span>
-                <TrophyVisibilityToggle trophyId={t.id} initialIsPublic={t.isPublic} />
-              </div>
-            ))}
-          </div>
-        )}
+        <Link
+          href="/settings/password"
+          className="flex items-center justify-between bg-card rounded-2xl p-4 border border-border hover:bg-background transition-colors"
+        >
+          <span className="font-bold text-foreground">パスワード変更</span>
+          <ChevronRight size={18} className="text-foreground-soft" />
+        </Link>
       </section>
     </main>
   );
