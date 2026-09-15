@@ -1,22 +1,15 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useActionState } from "react";
 import Link from "next/link";
 import { signUpAction, type SignUpFormState } from "@/lib/actions/auth";
 import { TrophyMascot } from "@/components/TrophyMascot";
+import { submitOnEnter } from "@/lib/submit-on-enter";
 
 const initialState: SignUpFormState = {};
 
 export function SignupForm() {
   const [state, formAction, isPending] = useActionState(signUpAction, initialState);
-  const router = useRouter();
-
-  useEffect(() => {
-    if (state.success) {
-      router.push("/login?registered=1");
-    }
-  }, [state.success, router]);
 
   return (
     <form
@@ -38,6 +31,7 @@ export function SignupForm() {
           name="username"
           required
           maxLength={30}
+          onKeyDown={submitOnEnter}
           className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
         />
       </div>
@@ -51,6 +45,7 @@ export function SignupForm() {
           name="email"
           type="email"
           required
+          onKeyDown={submitOnEnter}
           className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
         />
       </div>
@@ -65,6 +60,7 @@ export function SignupForm() {
           type="password"
           required
           minLength={8}
+          onKeyDown={submitOnEnter}
           className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
         />
         <p className="text-xs text-foreground-soft mt-1">8文字以上</p>

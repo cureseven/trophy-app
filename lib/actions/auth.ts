@@ -1,12 +1,13 @@
 "use server";
 
 import bcrypt from "bcryptjs";
+import { AuthError } from "next-auth";
 import { prisma } from "@/lib/prisma";
 import { signUpSchema } from "@/lib/validations";
+import { signIn } from "@/auth";
 
 export type SignUpFormState = {
   error?: string;
-  success?: boolean;
 };
 
 export async function signUpAction(
@@ -38,5 +39,14 @@ export async function signUpAction(
     data: { username, email, passwordHash },
   });
 
-  return { success: true };
+  try {
+    await signIn("credentials", { email, password, redirectTo: "/" });
+  } catch (error) {
+    if (error instanceof AuthError) {
+      return { error: "登録は完了しましたが、自動ログインに失敗しました。ログインし直してください。" };
+    }
+    throw error;
+  }
+
+  return {};
 }
