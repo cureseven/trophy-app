@@ -126,6 +126,20 @@ export async function getTrophies(categoryId?: string) {
   });
 }
 
+export async function toggleTrophyVisibilityAction(trophyId: string, isPublic: boolean): Promise<void> {
+  const userId = await requireUserId();
+
+  const existing = await prisma.trophy.findUnique({ where: { id: trophyId } });
+  if (!existing || existing.userId !== userId) {
+    throw new Error("トロフィーが見つかりません");
+  }
+
+  await prisma.trophy.update({ where: { id: trophyId }, data: { isPublic } });
+
+  revalidatePath("/settings");
+  revalidatePath("/[username]", "page");
+}
+
 export async function getTrophyById(trophyId: string) {
   const userId = await requireUserId();
   const trophy = await prisma.trophy.findUnique({ where: { id: trophyId } });
