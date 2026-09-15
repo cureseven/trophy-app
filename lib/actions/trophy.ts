@@ -67,7 +67,9 @@ export async function saveTrophyAction(
     if (!existing || existing.userId !== userId) {
       return { error: "トロフィーが見つかりません" };
     }
-    await prisma.trophy.update({ where: { id: trophyId }, data });
+    // 贈られたトロフィーはタイトルを変更させない(カテゴリ・メモ・日付のみ編集可)
+    const updateData = existing.givenByUserId ? { ...data, title: existing.title } : data;
+    await prisma.trophy.update({ where: { id: trophyId }, data: updateData });
     revalidatePath("/");
     revalidatePath("/trophies");
     redirect("/trophies");
@@ -151,7 +153,10 @@ export async function toggleTrophyVisibilityAction(trophyId: string, isPublic: b
 
 export async function getTrophyById(trophyId: string) {
   const userId = await requireUserId();
-  const trophy = await prisma.trophy.findUnique({ where: { id: trophyId } });
+  const trophy = await prisma.trophy.findUnique({
+    where: { id: trophyId },
+    include: { givenBy: { select: { username: true } } },
+  });
   if (!trophy || trophy.userId !== userId) {
     return null;
   }

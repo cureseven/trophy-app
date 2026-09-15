@@ -13,6 +13,7 @@ type TrophyEditData = {
   memo: string | null;
   achievedAt: Date;
   categoryId: string | null;
+  givenByUsername?: string | null;
 };
 
 const initialState: SaveTrophyFormState = {};
@@ -58,6 +59,12 @@ export function TrophyForm({
     >
       {trophy && <input type="hidden" name="id" value={trophy.id} />}
 
+      {trophy?.givenByUsername && (
+        <p className="text-sm text-accent-strong bg-accent-soft/30 rounded-lg px-3 py-2">
+          {trophy.givenByUsername} さんからもらったトロフィーです
+        </p>
+      )}
+
       <div>
         <label className="block text-sm font-bold text-foreground mb-1" htmlFor="title">
           達成したこと
@@ -67,10 +74,13 @@ export function TrophyForm({
           name="title"
           maxLength={40}
           required
+          readOnly={Boolean(trophy?.givenByUsername)}
           defaultValue={trophy?.title}
           onChange={(e) => setTitleLength(e.target.value.length)}
           placeholder="例: 5km完走した！"
-          className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
+          className={`w-full rounded-xl border border-border px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-accent ${
+            trophy?.givenByUsername ? "bg-border/40 cursor-not-allowed" : "bg-background"
+          }`}
         />
         <p className="text-xs text-foreground-soft text-right mt-1">{titleLength}/40</p>
       </div>
