@@ -4,10 +4,11 @@ import { useActionState } from "react";
 import Link from "next/link";
 import { loginAction, type LoginFormState } from "@/lib/actions/login";
 import { TrophyMascot } from "@/components/TrophyMascot";
+import { submitOnEnter } from "@/lib/submit-on-enter";
 
 const initialState: LoginFormState = {};
 
-export function LoginForm({ justRegistered }: { justRegistered: boolean }) {
+export function LoginForm() {
   const [state, formAction, isPending] = useActionState(loginAction, initialState);
 
   return (
@@ -21,12 +22,6 @@ export function LoginForm({ justRegistered }: { justRegistered: boolean }) {
         <p className="text-sm text-foreground-soft">ログインして続きを見よう</p>
       </div>
 
-      {justRegistered && (
-        <p className="text-sm text-accent-strong bg-accent-soft/30 rounded-lg px-3 py-2 text-center font-medium">
-          登録が完了しました。ログインしてください。
-        </p>
-      )}
-
       <div>
         <label className="block text-sm font-bold text-foreground mb-1" htmlFor="email">
           メールアドレス
@@ -36,6 +31,7 @@ export function LoginForm({ justRegistered }: { justRegistered: boolean }) {
           name="email"
           type="email"
           required
+          onKeyDown={submitOnEnter}
           className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
         />
       </div>
@@ -49,6 +45,7 @@ export function LoginForm({ justRegistered }: { justRegistered: boolean }) {
           name="password"
           type="password"
           required
+          onKeyDown={submitOnEnter}
           className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
         />
       </div>
