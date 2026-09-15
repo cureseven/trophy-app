@@ -21,7 +21,9 @@ export function HomeView({ username, totalCount, categories }: HomeViewProps) {
   return (
     <div className="flex flex-col items-center w-full max-w-2xl mx-auto px-4 pb-24 pt-8 gap-8">
       <header className="w-full flex items-center justify-between">
-        <p className="font-bold text-lg text-foreground">{username}</p>
+        <Link href="/settings" className="font-bold text-lg text-foreground hover:text-accent-strong">
+          {username}
+        </Link>
         <form action={logoutAction}>
           <button
             type="submit"

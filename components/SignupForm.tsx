@@ -23,13 +23,14 @@ export function SignupForm() {
 
       <div>
         <label className="block text-sm font-bold text-foreground mb-1" htmlFor="username">
-          ユーザー名
+          ユーザーID
         </label>
         <input
           id="username"
           name="username"
           required
           maxLength={30}
+          placeholder="半角英数字・.・_"
           onKeyDown={submitOnEnter}
           className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
         />

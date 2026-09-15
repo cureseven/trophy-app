@@ -1,0 +1,18 @@
+import Link from "next/link";
+import { FollowButton } from "@/components/FollowButton";
+import type { FollowListEntry } from "@/lib/actions/follow";
+
+export function FollowListItem({ entry, currentUserId }: { entry: FollowListEntry; currentUserId?: string }) {
+  const isSelf = entry.id === currentUserId;
+
+  return (
+    <div className="flex items-center justify-between bg-card rounded-2xl p-4 border border-border">
+      <Link href={`/${entry.username}`} className="font-bold text-foreground hover:text-accent-strong">
+        {entry.username}
+      </Link>
+      {!isSelf && currentUserId && (
+        <FollowButton targetUserId={entry.id} initialIsFollowing={entry.isFollowedByMe} />
+      )}
+    </div>
+  );
+}

@@ -30,7 +30,7 @@ export async function signUpAction(
     where: { OR: [{ email }, { username }] },
   });
   if (existing) {
-    return { error: "このメールアドレスまたはユーザー名はすでに使われています" };
+    return { error: "このメールアドレスまたはユーザーIDはすでに使われています" };
   }
 
   const passwordHash = await bcrypt.hash(password, 10);

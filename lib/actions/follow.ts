@@ -1,0 +1,121 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { auth } from "@/auth";
+import { prisma } from "@/lib/prisma";
+
+async function requireUserId(): Promise<string> {
+  const session = await auth();
+  const userId = session?.user?.id;
+  if (!userId) {
+    throw new Error("ログインが必要です");
+  }
+  return userId;
+}
+
+export async function followAction(targetUserId: string): Promise<void> {
+  const userId = await requireUserId();
+  if (userId === targetUserId) {
+    throw new Error("自分自身はフォローできません");
+  }
+
+  await prisma.follow.upsert({
+    where: { followerId_followingId: { followerId: userId, followingId: targetUserId } },
+    update: {},
+    create: { followerId: userId, followingId: targetUserId },
+  });
+
+  revalidatePath("/[username]", "page");
+  revalidatePath("/settings");
+}
+
+export async function unfollowAction(targetUserId: string): Promise<void> {
+  const userId = await requireUserId();
+
+  await prisma.follow.deleteMany({
+    where: { followerId: userId, followingId: targetUserId },
+  });
+
+  revalidatePath("/[username]", "page");
+  revalidatePath("/settings");
+}
+
+export async function getFollowCounts(userId: string): Promise<{ followers: number; following: number }> {
+  const [followers, following] = await Promise.all([
+    prisma.follow.count({ where: { followingId: userId } }),
+    prisma.follow.count({ where: { followerId: userId } }),
+  ]);
+  return { followers, following };
+}
+
+export async function isFollowing(targetUserId: string): Promise<boolean> {
+  const session = await auth();
+  const userId = session?.user?.id;
+  if (!userId || userId === targetUserId) {
+    return false;
+  }
+  const follow = await prisma.follow.findUnique({
+    where: { followerId_followingId: { followerId: userId, followingId: targetUserId } },
+  });
+  return Boolean(follow);
+}
+
+export type FollowListEntry = {
+  id: string;
+  username: string;
+  isFollowedByMe: boolean;
+};
+
+export async function getFollowers(userId: string): Promise<FollowListEntry[]> {
+  const currentUserId = (await auth())?.user?.id;
+
+  const rows = await prisma.follow.findMany({
+    where: { followingId: userId },
+    orderBy: { createdAt: "desc" },
+    include: { follower: { select: { id: true, username: true } } },
+  });
+
+  const myFollowingIds = currentUserId
+    ? new Set(
+        (
+          await prisma.follow.findMany({
+            where: { followerId: currentUserId },
+            select: { followingId: true },
+          })
+        ).map((f) => f.followingId),
+      )
+    : new Set<string>();
+
+  return rows.map((r) => ({
+    id: r.follower.id,
+    username: r.follower.username,
+    isFollowedByMe: myFollowingIds.has(r.follower.id),
+  }));
+}
+
+export async function getFollowing(userId: string): Promise<FollowListEntry[]> {
+  const currentUserId = (await auth())?.user?.id;
+
+  const rows = await prisma.follow.findMany({
+    where: { followerId: userId },
+    orderBy: { createdAt: "desc" },
+    include: { following: { select: { id: true, username: true } } },
+  });
+
+  const myFollowingIds = currentUserId
+    ? new Set(
+        (
+          await prisma.follow.findMany({
+            where: { followerId: currentUserId },
+            select: { followingId: true },
+          })
+        ).map((f) => f.followingId),
+      )
+    : new Set<string>();
+
+  return rows.map((r) => ({
+    id: r.following.id,
+    username: r.following.username,
+    isFollowedByMe: myFollowingIds.has(r.following.id),
+  }));
+}
