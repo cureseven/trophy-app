@@ -115,13 +115,15 @@ export async function getCategoriesWithCounts() {
   const categories = await prisma.category.findMany({
     where: { userId },
     orderBy: { createdAt: "asc" },
-    include: { _count: { select: { trophies: true } } },
+    include: {
+      trophies: { select: { mascotColor: true, mascotExpression: true } },
+    },
   });
   return categories.map((c) => ({
     id: c.id,
     name: c.name,
     colorHex: c.colorHex,
-    count: c._count.trophies,
+    trophies: c.trophies,
   }));
 }
 

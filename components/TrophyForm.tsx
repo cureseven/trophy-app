@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { saveTrophyAction, type SaveTrophyFormState } from "@/lib/actions/trophy";
 import { CelebrationOverlay } from "@/components/CelebrationOverlay";
 import type { MascotColorKey, MascotExpressionKey } from "@/lib/mascot-presets";
@@ -68,7 +69,10 @@ export function TrophyForm({
 
       {trophy?.givenByUsername && (
         <p className="text-sm text-accent-strong bg-accent-soft/30 rounded-lg px-3 py-2">
-          {trophy.givenByUsername} さんからもらったトロフィーです
+          <Link href={`/${trophy.givenByUsername}`} className="font-bold hover:underline">
+            {trophy.givenByUsername}
+          </Link>{" "}
+          さんからもらったトロフィーです
         </p>
       )}
 

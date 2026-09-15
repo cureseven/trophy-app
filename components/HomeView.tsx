@@ -3,30 +3,25 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Plus } from "lucide-react";
-import { JarVisual } from "@/components/JarVisual";
+import { JarVisual, type JarTrophyData } from "@/components/JarVisual";
 import { CategoryJarGrid } from "@/components/CategoryJarGrid";
-import type { MascotColorKey, MascotExpressionKey } from "@/lib/mascot-presets";
 
-type CategoryData = { id: string; name: string; count: number };
+type CategoryData = { id: string; name: string; trophies: JarTrophyData[] };
 
 type HomeViewProps = {
   username: string;
-  totalCount: number;
+  trophies: JarTrophyData[];
   categories: CategoryData[];
   followerCount: number;
   followingCount: number;
-  mascotColor: MascotColorKey;
-  mascotExpression: MascotExpressionKey;
 };
 
 export function HomeView({
   username,
-  totalCount,
+  trophies,
   categories,
   followerCount,
   followingCount,
-  mascotColor,
-  mascotExpression,
 }: HomeViewProps) {
   const [view, setView] = useState<"all" | "category">("all");
 
@@ -68,26 +63,17 @@ export function HomeView({
       {view === "all" ? (
         <Link href="/trophies" className="flex flex-col items-center gap-3 group">
           <div className="transition-transform group-hover:scale-105">
-            <JarVisual
-              count={totalCount}
-              size="large"
-              mascotColor={mascotColor}
-              mascotExpression={mascotExpression}
-            />
+            <JarVisual trophies={trophies} size="large" />
           </div>
           <p className="text-3xl font-extrabold text-foreground">
-            {totalCount}
+            {trophies.length}
             <span className="text-base font-bold text-foreground-soft ml-1">個</span>
           </p>
           <p className="text-sm text-foreground-soft">タップして一覧を見る</p>
         </Link>
       ) : (
         <div className="w-full">
-          <CategoryJarGrid
-            categories={categories}
-            mascotColor={mascotColor}
-            mascotExpression={mascotExpression}
-          />
+          <CategoryJarGrid categories={categories} />
         </div>
       )}
 

@@ -3,19 +3,17 @@
 import { useId } from "react";
 import { motion } from "framer-motion";
 import { TrophyMascotGraphic } from "@/components/TrophyMascot";
-import {
-  DEFAULT_MASCOT_COLOR,
-  DEFAULT_MASCOT_EXPRESSION,
-  type MascotColorKey,
-  type MascotExpressionKey,
-} from "@/lib/mascot-presets";
+import { toMascotColorKey, toMascotExpressionKey } from "@/lib/mascot-presets";
+
+export type JarTrophyData = {
+  mascotColor: string;
+  mascotExpression: string;
+};
 
 type JarVisualProps = {
-  count: number;
+  trophies: JarTrophyData[];
   size?: "large" | "small";
   maxVisible?: number;
-  mascotColor?: MascotColorKey;
-  mascotExpression?: MascotExpressionKey;
 };
 
 const JAR_CAPACITY = 30;
@@ -28,36 +26,32 @@ function pseudoRandom(seed: number): number {
   return x - Math.floor(x);
 }
 
-export function JarVisual({
-  count,
-  size = "large",
-  maxVisible = JAR_CAPACITY,
-  mascotColor = DEFAULT_MASCOT_COLOR,
-  mascotExpression = DEFAULT_MASCOT_EXPRESSION,
-}: JarVisualProps) {
+export function JarVisual({ trophies, size = "large", maxVisible = JAR_CAPACITY }: JarVisualProps) {
   const uid = useId();
   const isLarge = size === "large";
   const width = isLarge ? 220 : 120;
   const height = isLarge ? 280 : 150;
-  const visibleCount = Math.min(count, maxVisible);
-  const overflow = count - visibleCount;
-  const trophySize = isLarge ? 20 : 13;
+  const count = trophies.length;
+  const visibleTrophies = trophies.slice(0, Math.min(count, maxVisible));
+  const overflow = count - visibleTrophies.length;
+  const trophySize = isLarge ? 40 : 26;
 
   const innerLeft = 56;
   const innerRight = 164;
   const innerBottom = 250;
   const innerTop = 92;
-  const perRow = 6;
+  const perRow = 4;
 
-  const trophies = Array.from({ length: visibleCount }, (_, i) => {
+  const positions = visibleTrophies.map((_, i) => {
     const jitterX = pseudoRandom(i + 1);
     const jitterY = pseudoRandom(i + 50);
     const layer = Math.floor(i / perRow);
     const posInLayer = i % perRow;
-    const x = innerLeft + ((posInLayer + 0.5) / perRow) * (innerRight - innerLeft) + (jitterX - 0.5) * 10;
-    const y = Math.max(innerBottom - layer * 22 - jitterY * 8, innerTop);
-    const rotate = (pseudoRandom(i + 100) - 0.5) * 26;
-    return { x, y, rotate, key: i };
+    const x =
+      innerLeft + ((posInLayer + 0.5) / perRow) * (innerRight - innerLeft) + (jitterX - 0.5) * 12;
+    const y = Math.max(innerBottom - layer * 18 - jitterY * 10, innerTop);
+    const rotate = (pseudoRandom(i + 100) - 0.5) * 30;
+    return { x, y, rotate };
   });
 
   return (
@@ -91,31 +85,34 @@ export function JarVisual({
         </clipPath>
 
         <g clipPath={`url(#jar-clip-${uid})`}>
-          {trophies.map((t, idx) => (
-            <motion.svg
-              key={t.key}
-              x={t.x - trophySize / 2}
-              width={trophySize}
-              height={trophySize}
-              viewBox="0 0 100 100"
-              initial={{ y: t.y - 60 - trophySize / 2, opacity: 0 }}
-              animate={{ y: t.y - trophySize / 2, opacity: 1, rotate: t.rotate }}
-              transition={{
-                delay: Math.min(idx * 0.03, 0.9),
-                type: "spring",
-                stiffness: 260,
-                damping: 16,
-              }}
-              style={{ transformOrigin: `${trophySize / 2}px ${trophySize / 2}px` }}
-            >
-              <TrophyMascotGraphic
-                cupGradientId={`jar-cup-${uid}-${idx}`}
-                handleGradientId={`jar-handle-${uid}-${idx}`}
-                color={mascotColor}
-                expression={mascotExpression}
-              />
-            </motion.svg>
-          ))}
+          {visibleTrophies.map((trophy, idx) => {
+            const pos = positions[idx];
+            return (
+              <motion.svg
+                key={idx}
+                x={pos.x - trophySize / 2}
+                width={trophySize}
+                height={trophySize}
+                viewBox="0 0 100 100"
+                initial={{ y: pos.y - 60 - trophySize / 2, opacity: 0 }}
+                animate={{ y: pos.y - trophySize / 2, opacity: 1, rotate: pos.rotate }}
+                transition={{
+                  delay: Math.min(idx * 0.03, 0.9),
+                  type: "spring",
+                  stiffness: 260,
+                  damping: 16,
+                }}
+                style={{ transformOrigin: `${trophySize / 2}px ${trophySize / 2}px` }}
+              >
+                <TrophyMascotGraphic
+                  cupGradientId={`jar-cup-${uid}-${idx}`}
+                  handleGradientId={`jar-handle-${uid}-${idx}`}
+                  color={toMascotColorKey(trophy.mascotColor)}
+                  expression={toMascotExpressionKey(trophy.mascotExpression)}
+                />
+              </motion.svg>
+            );
+          })}
         </g>
       </svg>
       {overflow > 0 && (
