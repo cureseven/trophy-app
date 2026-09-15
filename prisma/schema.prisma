@@ -20,10 +20,11 @@ model User {
   mascotColor      String @default("gold")
   mascotExpression String @default("happy")
 
-  categories Category[]
-  trophies   Trophy[]
-  following  Follow[]   @relation("Following")
-  followers  Follow[]   @relation("Followers")
+  categories    Category[]
+  trophies      Trophy[]
+  givenTrophies Trophy[]   @relation("GivenTrophies")
+  following     Follow[]   @relation("Following")
+  followers     Follow[]   @relation("Followers")
 }
 
 model Follow {
@@ -70,6 +71,9 @@ model Trophy {
 
   categoryId String?
   category   Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  givenByUserId String?
+  givenBy       User?   @relation("GivenTrophies", fields: [givenByUserId], references: [id], onDelete: SetNull)
 
   @@index([userId])
   @@index([userId, categoryId])

@@ -29,7 +29,10 @@ export default async function EditTrophyPage({
         <ArrowLeft size={16} /> 一覧に戻る
       </Link>
       <h1 className="text-2xl font-extrabold text-foreground mb-6">トロフィーを編集</h1>
-      <TrophyForm categories={categories} trophy={trophy} />
+      <TrophyForm
+        categories={categories}
+        trophy={{ ...trophy, givenByUsername: trophy.givenBy?.username ?? null }}
+      />
       <div className="mt-4">
         <DeleteTrophyButton trophyId={trophy.id} />
       </div>

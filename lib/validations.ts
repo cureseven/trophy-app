@@ -41,6 +41,11 @@ export const trophySchema = z.object({
   newCategoryName: z.string().trim().max(20, "20文字以内で入力してください").optional().or(z.literal("")),
 });
 
+export const giveTrophySchema = z.object({
+  title: z.string().trim().min(1, "タイトルを入力してください").max(40, "40文字以内で入力してください"),
+  memo: z.string().trim().max(200, "200文字以内で入力してください").optional().or(z.literal("")),
+});
+
 export const changePasswordSchema = z
   .object({
     currentPassword: z.string().min(1, "現在のパスワードを入力してください"),
@@ -55,4 +60,5 @@ export const changePasswordSchema = z
 export type SignUpInput = z.infer<typeof signUpSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type TrophyInput = z.infer<typeof trophySchema>;
+export type GiveTrophyInput = z.infer<typeof giveTrophySchema>;
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;

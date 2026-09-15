@@ -44,7 +44,17 @@ export default async function UserProfilePage({
             <span>フォロー中 {counts.following}</span>
           </div>
         </div>
-        {!isSelf && <FollowButton targetUserId={profile.id} initialIsFollowing={followingAlready} />}
+        {!isSelf && (
+          <div className="flex items-center gap-2 shrink-0">
+            <Link
+              href={`/${profile.username}/gift`}
+              className="rounded-full bg-accent hover:bg-accent-strong transition-colors text-white font-bold px-4 py-2 text-sm whitespace-nowrap"
+            >
+              トロフィーをあげる
+            </Link>
+            <FollowButton targetUserId={profile.id} initialIsFollowing={followingAlready} />
+          </div>
+        )}
       </div>
 
       <Link href={`/${profile.username}/trophies`} className="flex flex-col items-center gap-3 group">
