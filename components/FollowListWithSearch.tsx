@@ -22,10 +22,6 @@ export function FollowListWithSearch({ entries, currentUserId, emptyMessage }: F
     return entries.filter((entry) => entry.username.toLowerCase().includes(q));
   }, [entries, query]);
 
-  if (entries.length === 0) {
-    return <p className="text-center text-foreground-soft py-16">{emptyMessage}</p>;
-  }
-
   return (
     <div>
       <div className="relative mb-4">
@@ -39,7 +35,9 @@ export function FollowListWithSearch({ entries, currentUserId, emptyMessage }: F
         />
       </div>
 
-      {filtered.length === 0 ? (
+      {entries.length === 0 ? (
+        <p className="text-center text-foreground-soft py-16">{emptyMessage}</p>
+      ) : filtered.length === 0 ? (
         <p className="text-center text-foreground-soft py-8 text-sm">該当するユーザーが見つかりません</p>
       ) : (
         <div className="space-y-2">
