@@ -1,8 +1,10 @@
 "use server";
 
 import { AuthError } from "next-auth";
+import { getLocale, getTranslations } from "next-intl/server";
 import { signIn } from "@/auth";
-import { loginSchema } from "@/lib/validations";
+import { createLoginSchema } from "@/lib/validations";
+import { routing } from "@/i18n/routing";
 
 export type LoginFormState = {
   error?: string;
@@ -12,24 +14,32 @@ export async function loginAction(
   _prevState: LoginFormState,
   formData: FormData,
 ): Promise<LoginFormState> {
-  const parsed = loginSchema.safeParse({
+  const [tValidation, tErrors] = await Promise.all([
+    getTranslations("validation"),
+    getTranslations("actionErrors"),
+  ]);
+
+  const parsed = createLoginSchema(tValidation).safeParse({
     email: formData.get("email"),
     password: formData.get("password"),
   });
 
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "入力内容を確認してください" };
+    return { error: parsed.error.issues[0]?.message ?? tValidation("formInvalid") };
   }
+
+  const locale = await getLocale();
+  const homePath = locale === routing.defaultLocale ? "/" : `/${locale}`;
 
   try {
     await signIn("credentials", {
       email: parsed.data.email,
       password: parsed.data.password,
-      redirectTo: "/",
+      redirectTo: homePath,
     });
   } catch (error) {
     if (error instanceof AuthError) {
-      return { error: "メールアドレスまたはパスワードが正しくありません" };
+      return { error: tErrors("invalidCredentials") };
     }
     throw error;
   }

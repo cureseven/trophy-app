@@ -1,7 +1,8 @@
 "use client";
 
 import { useActionState } from "react";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { signUpAction, type SignUpFormState } from "@/lib/actions/auth";
 import { TrophyMascot } from "@/components/TrophyMascot";
 import { submitOnEnter } from "@/lib/submit-on-enter";
@@ -10,6 +11,7 @@ const initialState: SignUpFormState = {};
 
 export function SignupForm() {
   const [state, formAction, isPending] = useActionState(signUpAction, initialState);
+  const t = useTranslations("auth.signup");
 
   return (
     <form
@@ -18,19 +20,19 @@ export function SignupForm() {
     >
       <div className="text-center mb-2">
         <TrophyMascot size={64} className="mx-auto mb-2" />
-        <h1 className="text-xl font-extrabold text-foreground">新規登録</h1>
+        <h1 className="text-xl font-extrabold text-foreground">{t("title")}</h1>
       </div>
 
       <div>
         <label className="block text-sm font-bold text-foreground mb-1" htmlFor="username">
-          ユーザーID
+          {t("username")}
         </label>
         <input
           id="username"
           name="username"
           required
           maxLength={30}
-          placeholder="半角英数字・.・_"
+          placeholder={t("usernamePlaceholder")}
           onKeyDown={submitOnEnter}
           className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
         />
@@ -38,7 +40,7 @@ export function SignupForm() {
 
       <div>
         <label className="block text-sm font-bold text-foreground mb-1" htmlFor="email">
-          メールアドレス
+          {t("email")}
         </label>
         <input
           id="email"
@@ -52,7 +54,7 @@ export function SignupForm() {
 
       <div>
         <label className="block text-sm font-bold text-foreground mb-1" htmlFor="password">
-          パスワード
+          {t("password")}
         </label>
         <input
           id="password"
@@ -63,7 +65,7 @@ export function SignupForm() {
           onKeyDown={submitOnEnter}
           className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
         />
-        <p className="text-xs text-foreground-soft mt-1">8文字以上</p>
+        <p className="text-xs text-foreground-soft mt-1">{t("passwordHint")}</p>
       </div>
 
       {state.error && <p className="text-sm text-red-500 font-medium">{state.error}</p>}
@@ -73,13 +75,13 @@ export function SignupForm() {
         disabled={isPending}
         className="w-full rounded-full bg-accent hover:bg-accent-strong transition-colors text-white font-bold py-3 shadow-md disabled:opacity-60"
       >
-        {isPending ? "登録中..." : "登録する"}
+        {isPending ? t("submitting") : t("submit")}
       </button>
 
       <p className="text-center text-sm text-foreground-soft">
-        すでにアカウントをお持ちですか？{" "}
+        {t("hasAccount")}{" "}
         <Link href="/login" className="text-accent-strong font-bold">
-          ログイン
+          {t("loginLink")}
         </Link>
       </p>
     </form>

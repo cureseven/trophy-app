@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
 import { TrophyMascot } from "@/components/TrophyMascot";
 import { updateMascotAction } from "@/lib/actions/account";
 import {
@@ -24,6 +25,9 @@ export function MascotCustomizer({ initialColor, initialExpression }: MascotCust
   const [savedColor, setSavedColor] = useState(initialColor);
   const [savedExpression, setSavedExpression] = useState(initialExpression);
   const [isPending, startTransition] = useTransition();
+  const t = useTranslations("customize");
+  const tColors = useTranslations("mascotColors");
+  const tExpressions = useTranslations("mascotExpressions");
 
   const isDirty = color !== savedColor || expression !== savedExpression;
 
@@ -47,11 +51,11 @@ export function MascotCustomizer({ initialColor, initialExpression }: MascotCust
     <div className="space-y-8">
       <div className="flex flex-col items-center gap-2 bg-card rounded-3xl p-6 border border-border">
         <TrophyMascot size={80} color={color} expression={expression} />
-        <p className="text-sm text-foreground-soft">プレビュー</p>
+        <p className="text-sm text-foreground-soft">{t("preview")}</p>
       </div>
 
       <div>
-        <h2 className="text-sm font-bold text-foreground mb-3">色</h2>
+        <h2 className="text-sm font-bold text-foreground mb-3">{t("colorLabel")}</h2>
         <div className="grid grid-cols-5 gap-2">
           {COLOR_KEYS.map((key) => (
             <button
@@ -64,14 +68,14 @@ export function MascotCustomizer({ initialColor, initialExpression }: MascotCust
               }`}
             >
               <TrophyMascot size={40} color={key} expression={expression} />
-              <span className="text-[10px] text-foreground-soft">{MASCOT_COLORS[key].label}</span>
+              <span className="text-[10px] text-foreground-soft">{tColors(key)}</span>
             </button>
           ))}
         </div>
       </div>
 
       <div>
-        <h2 className="text-sm font-bold text-foreground mb-3">表情</h2>
+        <h2 className="text-sm font-bold text-foreground mb-3">{t("expressionLabel")}</h2>
         <div className="grid grid-cols-4 gap-2">
           {EXPRESSION_KEYS.map((key) => (
             <button
@@ -84,13 +88,13 @@ export function MascotCustomizer({ initialColor, initialExpression }: MascotCust
               }`}
             >
               <TrophyMascot size={44} color={color} expression={key} />
-              <span className="text-[10px] text-foreground-soft">{MASCOT_EXPRESSIONS[key].label}</span>
+              <span className="text-[10px] text-foreground-soft">{tExpressions(key)}</span>
             </button>
           ))}
         </div>
       </div>
 
-      {!isDirty && <p className="text-sm text-accent-strong font-medium text-center">保存済みです</p>}
+      {!isDirty && <p className="text-sm text-accent-strong font-medium text-center">{t("saved")}</p>}
 
       <button
         type="button"
@@ -98,7 +102,7 @@ export function MascotCustomizer({ initialColor, initialExpression }: MascotCust
         disabled={isPending || !isDirty}
         className="w-full rounded-full bg-accent hover:bg-accent-strong transition-colors text-white font-bold py-3 shadow-md disabled:opacity-60"
       >
-        {isPending ? "保存中..." : "保存する"}
+        {isPending ? t("saving") : t("save")}
       </button>
     </div>
   );

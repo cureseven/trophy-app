@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
 import { toggleTrophyVisibilityAction } from "@/lib/actions/trophy";
 
 type TrophyVisibilityToggleProps = {
@@ -11,6 +12,7 @@ type TrophyVisibilityToggleProps = {
 export function TrophyVisibilityToggle({ trophyId, initialIsPublic }: TrophyVisibilityToggleProps) {
   const [isPublic, setIsPublic] = useState(initialIsPublic);
   const [isPending, startTransition] = useTransition();
+  const t = useTranslations("visibility");
 
   function handleToggle(e: React.MouseEvent<HTMLButtonElement>) {
     e.preventDefault();
@@ -28,7 +30,7 @@ export function TrophyVisibilityToggle({ trophyId, initialIsPublic }: TrophyVisi
       onClick={handleToggle}
       disabled={isPending}
       aria-pressed={isPublic}
-      aria-label={isPublic ? "公開中(タップで非公開にする)" : "非公開(タップで公開にする)"}
+      aria-label={isPublic ? t("publicAria") : t("privateAria")}
       className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors disabled:opacity-60 ${
         isPublic ? "bg-accent" : "bg-border"
       }`}

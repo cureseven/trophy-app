@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { FollowListItem } from "@/components/FollowListItem";
 import type { FollowListEntry } from "@/lib/actions/follow";
 
@@ -20,6 +21,7 @@ export function FollowListWithSearch({
 }: FollowListWithSearchProps) {
   const [query, setQuery] = useState("");
   const trimmedQuery = query.trim().toLowerCase();
+  const t = useTranslations("follow");
 
   const filtered = useMemo(() => {
     if (!trimmedQuery) {
@@ -55,7 +57,7 @@ export function FollowListWithSearch({
               e.currentTarget.blur();
             }
           }}
-          placeholder="ユーザーIDで検索"
+          placeholder={t("searchPlaceholder")}
           className="w-full rounded-xl border border-border bg-background pl-9 pr-4 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
         />
       </div>
@@ -63,7 +65,7 @@ export function FollowListWithSearch({
       {entries.length === 0 && !trimmedQuery ? (
         <p className="text-center text-foreground-soft py-16">{emptyMessage}</p>
       ) : trimmedQuery && !hasAnyResult ? (
-        <p className="text-center text-foreground-soft py-8 text-sm">該当するユーザーが見つかりません</p>
+        <p className="text-center text-foreground-soft py-8 text-sm">{t("noResults")}</p>
       ) : (
         <div className="space-y-4">
           {filtered.length > 0 && (
@@ -76,7 +78,7 @@ export function FollowListWithSearch({
 
           {discovered.length > 0 && (
             <div>
-              <p className="text-xs font-bold text-foreground-soft mb-2">まだフォローしていないユーザー</p>
+              <p className="text-xs font-bold text-foreground-soft mb-2">{t("notFollowingYet")}</p>
               <div className="space-y-2">
                 {discovered.map((entry) => (
                   <FollowListItem key={entry.id} entry={entry} currentUserId={currentUserId} />

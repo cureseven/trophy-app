@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
 import { JarVisual } from "@/components/JarVisual";
 import { updateJarShapeAction } from "@/lib/actions/account";
 import { JAR_SHAPES, type JarShapeKey } from "@/lib/jar-shapes";
@@ -15,6 +16,8 @@ export function JarShapePicker({ initialShape }: JarShapePickerProps) {
   const [shape, setShape] = useState(initialShape);
   const [savedShape, setSavedShape] = useState(initialShape);
   const [isPending, startTransition] = useTransition();
+  const t = useTranslations("customize");
+  const tShapes = useTranslations("jarShapes");
 
   const isDirty = shape !== savedShape;
 
@@ -27,7 +30,7 @@ export function JarShapePicker({ initialShape }: JarShapePickerProps) {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-sm font-bold text-foreground">ジャーの形</h2>
+      <h2 className="text-sm font-bold text-foreground">{t("jarShapeLabel")}</h2>
       <div className="grid grid-cols-4 gap-2">
         {SHAPE_KEYS.map((key) => (
           <button
@@ -40,12 +43,12 @@ export function JarShapePicker({ initialShape }: JarShapePickerProps) {
             }`}
           >
             <JarVisual trophies={[]} shape={key} size="small" />
-            <span className="text-[10px] text-foreground-soft text-center">{JAR_SHAPES[key].label}</span>
+            <span className="text-[10px] text-foreground-soft text-center">{tShapes(key)}</span>
           </button>
         ))}
       </div>
 
-      {!isDirty && <p className="text-sm text-accent-strong font-medium text-center">保存済みです</p>}
+      {!isDirty && <p className="text-sm text-accent-strong font-medium text-center">{t("saved")}</p>}
 
       <button
         type="button"
@@ -53,7 +56,7 @@ export function JarShapePicker({ initialShape }: JarShapePickerProps) {
         disabled={isPending || !isDirty}
         className="w-full rounded-full bg-accent hover:bg-accent-strong transition-colors text-white font-bold py-3 shadow-md disabled:opacity-60"
       >
-        {isPending ? "保存中..." : "保存する"}
+        {isPending ? t("saving") : t("save")}
       </button>
     </div>
   );

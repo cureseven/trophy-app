@@ -1,4 +1,17 @@
 import type { NextAuthConfig } from "next-auth";
+import { routing } from "@/i18n/routing";
+
+function stripLocalePrefix(pathname: string): { locale: string; path: string } {
+  for (const locale of routing.locales) {
+    if (locale === routing.defaultLocale) {
+      continue;
+    }
+    if (pathname === `/${locale}` || pathname.startsWith(`/${locale}/`)) {
+      return { locale, path: pathname.slice(`/${locale}`.length) || "/" };
+    }
+  }
+  return { locale: routing.defaultLocale, path: pathname };
+}
 
 export const authConfig = {
   pages: {
@@ -9,13 +22,15 @@ export const authConfig = {
     authorized({ auth, request }) {
       const isLoggedIn = Boolean(auth?.user);
       const { pathname, origin } = request.nextUrl;
-      const isAuthPage = pathname === "/login" || pathname === "/signup";
+      const { locale, path } = stripLocalePrefix(pathname);
+      const isAuthPage = path === "/login" || path === "/signup";
+      const localePrefix = locale === routing.defaultLocale ? "" : `/${locale}`;
 
       if (!isLoggedIn && !isAuthPage) {
-        return false;
+        return Response.redirect(new URL(`${localePrefix}/login`, origin));
       }
       if (isLoggedIn && isAuthPage) {
-        return Response.redirect(new URL("/", origin));
+        return Response.redirect(new URL(`${localePrefix}/`, origin));
       }
       return true;
     },

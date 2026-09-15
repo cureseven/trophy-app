@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { useTranslations } from "next-intl";
 import { changePasswordAction, type ChangePasswordFormState } from "@/lib/actions/account";
 import { submitOnEnter } from "@/lib/submit-on-enter";
 
@@ -8,6 +9,7 @@ const initialState: ChangePasswordFormState = {};
 
 export function PasswordChangeForm() {
   const [state, formAction, isPending] = useActionState(changePasswordAction, initialState);
+  const t = useTranslations("password");
 
   return (
     <form
@@ -17,7 +19,7 @@ export function PasswordChangeForm() {
     >
       <div>
         <label className="block text-sm font-bold text-foreground mb-1" htmlFor="currentPassword">
-          現在のパスワード
+          {t("current")}
         </label>
         <input
           id="currentPassword"
@@ -31,7 +33,7 @@ export function PasswordChangeForm() {
 
       <div>
         <label className="block text-sm font-bold text-foreground mb-1" htmlFor="newPassword">
-          新しいパスワード
+          {t("new")}
         </label>
         <input
           id="newPassword"
@@ -46,7 +48,7 @@ export function PasswordChangeForm() {
 
       <div>
         <label className="block text-sm font-bold text-foreground mb-1" htmlFor="newPasswordConfirm">
-          新しいパスワード(確認)
+          {t("confirm")}
         </label>
         <input
           id="newPasswordConfirm"
@@ -60,14 +62,14 @@ export function PasswordChangeForm() {
       </div>
 
       {state.error && <p className="text-sm text-red-500 font-medium">{state.error}</p>}
-      {state.success && <p className="text-sm text-accent-strong font-medium">パスワードを変更しました</p>}
+      {state.success && <p className="text-sm text-accent-strong font-medium">{t("changed")}</p>}
 
       <button
         type="submit"
         disabled={isPending}
         className="w-full rounded-full bg-accent hover:bg-accent-strong transition-colors text-white font-bold py-3 shadow-md disabled:opacity-60"
       >
-        {isPending ? "変更中..." : "パスワードを変更する"}
+        {isPending ? t("submitting") : t("submit")}
       </button>
     </form>
   );

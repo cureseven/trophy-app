@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { getTranslations } from "next-intl/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 
@@ -8,7 +9,7 @@ async function requireUserId(): Promise<string> {
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) {
-    throw new Error("ログインが必要です");
+    throw new Error((await getTranslations("actionErrors"))("loginRequired"));
   }
   return userId;
 }
@@ -16,7 +17,7 @@ async function requireUserId(): Promise<string> {
 export async function followAction(targetUserId: string): Promise<void> {
   const userId = await requireUserId();
   if (userId === targetUserId) {
-    throw new Error("自分自身はフォローできません");
+    throw new Error((await getTranslations("actionErrors"))("cannotFollowSelf"));
   }
 
   await prisma.follow.upsert({
@@ -25,8 +26,8 @@ export async function followAction(targetUserId: string): Promise<void> {
     create: { followerId: userId, followingId: targetUserId },
   });
 
-  revalidatePath("/[username]", "page");
-  revalidatePath("/settings");
+  revalidatePath("/[locale]/[username]", "page");
+  revalidatePath("/[locale]/settings", "page");
 }
 
 export async function unfollowAction(targetUserId: string): Promise<void> {
@@ -36,8 +37,8 @@ export async function unfollowAction(targetUserId: string): Promise<void> {
     where: { followerId: userId, followingId: targetUserId },
   });
 
-  revalidatePath("/[username]", "page");
-  revalidatePath("/settings");
+  revalidatePath("/[locale]/[username]", "page");
+  revalidatePath("/[locale]/settings", "page");
 }
 
 export async function getFollowCounts(userId: string): Promise<{ followers: number; following: number }> {

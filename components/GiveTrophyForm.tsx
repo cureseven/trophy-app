@@ -1,7 +1,8 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/navigation";
 import { giveTrophyAction, type GiveTrophyFormState } from "@/lib/actions/gift";
 import { CelebrationOverlay } from "@/components/CelebrationOverlay";
 import { submitOnEnter } from "@/lib/submit-on-enter";
@@ -27,11 +28,13 @@ export function GiveTrophyForm({
   const [titleLength, setTitleLength] = useState(0);
   const [memoLength, setMemoLength] = useState(0);
   const router = useRouter();
+  const t = useTranslations("giveTrophy");
+  const tCelebration = useTranslations("celebration");
 
   if (state.success) {
     return (
       <CelebrationOverlay
-        message="トロフィーを贈呈した！"
+        message={tCelebration("giftMessage")}
         mascotColor={mascotColor}
         mascotExpression={mascotExpression}
         onDone={() => {
@@ -49,7 +52,7 @@ export function GiveTrophyForm({
     >
       <div>
         <label className="block text-sm font-bold text-foreground mb-1" htmlFor="title">
-          達成したこと
+          {t("achieved")}
         </label>
         <input
           id="title"
@@ -58,7 +61,7 @@ export function GiveTrophyForm({
           required
           onChange={(e) => setTitleLength(e.target.value.length)}
           onKeyDown={submitOnEnter}
-          placeholder="例: いつも頑張ってるで賞"
+          placeholder={t("achievedPlaceholder")}
           className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
         />
         <p className="text-xs text-foreground-soft text-right mt-1">{titleLength}/40</p>
@@ -66,7 +69,7 @@ export function GiveTrophyForm({
 
       <div>
         <label className="block text-sm font-bold text-foreground mb-1" htmlFor="memo">
-          メモ（任意）
+          {t("memo")}
         </label>
         <textarea
           id="memo"
@@ -74,7 +77,7 @@ export function GiveTrophyForm({
           maxLength={200}
           rows={3}
           onChange={(e) => setMemoLength(e.target.value.length)}
-          placeholder="応援メッセージなど"
+          placeholder={t("memoPlaceholder")}
           className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-accent resize-none"
         />
         <p className="text-xs text-foreground-soft text-right mt-1">{memoLength}/200</p>
@@ -87,7 +90,7 @@ export function GiveTrophyForm({
         disabled={isPending}
         className="w-full rounded-full bg-accent hover:bg-accent-strong transition-colors text-white font-bold py-3 shadow-md disabled:opacity-60"
       >
-        {isPending ? "送信中..." : "トロフィーをあげる"}
+        {isPending ? t("submitting") : t("submit")}
       </button>
     </form>
   );

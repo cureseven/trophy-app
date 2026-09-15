@@ -2,9 +2,10 @@
 
 import bcrypt from "bcryptjs";
 import { revalidatePath } from "next/cache";
+import { getTranslations } from "next-intl/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { changePasswordSchema } from "@/lib/validations";
+import { createChangePasswordSchema } from "@/lib/validations";
 import {
   DEFAULT_MASCOT_COLOR,
   DEFAULT_MASCOT_EXPRESSION,
@@ -45,7 +46,7 @@ export async function updateMascotAction(color: MascotColorKey, expression: Masc
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) {
-    throw new Error("ログインが必要です");
+    throw new Error((await getTranslations("actionErrors"))("loginRequired"));
   }
 
   await prisma.user.update({
@@ -53,8 +54,8 @@ export async function updateMascotAction(color: MascotColorKey, expression: Masc
     data: { mascotColor: color, mascotExpression: expression },
   });
 
-  revalidatePath("/");
-  revalidatePath("/[username]", "page");
+  revalidatePath("/[locale]", "page");
+  revalidatePath("/[locale]/[username]", "page");
 }
 
 export async function getMyJarShape(): Promise<JarShapeKey> {
@@ -79,7 +80,7 @@ export async function updateJarShapeAction(shape: JarShapeKey): Promise<void> {
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) {
-    throw new Error("ログインが必要です");
+    throw new Error((await getTranslations("actionErrors"))("loginRequired"));
   }
 
   await prisma.user.update({
@@ -87,8 +88,8 @@ export async function updateJarShapeAction(shape: JarShapeKey): Promise<void> {
     data: { jarShape: shape },
   });
 
-  revalidatePath("/");
-  revalidatePath("/[username]", "page");
+  revalidatePath("/[locale]", "page");
+  revalidatePath("/[locale]/[username]", "page");
 }
 
 export type ChangePasswordFormState = {
@@ -100,30 +101,35 @@ export async function changePasswordAction(
   _prevState: ChangePasswordFormState,
   formData: FormData,
 ): Promise<ChangePasswordFormState> {
+  const [tValidation, tErrors] = await Promise.all([
+    getTranslations("validation"),
+    getTranslations("actionErrors"),
+  ]);
+
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) {
-    throw new Error("ログインが必要です");
+    throw new Error(tErrors("loginRequired"));
   }
 
-  const parsed = changePasswordSchema.safeParse({
+  const parsed = createChangePasswordSchema(tValidation).safeParse({
     currentPassword: formData.get("currentPassword"),
     newPassword: formData.get("newPassword"),
     newPasswordConfirm: formData.get("newPasswordConfirm"),
   });
 
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "入力内容を確認してください" };
+    return { error: parsed.error.issues[0]?.message ?? tValidation("formInvalid") };
   }
 
   const user = await prisma.user.findUnique({ where: { id: userId } });
   if (!user) {
-    return { error: "ユーザーが見つかりません" };
+    return { error: tErrors("userNotFound") };
   }
 
   const isValid = await bcrypt.compare(parsed.data.currentPassword, user.passwordHash);
   if (!isValid) {
-    return { error: "現在のパスワードが正しくありません" };
+    return { error: tErrors("currentPasswordWrong") };
   }
 
   const passwordHash = await bcrypt.hash(parsed.data.newPassword, 10);

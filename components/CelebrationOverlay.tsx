@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { TrophyMascot } from "@/components/TrophyMascot";
 import {
   DEFAULT_MASCOT_COLOR,
@@ -26,10 +27,13 @@ type CelebrationOverlayProps = {
 
 export function CelebrationOverlay({
   onDone,
-  message = "トロフィー獲得！",
+  message,
   mascotColor = DEFAULT_MASCOT_COLOR,
   mascotExpression = DEFAULT_MASCOT_EXPRESSION,
 }: CelebrationOverlayProps) {
+  const t = useTranslations("celebration");
+  const resolvedMessage = message ?? t("defaultMessage");
+
   useEffect(() => {
     const timer = setTimeout(onDone, 1900);
     return () => clearTimeout(timer);
@@ -75,7 +79,7 @@ export function CelebrationOverlay({
             expression={mascotExpression}
             className="mx-auto mb-2"
           />
-          <p className="text-xl font-bold text-foreground">{message}</p>
+          <p className="text-xl font-bold text-foreground">{resolvedMessage}</p>
         </motion.div>
       </div>
     </div>
