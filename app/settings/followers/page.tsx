@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { auth } from "@/auth";
 import { getFollowers } from "@/lib/actions/follow";
-import { FollowListItem } from "@/components/FollowListItem";
+import { FollowListWithSearch } from "@/components/FollowListWithSearch";
 
 export default async function FollowersPage() {
   const session = await auth();
@@ -21,15 +21,7 @@ export default async function FollowersPage() {
       </Link>
       <h1 className="text-2xl font-extrabold text-foreground mb-6">フォロワー</h1>
 
-      {followers.length === 0 ? (
-        <p className="text-center text-foreground-soft py-16">まだフォロワーがいません</p>
-      ) : (
-        <div className="space-y-2">
-          {followers.map((entry) => (
-            <FollowListItem key={entry.id} entry={entry} currentUserId={userId} />
-          ))}
-        </div>
-      )}
+      <FollowListWithSearch entries={followers} currentUserId={userId} emptyMessage="まだフォロワーがいません" />
     </main>
   );
 }
