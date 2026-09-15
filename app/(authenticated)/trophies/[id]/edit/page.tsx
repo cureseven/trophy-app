@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { getTrophyById, getCategoriesWithCounts } from "@/lib/actions/trophy";
 import { TrophyForm } from "@/components/TrophyForm";
 import { DeleteTrophyButton } from "@/components/DeleteTrophyButton";
+import { toMascotColorKey, toMascotExpressionKey } from "@/lib/mascot-presets";
 
 export default async function EditTrophyPage({
   params,
@@ -32,6 +33,8 @@ export default async function EditTrophyPage({
       <TrophyForm
         categories={categories}
         trophy={{ ...trophy, givenByUsername: trophy.givenBy?.username ?? null }}
+        mascotColor={toMascotColorKey(trophy.mascotColor)}
+        mascotExpression={toMascotExpressionKey(trophy.mascotExpression)}
       />
       <div className="mt-4">
         <DeleteTrophyButton trophyId={trophy.id} />

@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import { useRouter } from "next/navigation";
 import { saveTrophyAction, type SaveTrophyFormState } from "@/lib/actions/trophy";
 import { CelebrationOverlay } from "@/components/CelebrationOverlay";
+import type { MascotColorKey, MascotExpressionKey } from "@/lib/mascot-presets";
 
 type Category = { id: string; name: string };
 
@@ -32,9 +33,13 @@ function dateToInputValue(date: Date): string {
 export function TrophyForm({
   categories,
   trophy,
+  mascotColor,
+  mascotExpression,
 }: {
   categories: Category[];
   trophy?: TrophyEditData;
+  mascotColor: MascotColorKey;
+  mascotExpression: MascotExpressionKey;
 }) {
   const [state, formAction, isPending] = useActionState(saveTrophyAction, initialState);
   const [titleLength, setTitleLength] = useState(trophy?.title.length ?? 0);
@@ -44,6 +49,8 @@ export function TrophyForm({
   if (state.success) {
     return (
       <CelebrationOverlay
+        mascotColor={mascotColor}
+        mascotExpression={mascotExpression}
         onDone={() => {
           router.push("/");
           router.refresh();
