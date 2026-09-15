@@ -1,7 +1,8 @@
 "use client";
 
 import { useActionState } from "react";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { loginAction, type LoginFormState } from "@/lib/actions/login";
 import { TrophyMascot } from "@/components/TrophyMascot";
 import { submitOnEnter } from "@/lib/submit-on-enter";
@@ -10,6 +11,7 @@ const initialState: LoginFormState = {};
 
 export function LoginForm() {
   const [state, formAction, isPending] = useActionState(loginAction, initialState);
+  const t = useTranslations("auth.login");
 
   return (
     <form
@@ -18,12 +20,12 @@ export function LoginForm() {
     >
       <div className="text-center mb-2">
         <TrophyMascot size={64} className="mx-auto mb-2" />
-        <h1 className="text-xl font-extrabold text-foreground">ログイン</h1>
+        <h1 className="text-xl font-extrabold text-foreground">{t("title")}</h1>
       </div>
 
       <div>
         <label className="block text-sm font-bold text-foreground mb-1" htmlFor="email">
-          メールアドレス
+          {t("email")}
         </label>
         <input
           id="email"
@@ -37,7 +39,7 @@ export function LoginForm() {
 
       <div>
         <label className="block text-sm font-bold text-foreground mb-1" htmlFor="password">
-          パスワード
+          {t("password")}
         </label>
         <input
           id="password"
@@ -56,13 +58,13 @@ export function LoginForm() {
         disabled={isPending}
         className="w-full rounded-full bg-accent hover:bg-accent-strong transition-colors text-white font-bold py-3 shadow-md disabled:opacity-60"
       >
-        {isPending ? "ログイン中..." : "ログイン"}
+        {isPending ? t("submitting") : t("submit")}
       </button>
 
       <p className="text-center text-sm text-foreground-soft">
-        アカウントをお持ちでない方は{" "}
+        {t("noAccount")}{" "}
         <Link href="/signup" className="text-accent-strong font-bold">
-          新規登録
+          {t("signupLink")}
         </Link>
       </p>
     </form>

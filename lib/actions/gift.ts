@@ -1,9 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { getTranslations } from "next-intl/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { giveTrophySchema } from "@/lib/validations";
+import { createGiveTrophySchema } from "@/lib/validations";
 import { getMyMascotSettings } from "@/lib/actions/account";
 
 export type GiveTrophyFormState = {
@@ -16,27 +17,32 @@ export async function giveTrophyAction(
   _prevState: GiveTrophyFormState,
   formData: FormData,
 ): Promise<GiveTrophyFormState> {
+  const [tValidation, tErrors] = await Promise.all([
+    getTranslations("validation"),
+    getTranslations("actionErrors"),
+  ]);
+
   const session = await auth();
   const giverId = session?.user?.id;
   if (!giverId) {
-    throw new Error("ログインが必要です");
+    throw new Error(tErrors("loginRequired"));
   }
   if (giverId === targetUserId) {
-    return { error: "自分自身にトロフィーは贈れません" };
+    return { error: tErrors("cannotGiveSelf") };
   }
 
-  const parsed = giveTrophySchema.safeParse({
+  const parsed = createGiveTrophySchema(tValidation).safeParse({
     title: formData.get("title"),
     memo: formData.get("memo") ?? "",
   });
 
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "入力内容を確認してください" };
+    return { error: parsed.error.issues[0]?.message ?? tValidation("formInvalid") };
   }
 
   const targetUser = await prisma.user.findUnique({ where: { id: targetUserId } });
   if (!targetUser) {
-    return { error: "ユーザーが見つかりません" };
+    return { error: tErrors("userNotFound") };
   }
 
   const mascotSettings = await getMyMascotSettings();
@@ -54,8 +60,8 @@ export async function giveTrophyAction(
     },
   });
 
-  revalidatePath("/[username]", "page");
-  revalidatePath("/[username]/trophies", "page");
+  revalidatePath("/[locale]/[username]", "page");
+  revalidatePath("/[locale]/[username]/trophies", "page");
 
   return { success: true };
 }

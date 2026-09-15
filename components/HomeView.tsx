@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { Plus } from "lucide-react";
 import { JarVisual, type JarTrophyData } from "@/components/JarVisual";
 import { CategoryJarGrid } from "@/components/CategoryJarGrid";
@@ -27,17 +28,18 @@ export function HomeView({
   jarShape,
 }: HomeViewProps) {
   const [view, setView] = useState<"all" | "category">("all");
+  const t = useTranslations("home");
 
   return (
     <div className="flex flex-col items-center w-full max-w-2xl mx-auto px-4 pb-24 pt-8 gap-8">
       <div className="w-full">
-        <h1 className="text-xl font-extrabold text-foreground">{username} のトロフィー</h1>
+        <h1 className="text-xl font-extrabold text-foreground">{t("title", { username })}</h1>
         <div className="flex gap-4 text-sm text-foreground-soft mt-1">
           <Link href="/settings/followers" className="hover:text-foreground transition-colors">
-            <span className="font-bold text-foreground">{followerCount}</span> フォロワー
+            <span className="font-bold text-foreground">{followerCount}</span> {t("followers")}
           </Link>
           <Link href="/settings/following" className="hover:text-foreground transition-colors">
-            <span className="font-bold text-foreground">{followingCount}</span> フォロー中
+            <span className="font-bold text-foreground">{followingCount}</span> {t("following")}
           </Link>
         </div>
       </div>
@@ -50,7 +52,7 @@ export function HomeView({
             view === "all" ? "bg-accent text-white" : "text-foreground-soft"
           }`}
         >
-          全体
+          {t("viewAll")}
         </button>
         <button
           type="button"
@@ -59,7 +61,7 @@ export function HomeView({
             view === "category" ? "bg-accent text-white" : "text-foreground-soft"
           }`}
         >
-          カテゴリ別
+          {t("viewCategory")}
         </button>
       </div>
 
@@ -68,11 +70,8 @@ export function HomeView({
           <div className="transition-transform group-hover:scale-105">
             <JarVisual trophies={trophies} shape={jarShape} size="large" />
           </div>
-          <p className="text-3xl font-extrabold text-foreground">
-            {trophies.length}
-            <span className="text-base font-bold text-foreground-soft ml-1">個</span>
-          </p>
-          <p className="text-sm text-foreground-soft">タップして一覧を見る</p>
+          <p className="text-3xl font-extrabold text-foreground">{t("count", { count: trophies.length })}</p>
+          <p className="text-sm text-foreground-soft">{t("tapToViewList")}</p>
         </Link>
       ) : (
         <div className="w-full">
@@ -83,7 +82,7 @@ export function HomeView({
       <Link
         href="/trophies/new"
         className="fixed bottom-8 right-8 bg-accent hover:bg-accent-strong transition-colors text-white rounded-full p-4 shadow-lg"
-        aria-label="トロフィーを追加"
+        aria-label={t("addAria")}
       >
         <Plus size={28} />
       </Link>

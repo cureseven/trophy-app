@@ -1,17 +1,18 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { getLocale, getTranslations } from "next-intl/server";
+import { redirect } from "@/i18n/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { trophySchema } from "@/lib/validations";
+import { createTrophySchema } from "@/lib/validations";
 import { getMyMascotSettings } from "@/lib/actions/account";
 
 async function requireUserId(): Promise<string> {
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) {
-    throw new Error("ログインが必要です");
+    throw new Error((await getTranslations("actionErrors"))("loginRequired"));
   }
   return userId;
 }
@@ -27,10 +28,15 @@ export async function saveTrophyAction(
 ): Promise<SaveTrophyFormState> {
   const userId = await requireUserId();
 
+  const [tValidation, tErrors] = await Promise.all([
+    getTranslations("validation"),
+    getTranslations("actionErrors"),
+  ]);
+
   const id = formData.get("id");
   const trophyId = typeof id === "string" && id.length > 0 ? id : null;
 
-  const parsed = trophySchema.safeParse({
+  const parsed = createTrophySchema(tValidation).safeParse({
     title: formData.get("title"),
     memo: formData.get("memo") ?? "",
     achievedAt: formData.get("achievedAt"),
@@ -39,7 +45,7 @@ export async function saveTrophyAction(
   });
 
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "入力内容を確認してください" };
+    return { error: parsed.error.issues[0]?.message ?? tValidation("formInvalid") };
   }
 
   const { title, memo, achievedAt, categoryId, newCategoryName } = parsed.data;
@@ -65,14 +71,14 @@ export async function saveTrophyAction(
   if (trophyId) {
     const existing = await prisma.trophy.findUnique({ where: { id: trophyId } });
     if (!existing || existing.userId !== userId) {
-      return { error: "トロフィーが見つかりません" };
+      return { error: tErrors("trophyNotFound") };
     }
     // 贈られたトロフィーはタイトルを変更させない(カテゴリ・メモ・日付のみ編集可)
     const updateData = existing.givenByUserId ? { ...data, title: existing.title } : data;
     await prisma.trophy.update({ where: { id: trophyId }, data: updateData });
-    revalidatePath("/");
-    revalidatePath("/trophies");
-    redirect("/trophies");
+    revalidatePath("/[locale]", "page");
+    revalidatePath("/[locale]/trophies", "page");
+    redirect({ href: "/trophies", locale: await getLocale() });
   }
 
   const mascotSettings = await getMyMascotSettings();
@@ -85,8 +91,8 @@ export async function saveTrophyAction(
     },
   });
 
-  revalidatePath("/");
-  revalidatePath("/trophies");
+  revalidatePath("/[locale]", "page");
+  revalidatePath("/[locale]/trophies", "page");
 
   return { success: true };
 }
@@ -96,13 +102,13 @@ export async function deleteTrophyAction(trophyId: string): Promise<void> {
 
   const existing = await prisma.trophy.findUnique({ where: { id: trophyId } });
   if (!existing || existing.userId !== userId) {
-    throw new Error("トロフィーが見つかりません");
+    throw new Error((await getTranslations("actionErrors"))("trophyNotFound"));
   }
 
   await prisma.trophy.delete({ where: { id: trophyId } });
 
-  revalidatePath("/");
-  revalidatePath("/trophies");
+  revalidatePath("/[locale]", "page");
+  revalidatePath("/[locale]/trophies", "page");
 }
 
 export async function getTrophyCount(): Promise<number> {
@@ -144,13 +150,13 @@ export async function toggleTrophyVisibilityAction(trophyId: string, isPublic: b
 
   const existing = await prisma.trophy.findUnique({ where: { id: trophyId } });
   if (!existing || existing.userId !== userId) {
-    throw new Error("トロフィーが見つかりません");
+    throw new Error((await getTranslations("actionErrors"))("trophyNotFound"));
   }
 
   await prisma.trophy.update({ where: { id: trophyId }, data: { isPublic } });
 
-  revalidatePath("/settings");
-  revalidatePath("/[username]", "page");
+  revalidatePath("/[locale]/settings", "page");
+  revalidatePath("/[locale]/[username]", "page");
 }
 
 export async function getTrophyById(trophyId: string) {

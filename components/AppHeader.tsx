@@ -1,11 +1,16 @@
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { Settings, LogOut } from "lucide-react";
 import { TrophyMascot } from "@/components/TrophyMascot";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { logoutAction } from "@/lib/actions/logout";
 import { getMyMascotSettings } from "@/lib/actions/account";
 
 export async function AppHeader() {
-  const { mascotColor, mascotExpression } = await getMyMascotSettings();
+  const [{ mascotColor, mascotExpression }, t] = await Promise.all([
+    getMyMascotSettings(),
+    getTranslations("header"),
+  ]);
 
   return (
     <header className="w-full max-w-3xl mx-auto px-4 pt-6 flex items-center justify-between">
@@ -14,10 +19,11 @@ export async function AppHeader() {
         <span className="font-extrabold text-lg text-foreground">Trophy Jar</span>
       </Link>
       <div className="flex items-center gap-4">
+        <LanguageSwitcher />
         <Link
           href="/settings"
           className="text-foreground-soft hover:text-foreground transition-colors"
-          aria-label="アカウント設定"
+          aria-label={t("settingsAria")}
         >
           <Settings size={20} />
         </Link>
@@ -27,7 +33,7 @@ export async function AppHeader() {
             className="flex items-center gap-1 text-sm text-foreground-soft hover:text-foreground transition-colors"
           >
             <LogOut size={16} />
-            ログアウト
+            {t("logout")}
           </button>
         </form>
       </div>

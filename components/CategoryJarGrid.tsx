@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { JarVisual, type JarTrophyData } from "@/components/JarVisual";
 import type { JarShapeKey } from "@/lib/jar-shapes";
 
@@ -11,12 +12,10 @@ export function CategoryJarGrid({
   categories: CategoryData[];
   jarShape: JarShapeKey;
 }) {
+  const t = useTranslations("categoryGrid");
+
   if (categories.length === 0) {
-    return (
-      <p className="text-center text-foreground-soft py-10">
-        まだカテゴリがありません。トロフィーを登録するときに作ってみましょう。
-      </p>
-    );
+    return <p className="text-center text-foreground-soft py-10">{t("empty")}</p>;
   }
 
   return (
@@ -31,7 +30,7 @@ export function CategoryJarGrid({
             <JarVisual trophies={c.trophies} shape={jarShape} size="small" />
           </div>
           <p className="font-bold text-sm text-foreground">{c.name}</p>
-          <p className="text-xs text-foreground-soft">{c.trophies.length}個</p>
+          <p className="text-xs text-foreground-soft">{t("count", { count: c.trophies.length })}</p>
         </Link>
       ))}
     </div>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { FollowButton } from "@/components/FollowButton";
 import type { FollowListEntry } from "@/lib/actions/follow";
 

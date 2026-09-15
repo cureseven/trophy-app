@@ -1,0 +1,203 @@
+{
+  "metadata": {
+    "title": "Trophy Jar",
+    "description": "Turn your effort into a jar full of trophies."
+  },
+  "common": {
+    "appName": "Trophy Jar",
+    "back": "Back",
+    "backToSettings": "Back to settings",
+    "loading": "Loading...",
+    "mascotAria": "Trophy mascot character"
+  },
+  "header": {
+    "settingsAria": "Account settings",
+    "logout": "Log out"
+  },
+  "auth": {
+    "login": {
+      "title": "Log in",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Log in",
+      "submitting": "Logging in...",
+      "noAccount": "Don't have an account?",
+      "signupLink": "Sign up"
+    },
+    "signup": {
+      "title": "Sign up",
+      "username": "Username",
+      "usernamePlaceholder": "letters, numbers, . and _",
+      "email": "Email",
+      "password": "Password",
+      "passwordHint": "8+ characters",
+      "submit": "Sign up",
+      "submitting": "Signing up...",
+      "hasAccount": "Already have an account?",
+      "loginLink": "Log in"
+    }
+  },
+  "home": {
+    "title": "{username}'s trophies",
+    "followers": "followers",
+    "following": "following",
+    "viewAll": "All",
+    "viewCategory": "By category",
+    "tapToViewList": "Tap to see the list",
+    "addAria": "Add a trophy",
+    "count": "{count, plural, one {# trophy} other {# trophies}}"
+  },
+  "categoryGrid": {
+    "empty": "No categories yet. You can create one when adding a trophy.",
+    "count": "{count, plural, one {# trophy} other {# trophies}}"
+  },
+  "trophyList": {
+    "allTrophies": "All trophies",
+    "categoryTrophies": "{category} trophies",
+    "count": "{count, plural, one {# trophy} other {# trophies}}",
+    "empty": "No trophies yet",
+    "emptyPublic": "No public trophies yet",
+    "addAria": "Add a trophy",
+    "backHome": "Back to home"
+  },
+  "trophyForm": {
+    "newTitle": "Add a trophy",
+    "editTitle": "Edit trophy",
+    "backHome": "Back to home",
+    "backToList": "Back to list",
+    "givenBy": "A trophy from <link>{username}</link>",
+    "achieved": "What you achieved",
+    "achievedPlaceholder": "e.g. Ran 5km without stopping",
+    "memo": "Note (optional)",
+    "memoPlaceholder": "Look back on it in detail",
+    "achievedAt": "Date achieved",
+    "category": "Category (optional)",
+    "selectNone": "None",
+    "newCategoryPlaceholder": "Type a new category name here",
+    "submitNew": "Add trophy",
+    "submitEdit": "Save changes",
+    "submitting": "Saving...",
+    "deleteConfirm": "Delete this trophy? This can't be undone.",
+    "delete": "Delete",
+    "deleting": "Deleting..."
+  },
+  "giveTrophy": {
+    "title": "Give a trophy to {username}",
+    "backToProfile": "Back to profile",
+    "achieved": "What they achieved",
+    "achievedPlaceholder": "e.g. Always working hard award",
+    "memo": "Note (optional)",
+    "memoPlaceholder": "A message of encouragement",
+    "submit": "Give trophy",
+    "submitting": "Sending..."
+  },
+  "celebration": {
+    "defaultMessage": "Trophy earned!",
+    "giftMessage": "Trophy given!"
+  },
+  "profile": {
+    "backSettings": "Back to settings",
+    "backHome": "Back to home",
+    "followers": "{count} followers",
+    "following": "{count} following",
+    "giveButton": "Give a trophy",
+    "tapToViewList": "Tap to see the list",
+    "count": "{count, plural, one {# trophy} other {# trophies}}"
+  },
+  "follow": {
+    "followersTitle": "Followers",
+    "followingTitle": "Following",
+    "emptyFollowers": "No followers yet",
+    "emptyFollowing": "Not following anyone yet",
+    "searchPlaceholder": "Search by username",
+    "noResults": "No matching users found",
+    "notFollowingYet": "Users you're not following yet",
+    "following": "Following",
+    "follow": "Follow"
+  },
+  "settings": {
+    "title": "Account settings",
+    "viewPublicProfile": "View public profile",
+    "followers": "followers",
+    "following": "following",
+    "customize": "Customize your trophy",
+    "changePassword": "Change password"
+  },
+  "customize": {
+    "title": "Customize your trophy",
+    "preview": "Preview",
+    "colorLabel": "Color",
+    "expressionLabel": "Expression",
+    "jarShapeLabel": "Jar shape",
+    "saved": "Saved",
+    "save": "Save",
+    "saving": "Saving..."
+  },
+  "password": {
+    "title": "Change password",
+    "current": "Current password",
+    "new": "New password",
+    "confirm": "Confirm new password",
+    "changed": "Password changed",
+    "submit": "Change password",
+    "submitting": "Changing..."
+  },
+  "mascotColors": {
+    "gold": "Gold",
+    "pink": "Pink",
+    "blue": "Blue",
+    "green": "Green",
+    "purple": "Purple"
+  },
+  "mascotExpressions": {
+    "happy": "Happy",
+    "wink": "Wink",
+    "star": "Sparkle",
+    "sleepy": "Sleepy"
+  },
+  "jarShapes": {
+    "jam": "Jam jar",
+    "beaker": "Beaker",
+    "goldfish": "Goldfish bowl",
+    "mason": "Mason jar",
+    "milk": "Milk bottle",
+    "hex": "Hexagonal jar",
+    "egg": "Egg pot",
+    "square": "Square canister"
+  },
+  "visibility": {
+    "publicAria": "Public (tap to make private)",
+    "privateAria": "Private (tap to make public)"
+  },
+  "validation": {
+    "usernameRequired": "Enter a username",
+    "usernameMax": "Use 30 characters or fewer",
+    "usernameFormat": "Only letters, numbers, periods, and underscores are allowed",
+    "usernameReserved": "This username can't be used",
+    "emailInvalid": "Enter a valid email address",
+    "passwordMin8": "Password must be at least 8 characters",
+    "passwordMax": "Password is too long",
+    "passwordRequired": "Enter a password",
+    "titleRequired": "Enter a title",
+    "titleMax40": "Use 40 characters or fewer",
+    "memoMax200": "Use 200 characters or fewer",
+    "achievedAtRequired": "Select a date",
+    "categoryNameMax20": "Use 20 characters or fewer",
+    "currentPasswordRequired": "Enter your current password",
+    "newPasswordMin8": "New password must be at least 8 characters",
+    "newPasswordConfirmRequired": "Enter your new password again",
+    "passwordMismatch": "New passwords don't match",
+    "formInvalid": "Check your input and try again"
+  },
+  "actionErrors": {
+    "loginRequired": "You need to be logged in",
+    "userNotFound": "User not found",
+    "trophyNotFound": "Trophy not found",
+    "cannotFollowSelf": "You can't follow yourself",
+    "cannotGiveSelf": "You can't give a trophy to yourself",
+    "accountTaken": "That email or username is already taken",
+    "autoLoginFailed": "Your account was created, but automatic login failed. Please log in.",
+    "invalidCredentials": "Incorrect email or password",
+    "currentPasswordWrong": "Your current password is incorrect"
+  }
+}

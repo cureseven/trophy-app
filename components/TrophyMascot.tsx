@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import { useTranslations } from "next-intl";
 import {
   MASCOT_COLORS,
   DEFAULT_MASCOT_COLOR,
@@ -146,6 +147,7 @@ type TrophyMascotProps = {
 
 export function TrophyMascot({ size = 64, className, color, expression }: TrophyMascotProps) {
   const uid = useId();
+  const t = useTranslations("common");
 
   return (
     <svg
@@ -154,7 +156,7 @@ export function TrophyMascot({ size = 64, className, color, expression }: Trophy
       height={size}
       className={className}
       role="img"
-      aria-label="にっこりトロフィー"
+      aria-label={t("mascotAria")}
     >
       <TrophyMascotGraphic
         cupGradientId={`mascot-cup-${uid}`}

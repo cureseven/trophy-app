@@ -1,8 +1,8 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link, useRouter } from "@/i18n/navigation";
 import { saveTrophyAction, type SaveTrophyFormState } from "@/lib/actions/trophy";
 import { CelebrationOverlay } from "@/components/CelebrationOverlay";
 import type { MascotColorKey, MascotExpressionKey } from "@/lib/mascot-presets";
@@ -46,6 +46,7 @@ export function TrophyForm({
   const [titleLength, setTitleLength] = useState(trophy?.title.length ?? 0);
   const [memoLength, setMemoLength] = useState(trophy?.memo?.length ?? 0);
   const router = useRouter();
+  const t = useTranslations("trophyForm");
 
   if (state.success) {
     return (
@@ -69,16 +70,20 @@ export function TrophyForm({
 
       {trophy?.givenByUsername && (
         <p className="text-sm text-accent-strong bg-accent-soft/30 rounded-lg px-3 py-2">
-          <Link href={`/${trophy.givenByUsername}`} className="font-bold hover:underline">
-            {trophy.givenByUsername}
-          </Link>{" "}
-          さんからもらったトロフィーです
+          {t.rich("givenBy", {
+            username: trophy.givenByUsername,
+            link: (chunks) => (
+              <Link href={`/${trophy.givenByUsername}`} className="font-bold hover:underline">
+                {chunks}
+              </Link>
+            ),
+          })}
         </p>
       )}
 
       <div>
         <label className="block text-sm font-bold text-foreground mb-1" htmlFor="title">
-          達成したこと
+          {t("achieved")}
         </label>
         <input
           id="title"
@@ -88,7 +93,7 @@ export function TrophyForm({
           readOnly={Boolean(trophy?.givenByUsername)}
           defaultValue={trophy?.title}
           onChange={(e) => setTitleLength(e.target.value.length)}
-          placeholder="例: 5km完走した！"
+          placeholder={t("achievedPlaceholder")}
           className={`w-full rounded-xl border border-border px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-accent ${
             trophy?.givenByUsername ? "bg-border/40 cursor-not-allowed" : "bg-background"
           }`}
@@ -98,7 +103,7 @@ export function TrophyForm({
 
       <div>
         <label className="block text-sm font-bold text-foreground mb-1" htmlFor="memo">
-          メモ（任意）
+          {t("memo")}
         </label>
         <textarea
           id="memo"
@@ -107,7 +112,7 @@ export function TrophyForm({
           rows={3}
           defaultValue={trophy?.memo ?? ""}
           onChange={(e) => setMemoLength(e.target.value.length)}
-          placeholder="詳しく振り返っておこう"
+          placeholder={t("memoPlaceholder")}
           className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-accent resize-none"
         />
         <p className="text-xs text-foreground-soft text-right mt-1">{memoLength}/200</p>
@@ -115,7 +120,7 @@ export function TrophyForm({
 
       <div>
         <label className="block text-sm font-bold text-foreground mb-1" htmlFor="achievedAt">
-          達成日
+          {t("achievedAt")}
         </label>
         <input
           id="achievedAt"
@@ -129,7 +134,7 @@ export function TrophyForm({
 
       <div>
         <label className="block text-sm font-bold text-foreground mb-1" htmlFor="categoryId">
-          カテゴリ（任意）
+          {t("category")}
         </label>
         <select
           id="categoryId"
@@ -137,7 +142,7 @@ export function TrophyForm({
           defaultValue={trophy?.categoryId ?? ""}
           className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
         >
-          <option value="">選択しない</option>
+          <option value="">{t("selectNone")}</option>
           {categories.map((c) => (
             <option key={c.id} value={c.id}>
               {c.name}
@@ -147,7 +152,7 @@ export function TrophyForm({
         <input
           name="newCategoryName"
           maxLength={20}
-          placeholder="新しいカテゴリを作る場合はここに入力"
+          placeholder={t("newCategoryPlaceholder")}
           className="mt-2 w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-accent"
         />
       </div>
@@ -159,7 +164,7 @@ export function TrophyForm({
         disabled={isPending}
         className="w-full rounded-full bg-accent hover:bg-accent-strong transition-colors text-white font-bold py-3 shadow-md disabled:opacity-60"
       >
-        {isPending ? "保存中..." : trophy ? "変更を保存する" : "トロフィーを登録する"}
+        {isPending ? t("submitting") : trophy ? t("submitEdit") : t("submitNew")}
       </button>
     </form>
   );
