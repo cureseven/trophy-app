@@ -21,10 +21,7 @@ export function HomeView({ username, totalCount, categories }: HomeViewProps) {
   return (
     <div className="flex flex-col items-center w-full max-w-2xl mx-auto px-4 pb-24 pt-8 gap-8">
       <header className="w-full flex items-center justify-between">
-        <div>
-          <p className="text-sm text-foreground-soft">おかえりなさい</p>
-          <p className="font-bold text-lg text-foreground">{username} さん</p>
-        </div>
+        <p className="font-bold text-lg text-foreground">{username}</p>
         <form action={logoutAction}>
           <button
             type="submit"

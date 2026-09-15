@@ -22,12 +22,12 @@
   --color-accent-strong: var(--accent-strong);
   --color-card: var(--card);
   --color-border: var(--border);
-  --font-sans: var(--font-rounded);
+  --font-sans: var(--font-geist-sans);
 }
 
 body {
   background: linear-gradient(180deg, var(--background) 0%, var(--background-alt) 100%);
   color: var(--foreground);
-  font-family: var(--font-rounded), "Hiragino Maru Gothic ProN", sans-serif;
+  font-family: var(--font-geist-sans), "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
   min-height: 100vh;
 }

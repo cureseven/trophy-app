@@ -18,8 +18,7 @@ export function SignupForm() {
     >
       <div className="text-center mb-2">
         <TrophyMascot size={64} className="mx-auto mb-2" />
-        <h1 className="text-xl font-extrabold text-foreground">はじめまして</h1>
-        <p className="text-sm text-foreground-soft">アカウントを作成しましょう</p>
+        <h1 className="text-xl font-extrabold text-foreground">新規登録</h1>
       </div>
 
       <div>

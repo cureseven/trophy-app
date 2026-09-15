@@ -18,8 +18,7 @@ export function LoginForm() {
     >
       <div className="text-center mb-2">
         <TrophyMascot size={64} className="mx-auto mb-2" />
-        <h1 className="text-xl font-extrabold text-foreground">おかえりなさい</h1>
-        <p className="text-sm text-foreground-soft">ログインして続きを見よう</p>
+        <h1 className="text-xl font-extrabold text-foreground">ログイン</h1>
       </div>
 
       <div>
