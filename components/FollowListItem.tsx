@@ -6,13 +6,14 @@ export function FollowListItem({ entry, currentUserId }: { entry: FollowListEntr
   const isSelf = entry.id === currentUserId;
 
   return (
-    <div className="flex items-center justify-between bg-card rounded-2xl p-4 border border-border">
-      <Link href={`/${entry.username}`} className="font-bold text-foreground hover:text-accent-strong">
-        {entry.username}
-      </Link>
+    <Link
+      href={`/${entry.username}`}
+      className="flex items-center justify-between bg-card rounded-2xl p-4 border border-border hover:bg-background transition-colors"
+    >
+      <span className="font-bold text-foreground">{entry.username}</span>
       {!isSelf && currentUserId && (
         <FollowButton targetUserId={entry.id} initialIsFollowing={entry.isFollowedByMe} />
       )}
-    </div>
+    </Link>
   );
 }

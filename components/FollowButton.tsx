@@ -12,7 +12,9 @@ export function FollowButton({ targetUserId, initialIsFollowing }: FollowButtonP
   const [isFollowing, setIsFollowing] = useState(initialIsFollowing);
   const [isPending, startTransition] = useTransition();
 
-  function handleClick() {
+  function handleClick(e: React.MouseEvent<HTMLButtonElement>) {
+    e.preventDefault();
+    e.stopPropagation();
     const next = !isFollowing;
     setIsFollowing(next);
     startTransition(async () => {
