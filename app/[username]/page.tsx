@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { auth } from "@/auth";
 import { getPublicProfile, getPublicTrophies } from "@/lib/actions/profile";
 import { getFollowCounts, isFollowing } from "@/lib/actions/follow";
@@ -37,16 +36,7 @@ export default async function UserProfilePage({
             <span>フォロー中 {counts.following}</span>
           </div>
         </div>
-        {isSelf ? (
-          <Link
-            href="/settings"
-            className="rounded-full border border-border text-foreground font-bold px-5 py-2 text-sm hover:bg-background transition-colors shrink-0"
-          >
-            編集する
-          </Link>
-        ) : (
-          <FollowButton targetUserId={profile.id} initialIsFollowing={followingAlready} />
-        )}
+        {!isSelf && <FollowButton targetUserId={profile.id} initialIsFollowing={followingAlready} />}
       </div>
 
       {trophies.length === 0 ? (
