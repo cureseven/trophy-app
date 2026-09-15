@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import { loginAction, type LoginFormState } from "@/lib/actions/login";
+import { TrophyMascot } from "@/components/TrophyMascot";
 
 const initialState: LoginFormState = {};
 
@@ -15,7 +16,7 @@ export function LoginForm({ justRegistered }: { justRegistered: boolean }) {
       className="space-y-4 w-full max-w-sm bg-card rounded-3xl p-8 shadow-sm border border-border"
     >
       <div className="text-center mb-2">
-        <div className="text-4xl mb-2">🫙</div>
+        <TrophyMascot size={64} className="mx-auto mb-2" />
         <h1 className="text-xl font-extrabold text-foreground">おかえりなさい</h1>
         <p className="text-sm text-foreground-soft">ログインして続きを見よう</p>
       </div>
