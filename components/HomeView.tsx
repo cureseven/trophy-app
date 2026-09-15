@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Plus, LogOut } from "lucide-react";
+import { Plus, LogOut, Settings } from "lucide-react";
 import { JarVisual } from "@/components/JarVisual";
 import { CategoryJarGrid } from "@/components/CategoryJarGrid";
 import { logoutAction } from "@/lib/actions/logout";
@@ -21,18 +21,27 @@ export function HomeView({ username, totalCount, categories }: HomeViewProps) {
   return (
     <div className="flex flex-col items-center w-full max-w-2xl mx-auto px-4 pb-24 pt-8 gap-8">
       <header className="w-full flex items-center justify-between">
-        <Link href="/settings" className="font-bold text-lg text-foreground hover:text-accent-strong">
+        <Link href={`/${username}`} className="font-bold text-lg text-foreground hover:text-accent-strong">
           {username}
         </Link>
-        <form action={logoutAction}>
-          <button
-            type="submit"
-            className="flex items-center gap-1 text-sm text-foreground-soft hover:text-foreground transition-colors"
+        <div className="flex items-center gap-4">
+          <Link
+            href="/settings"
+            className="text-foreground-soft hover:text-foreground transition-colors"
+            aria-label="アカウント設定"
           >
-            <LogOut size={16} />
-            ログアウト
-          </button>
-        </form>
+            <Settings size={20} />
+          </Link>
+          <form action={logoutAction}>
+            <button
+              type="submit"
+              className="flex items-center gap-1 text-sm text-foreground-soft hover:text-foreground transition-colors"
+            >
+              <LogOut size={16} />
+              ログアウト
+            </button>
+          </form>
+        </div>
       </header>
 
       <div className="flex bg-card rounded-full p-1 shadow-sm border border-border">

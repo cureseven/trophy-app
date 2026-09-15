@@ -14,6 +14,10 @@ export async function getPublicProfile(username: string): Promise<PublicProfile 
   return user;
 }
 
+export async function getTotalTrophyCount(userId: string): Promise<number> {
+  return prisma.trophy.count({ where: { userId } });
+}
+
 export async function getPublicTrophies(userId: string) {
   return prisma.trophy.findMany({
     where: { userId, isPublic: true },

@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { auth } from "@/auth";
-import { getPublicProfile, getPublicTrophies } from "@/lib/actions/profile";
+import { getPublicProfile, getTotalTrophyCount } from "@/lib/actions/profile";
 import { getFollowCounts, isFollowing } from "@/lib/actions/follow";
 import { JarVisual } from "@/components/JarVisual";
 import { FollowButton } from "@/components/FollowButton";
@@ -21,8 +21,8 @@ export default async function UserProfilePage({
   const session = await auth();
   const isSelf = session?.user?.id === profile.id;
 
-  const [trophies, counts, followingAlready] = await Promise.all([
-    getPublicTrophies(profile.id),
+  const [totalCount, counts, followingAlready] = await Promise.all([
+    getTotalTrophyCount(profile.id),
     getFollowCounts(profile.id),
     isSelf ? Promise.resolve(false) : isFollowing(profile.id),
   ]);
@@ -49,10 +49,10 @@ export default async function UserProfilePage({
 
       <Link href={`/${profile.username}/trophies`} className="flex flex-col items-center gap-3 group">
         <div className="transition-transform group-hover:scale-105">
-          <JarVisual count={trophies.length} size="large" />
+          <JarVisual count={totalCount} size="large" />
         </div>
         <p className="text-3xl font-extrabold text-foreground">
-          {trophies.length}
+          {totalCount}
           <span className="text-base font-bold text-foreground-soft ml-1">個</span>
         </p>
         <p className="text-sm text-foreground-soft">タップして一覧を見る</p>
