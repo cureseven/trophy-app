@@ -93,6 +93,29 @@ export async function getFollowers(userId: string): Promise<FollowListEntry[]> {
   }));
 }
 
+export async function getDiscoverableUsers(): Promise<FollowListEntry[]> {
+  const currentUserId = await requireUserId();
+
+  const [users, following] = await Promise.all([
+    prisma.user.findMany({
+      where: { id: { not: currentUserId } },
+      select: { id: true, username: true },
+    }),
+    prisma.follow.findMany({
+      where: { followerId: currentUserId },
+      select: { followingId: true },
+    }),
+  ]);
+
+  const followingIds = new Set(following.map((f) => f.followingId));
+
+  return users.map((u) => ({
+    id: u.id,
+    username: u.username,
+    isFollowedByMe: followingIds.has(u.id),
+  }));
+}
+
 export async function getFollowing(userId: string): Promise<FollowListEntry[]> {
   const currentUserId = (await auth())?.user?.id;
 

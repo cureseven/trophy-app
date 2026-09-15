@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { auth } from "@/auth";
-import { getFollowers } from "@/lib/actions/follow";
+import { getFollowers, getDiscoverableUsers } from "@/lib/actions/follow";
 import { FollowListWithSearch } from "@/components/FollowListWithSearch";
 
 export default async function FollowersPage() {
@@ -12,7 +12,7 @@ export default async function FollowersPage() {
     redirect("/login");
   }
 
-  const followers = await getFollowers(userId);
+  const [followers, discoverableUsers] = await Promise.all([getFollowers(userId), getDiscoverableUsers()]);
 
   return (
     <main className="flex-1 w-full max-w-md mx-auto px-4 py-8">
@@ -21,7 +21,12 @@ export default async function FollowersPage() {
       </Link>
       <h1 className="text-2xl font-extrabold text-foreground mb-6">フォロワー</h1>
 
-      <FollowListWithSearch entries={followers} currentUserId={userId} emptyMessage="まだフォロワーがいません" />
+      <FollowListWithSearch
+        entries={followers}
+        discoverableUsers={discoverableUsers}
+        currentUserId={userId}
+        emptyMessage="まだフォロワーがいません"
+      />
     </main>
   );
 }
