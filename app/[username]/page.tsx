@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { auth } from "@/auth";
 import { getPublicProfile, getPublicTrophies } from "@/lib/actions/profile";
 import { getFollowCounts, isFollowing } from "@/lib/actions/follow";
@@ -28,6 +29,13 @@ export default async function UserProfilePage({
 
   return (
     <main className="flex-1 w-full max-w-2xl mx-auto px-4 py-8 pb-24 flex flex-col items-center gap-8">
+      <Link
+        href={isSelf ? "/settings" : "/"}
+        className="self-start inline-flex items-center gap-1 text-sm text-foreground-soft"
+      >
+        <ArrowLeft size={16} /> {isSelf ? "設定に戻る" : "ホームに戻る"}
+      </Link>
+
       <div className="w-full flex items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-foreground">{profile.username}</h1>
