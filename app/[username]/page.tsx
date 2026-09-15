@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { auth } from "@/auth";
 import { getPublicProfile, getPublicTrophies } from "@/lib/actions/profile";
 import { getFollowCounts, isFollowing } from "@/lib/actions/follow";
-import { TrophyCard } from "@/components/TrophyCard";
+import { JarVisual } from "@/components/JarVisual";
 import { FollowButton } from "@/components/FollowButton";
 
 export default async function UserProfilePage({
@@ -26,12 +27,11 @@ export default async function UserProfilePage({
   ]);
 
   return (
-    <main className="flex-1 w-full max-w-3xl mx-auto px-4 py-8 pb-24">
-      <div className="flex items-center justify-between mb-6 gap-4">
+    <main className="flex-1 w-full max-w-2xl mx-auto px-4 py-8 pb-24 flex flex-col items-center gap-8">
+      <div className="w-full flex items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-foreground">{profile.username}</h1>
           <div className="flex gap-4 text-sm text-foreground-soft mt-1">
-            <span>{trophies.length}個のトロフィー</span>
             <span>フォロワー {counts.followers}</span>
             <span>フォロー中 {counts.following}</span>
           </div>
@@ -39,15 +39,16 @@ export default async function UserProfilePage({
         {!isSelf && <FollowButton targetUserId={profile.id} initialIsFollowing={followingAlready} />}
       </div>
 
-      {trophies.length === 0 ? (
-        <p className="text-center text-foreground-soft py-16">まだ公開トロフィーがありません</p>
-      ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-          {trophies.map((t) => (
-            <TrophyCard key={t.id} trophy={t} />
-          ))}
+      <Link href={`/${profile.username}/trophies`} className="flex flex-col items-center gap-3 group">
+        <div className="transition-transform group-hover:scale-105">
+          <JarVisual count={trophies.length} size="large" />
         </div>
-      )}
+        <p className="text-3xl font-extrabold text-foreground">
+          {trophies.length}
+          <span className="text-base font-bold text-foreground-soft ml-1">個</span>
+        </p>
+        <p className="text-sm text-foreground-soft">タップして一覧を見る</p>
+      </Link>
     </main>
   );
 }
