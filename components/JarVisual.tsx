@@ -67,14 +67,6 @@ export function JarVisual({
           strokeLinejoin="round"
         />
 
-        {/* ハイライト */}
-        <path
-          d={`M${innerLeft - 6} ${innerTop - 2} L${innerLeft - 10} ${innerBottom - 15}`}
-          stroke="rgba(255,255,255,0.85)"
-          strokeWidth="6"
-          strokeLinecap="round"
-        />
-
         <clipPath id={`jar-clip-${uid}`}>
           <path d={jarDef.path} />
         </clipPath>
