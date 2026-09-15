@@ -1,10 +1,14 @@
 import { TrophyVisibilityToggle } from "@/components/TrophyVisibilityToggle";
+import { TrophyMascot } from "@/components/TrophyMascot";
+import { toMascotColorKey, toMascotExpressionKey } from "@/lib/mascot-presets";
 
 type TrophyCardData = {
   id: string;
   title: string;
   achievedAt: Date;
   isPublic?: boolean;
+  mascotColor: string;
+  mascotExpression: string;
   category: { name: string; colorHex: string } | null;
 };
 
@@ -21,7 +25,11 @@ export function TrophyCard({
 }) {
   return (
     <div className="bg-card rounded-2xl p-4 shadow-sm border border-border flex flex-col items-center text-center gap-2 transition-shadow hover:shadow-md">
-      <div className="text-3xl">🏆</div>
+      <TrophyMascot
+        size={48}
+        color={toMascotColorKey(trophy.mascotColor)}
+        expression={toMascotExpressionKey(trophy.mascotExpression)}
+      />
       <p className="font-bold text-foreground text-sm leading-snug break-words w-full">
         {trophy.title}
       </p>

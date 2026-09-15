@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { trophySchema } from "@/lib/validations";
+import { getMyMascotSettings } from "@/lib/actions/account";
 
 async function requireUserId(): Promise<string> {
   const session = await auth();
@@ -72,7 +73,15 @@ export async function saveTrophyAction(
     redirect("/trophies");
   }
 
-  await prisma.trophy.create({ data: { ...data, userId } });
+  const mascotSettings = await getMyMascotSettings();
+  await prisma.trophy.create({
+    data: {
+      ...data,
+      userId,
+      mascotColor: mascotSettings.mascotColor,
+      mascotExpression: mascotSettings.mascotExpression,
+    },
+  });
 
   revalidatePath("/");
   revalidatePath("/trophies");
