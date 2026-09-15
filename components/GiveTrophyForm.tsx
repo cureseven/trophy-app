@@ -5,15 +5,23 @@ import { useRouter } from "next/navigation";
 import { giveTrophyAction, type GiveTrophyFormState } from "@/lib/actions/gift";
 import { CelebrationOverlay } from "@/components/CelebrationOverlay";
 import { submitOnEnter } from "@/lib/submit-on-enter";
+import type { MascotColorKey, MascotExpressionKey } from "@/lib/mascot-presets";
 
 const initialState: GiveTrophyFormState = {};
 
 type GiveTrophyFormProps = {
   targetUserId: string;
   targetUsername: string;
+  mascotColor: MascotColorKey;
+  mascotExpression: MascotExpressionKey;
 };
 
-export function GiveTrophyForm({ targetUserId, targetUsername }: GiveTrophyFormProps) {
+export function GiveTrophyForm({
+  targetUserId,
+  targetUsername,
+  mascotColor,
+  mascotExpression,
+}: GiveTrophyFormProps) {
   const boundAction = giveTrophyAction.bind(null, targetUserId);
   const [state, formAction, isPending] = useActionState(boundAction, initialState);
   const [titleLength, setTitleLength] = useState(0);
@@ -23,6 +31,9 @@ export function GiveTrophyForm({ targetUserId, targetUsername }: GiveTrophyFormP
   if (state.success) {
     return (
       <CelebrationOverlay
+        message="トロフィーを贈呈した！"
+        mascotColor={mascotColor}
+        mascotExpression={mascotExpression}
         onDone={() => {
           router.push(`/${targetUsername}`);
           router.refresh();
