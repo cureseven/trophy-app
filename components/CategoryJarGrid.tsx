@@ -1,16 +1,9 @@
 import Link from "next/link";
-import { JarVisual } from "@/components/JarVisual";
-import type { MascotColorKey, MascotExpressionKey } from "@/lib/mascot-presets";
+import { JarVisual, type JarTrophyData } from "@/components/JarVisual";
 
-type CategoryData = { id: string; name: string; count: number };
+type CategoryData = { id: string; name: string; trophies: JarTrophyData[] };
 
-type CategoryJarGridProps = {
-  categories: CategoryData[];
-  mascotColor: MascotColorKey;
-  mascotExpression: MascotExpressionKey;
-};
-
-export function CategoryJarGrid({ categories, mascotColor, mascotExpression }: CategoryJarGridProps) {
+export function CategoryJarGrid({ categories }: { categories: CategoryData[] }) {
   if (categories.length === 0) {
     return (
       <p className="text-center text-foreground-soft py-10">
@@ -28,15 +21,10 @@ export function CategoryJarGrid({ categories, mascotColor, mascotExpression }: C
           className="flex flex-col items-center gap-1 group"
         >
           <div className="transition-transform group-hover:scale-105">
-            <JarVisual
-              count={c.count}
-              size="small"
-              mascotColor={mascotColor}
-              mascotExpression={mascotExpression}
-            />
+            <JarVisual trophies={c.trophies} size="small" />
           </div>
           <p className="font-bold text-sm text-foreground">{c.name}</p>
-          <p className="text-xs text-foreground-soft">{c.count}個</p>
+          <p className="text-xs text-foreground-soft">{c.trophies.length}個</p>
         </Link>
       ))}
     </div>

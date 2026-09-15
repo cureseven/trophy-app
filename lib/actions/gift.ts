@@ -47,6 +47,7 @@ export async function giveTrophyAction(
       title: parsed.data.title,
       memo: parsed.data.memo && parsed.data.memo.length > 0 ? parsed.data.memo : null,
       achievedAt: new Date(),
+      isPublic: false,
       givenByUserId: giverId,
       mascotColor: mascotSettings.mascotColor,
       mascotExpression: mascotSettings.mascotExpression,
