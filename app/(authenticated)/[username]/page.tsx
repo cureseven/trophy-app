@@ -59,7 +59,7 @@ export default async function UserProfilePage({
 
       <Link href={`/${profile.username}/trophies`} className="flex flex-col items-center gap-3 group">
         <div className="transition-transform group-hover:scale-105">
-          <JarVisual trophies={trophies} size="large" />
+          <JarVisual trophies={trophies} shape={profile.jarShape} size="large" />
         </div>
         <p className="text-3xl font-extrabold text-foreground">
           {trophies.length}

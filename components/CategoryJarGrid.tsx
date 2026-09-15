@@ -1,9 +1,16 @@
 import Link from "next/link";
 import { JarVisual, type JarTrophyData } from "@/components/JarVisual";
+import type { JarShapeKey } from "@/lib/jar-shapes";
 
 type CategoryData = { id: string; name: string; trophies: JarTrophyData[] };
 
-export function CategoryJarGrid({ categories }: { categories: CategoryData[] }) {
+export function CategoryJarGrid({
+  categories,
+  jarShape,
+}: {
+  categories: CategoryData[];
+  jarShape: JarShapeKey;
+}) {
   if (categories.length === 0) {
     return (
       <p className="text-center text-foreground-soft py-10">
@@ -21,7 +28,7 @@ export function CategoryJarGrid({ categories }: { categories: CategoryData[] }) 
           className="flex flex-col items-center gap-1 group"
         >
           <div className="transition-transform group-hover:scale-105">
-            <JarVisual trophies={c.trophies} size="small" />
+            <JarVisual trophies={c.trophies} shape={jarShape} size="small" />
           </div>
           <p className="font-bold text-sm text-foreground">{c.name}</p>
           <p className="text-xs text-foreground-soft">{c.trophies.length}個</p>

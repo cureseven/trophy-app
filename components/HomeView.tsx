@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 import { JarVisual, type JarTrophyData } from "@/components/JarVisual";
 import { CategoryJarGrid } from "@/components/CategoryJarGrid";
+import type { JarShapeKey } from "@/lib/jar-shapes";
 
 type CategoryData = { id: string; name: string; trophies: JarTrophyData[] };
 
@@ -14,6 +15,7 @@ type HomeViewProps = {
   categories: CategoryData[];
   followerCount: number;
   followingCount: number;
+  jarShape: JarShapeKey;
 };
 
 export function HomeView({
@@ -22,6 +24,7 @@ export function HomeView({
   categories,
   followerCount,
   followingCount,
+  jarShape,
 }: HomeViewProps) {
   const [view, setView] = useState<"all" | "category">("all");
 
@@ -63,7 +66,7 @@ export function HomeView({
       {view === "all" ? (
         <Link href="/trophies" className="flex flex-col items-center gap-3 group">
           <div className="transition-transform group-hover:scale-105">
-            <JarVisual trophies={trophies} size="large" />
+            <JarVisual trophies={trophies} shape={jarShape} size="large" />
           </div>
           <p className="text-3xl font-extrabold text-foreground">
             {trophies.length}
@@ -73,7 +76,7 @@ export function HomeView({
         </Link>
       ) : (
         <div className="w-full">
-          <CategoryJarGrid categories={categories} />
+          <CategoryJarGrid categories={categories} jarShape={jarShape} />
         </div>
       )}
 
