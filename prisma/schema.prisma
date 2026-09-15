@@ -19,6 +19,7 @@ model User {
 
   mascotColor      String @default("gold")
   mascotExpression String @default("happy")
+  jarShape         String @default("jam")
 
   categories    Category[]
   trophies      Trophy[]

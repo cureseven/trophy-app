@@ -13,6 +13,7 @@ import {
   type MascotColorKey,
   type MascotExpressionKey,
 } from "@/lib/mascot-presets";
+import { DEFAULT_JAR_SHAPE, toJarShapeKey, type JarShapeKey } from "@/lib/jar-shapes";
 
 export type MascotSettings = {
   mascotColor: MascotColorKey;
@@ -50,6 +51,40 @@ export async function updateMascotAction(color: MascotColorKey, expression: Masc
   await prisma.user.update({
     where: { id: userId },
     data: { mascotColor: color, mascotExpression: expression },
+  });
+
+  revalidatePath("/");
+  revalidatePath("/[username]", "page");
+}
+
+export async function getMyJarShape(): Promise<JarShapeKey> {
+  const session = await auth();
+  const userId = session?.user?.id;
+  if (!userId) {
+    return DEFAULT_JAR_SHAPE;
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { jarShape: true },
+  });
+  if (!user) {
+    return DEFAULT_JAR_SHAPE;
+  }
+
+  return toJarShapeKey(user.jarShape);
+}
+
+export async function updateJarShapeAction(shape: JarShapeKey): Promise<void> {
+  const session = await auth();
+  const userId = session?.user?.id;
+  if (!userId) {
+    throw new Error("ログインが必要です");
+  }
+
+  await prisma.user.update({
+    where: { id: userId },
+    data: { jarShape: shape },
   });
 
   revalidatePath("/");

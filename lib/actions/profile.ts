@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { toMascotColorKey, toMascotExpressionKey, type MascotColorKey, type MascotExpressionKey } from "@/lib/mascot-presets";
+import { toJarShapeKey, type JarShapeKey } from "@/lib/jar-shapes";
 
 export type PublicProfile = {
   id: string;
@@ -7,12 +8,20 @@ export type PublicProfile = {
   createdAt: Date;
   mascotColor: MascotColorKey;
   mascotExpression: MascotExpressionKey;
+  jarShape: JarShapeKey;
 };
 
 export async function getPublicProfile(username: string): Promise<PublicProfile | null> {
   const user = await prisma.user.findUnique({
     where: { username },
-    select: { id: true, username: true, createdAt: true, mascotColor: true, mascotExpression: true },
+    select: {
+      id: true,
+      username: true,
+      createdAt: true,
+      mascotColor: true,
+      mascotExpression: true,
+      jarShape: true,
+    },
   });
   if (!user) {
     return null;
@@ -21,6 +30,7 @@ export async function getPublicProfile(username: string): Promise<PublicProfile 
     ...user,
     mascotColor: toMascotColorKey(user.mascotColor),
     mascotExpression: toMascotExpressionKey(user.mascotExpression),
+    jarShape: toJarShapeKey(user.jarShape),
   };
 }
 
