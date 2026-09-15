@@ -49,7 +49,12 @@ export default async function UserProfilePage({
 
       <Link href={`/${profile.username}/trophies`} className="flex flex-col items-center gap-3 group">
         <div className="transition-transform group-hover:scale-105">
-          <JarVisual count={totalCount} size="large" />
+          <JarVisual
+            count={totalCount}
+            size="large"
+            mascotColor={profile.mascotColor}
+            mascotExpression={profile.mascotExpression}
+          />
         </div>
         <p className="text-3xl font-extrabold text-foreground">
           {totalCount}

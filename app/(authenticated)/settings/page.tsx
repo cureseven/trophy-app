@@ -33,7 +33,14 @@ export default async function SettingsPage() {
         </Link>
       </section>
 
-      <section>
+      <section className="space-y-2">
+        <Link
+          href="/settings/customize"
+          className="flex items-center justify-between bg-card rounded-2xl p-4 border border-border hover:bg-background transition-colors"
+        >
+          <span className="font-bold text-foreground">トロフィーをカスタマイズ</span>
+          <ChevronRight size={18} className="text-foreground-soft" />
+        </Link>
         <Link
           href="/settings/password"
           className="flex items-center justify-between bg-card rounded-2xl p-4 border border-border hover:bg-background transition-colors"

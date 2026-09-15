@@ -17,6 +17,9 @@ model User {
   passwordHash String
   createdAt    DateTime @default(now())
 
+  mascotColor      String @default("gold")
+  mascotExpression String @default("happy")
+
   categories Category[]
   trophies   Trophy[]
   following  Follow[]   @relation("Following")

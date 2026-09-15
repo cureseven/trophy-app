@@ -3,11 +3,19 @@
 import { useId } from "react";
 import { motion } from "framer-motion";
 import { TrophyMascotGraphic } from "@/components/TrophyMascot";
+import {
+  DEFAULT_MASCOT_COLOR,
+  DEFAULT_MASCOT_EXPRESSION,
+  type MascotColorKey,
+  type MascotExpressionKey,
+} from "@/lib/mascot-presets";
 
 type JarVisualProps = {
   count: number;
   size?: "large" | "small";
   maxVisible?: number;
+  mascotColor?: MascotColorKey;
+  mascotExpression?: MascotExpressionKey;
 };
 
 const JAR_CAPACITY = 30;
@@ -20,7 +28,13 @@ function pseudoRandom(seed: number): number {
   return x - Math.floor(x);
 }
 
-export function JarVisual({ count, size = "large", maxVisible = JAR_CAPACITY }: JarVisualProps) {
+export function JarVisual({
+  count,
+  size = "large",
+  maxVisible = JAR_CAPACITY,
+  mascotColor = DEFAULT_MASCOT_COLOR,
+  mascotExpression = DEFAULT_MASCOT_EXPRESSION,
+}: JarVisualProps) {
   const uid = useId();
   const isLarge = size === "large";
   const width = isLarge ? 220 : 120;
@@ -97,6 +111,8 @@ export function JarVisual({ count, size = "large", maxVisible = JAR_CAPACITY }: 
               <TrophyMascotGraphic
                 cupGradientId={`jar-cup-${uid}-${idx}`}
                 handleGradientId={`jar-handle-${uid}-${idx}`}
+                color={mascotColor}
+                expression={mascotExpression}
               />
             </motion.svg>
           ))}
