@@ -1,17 +1,27 @@
 import { prisma } from "@/lib/prisma";
+import { toMascotColorKey, toMascotExpressionKey, type MascotColorKey, type MascotExpressionKey } from "@/lib/mascot-presets";
 
 export type PublicProfile = {
   id: string;
   username: string;
   createdAt: Date;
+  mascotColor: MascotColorKey;
+  mascotExpression: MascotExpressionKey;
 };
 
 export async function getPublicProfile(username: string): Promise<PublicProfile | null> {
   const user = await prisma.user.findUnique({
     where: { username },
-    select: { id: true, username: true, createdAt: true },
+    select: { id: true, username: true, createdAt: true, mascotColor: true, mascotExpression: true },
   });
-  return user;
+  if (!user) {
+    return null;
+  }
+  return {
+    ...user,
+    mascotColor: toMascotColorKey(user.mascotColor),
+    mascotExpression: toMascotExpressionKey(user.mascotExpression),
+  };
 }
 
 export async function getTotalTrophyCount(userId: string): Promise<number> {

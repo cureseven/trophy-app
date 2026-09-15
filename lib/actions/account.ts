@@ -1,9 +1,60 @@
 "use server";
 
 import bcrypt from "bcryptjs";
+import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { changePasswordSchema } from "@/lib/validations";
+import {
+  DEFAULT_MASCOT_COLOR,
+  DEFAULT_MASCOT_EXPRESSION,
+  toMascotColorKey,
+  toMascotExpressionKey,
+  type MascotColorKey,
+  type MascotExpressionKey,
+} from "@/lib/mascot-presets";
+
+export type MascotSettings = {
+  mascotColor: MascotColorKey;
+  mascotExpression: MascotExpressionKey;
+};
+
+export async function getMyMascotSettings(): Promise<MascotSettings> {
+  const session = await auth();
+  const userId = session?.user?.id;
+  if (!userId) {
+    return { mascotColor: DEFAULT_MASCOT_COLOR, mascotExpression: DEFAULT_MASCOT_EXPRESSION };
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { mascotColor: true, mascotExpression: true },
+  });
+  if (!user) {
+    return { mascotColor: DEFAULT_MASCOT_COLOR, mascotExpression: DEFAULT_MASCOT_EXPRESSION };
+  }
+
+  return {
+    mascotColor: toMascotColorKey(user.mascotColor),
+    mascotExpression: toMascotExpressionKey(user.mascotExpression),
+  };
+}
+
+export async function updateMascotAction(color: MascotColorKey, expression: MascotExpressionKey): Promise<void> {
+  const session = await auth();
+  const userId = session?.user?.id;
+  if (!userId) {
+    throw new Error("ログインが必要です");
+  }
+
+  await prisma.user.update({
+    where: { id: userId },
+    data: { mascotColor: color, mascotExpression: expression },
+  });
+
+  revalidatePath("/");
+  revalidatePath("/[username]", "page");
+}
 
 export type ChangePasswordFormState = {
   error?: string;
