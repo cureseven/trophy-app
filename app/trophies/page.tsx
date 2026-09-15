@@ -34,7 +34,9 @@ export default async function TrophiesPage({
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
           {trophies.map((t) => (
-            <TrophyCard key={t.id} trophy={t} />
+            <Link key={t.id} href={`/trophies/${t.id}/edit`} className="block">
+              <TrophyCard trophy={t} />
+            </Link>
           ))}
         </div>
       )}

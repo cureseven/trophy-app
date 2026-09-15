@@ -2,12 +2,20 @@
 
 import { useActionState, useState } from "react";
 import { useRouter } from "next/navigation";
-import { createTrophyAction, type CreateTrophyFormState } from "@/lib/actions/trophy";
+import { saveTrophyAction, type SaveTrophyFormState } from "@/lib/actions/trophy";
 import { CelebrationOverlay } from "@/components/CelebrationOverlay";
 
 type Category = { id: string; name: string };
 
-const initialState: CreateTrophyFormState = {};
+type TrophyEditData = {
+  id: string;
+  title: string;
+  memo: string | null;
+  achievedAt: Date;
+  categoryId: string | null;
+};
+
+const initialState: SaveTrophyFormState = {};
 
 function todayString(): string {
   const d = new Date();
@@ -16,10 +24,20 @@ function todayString(): string {
   return local.toISOString().slice(0, 10);
 }
 
-export function TrophyForm({ categories }: { categories: Category[] }) {
-  const [state, formAction, isPending] = useActionState(createTrophyAction, initialState);
-  const [titleLength, setTitleLength] = useState(0);
-  const [memoLength, setMemoLength] = useState(0);
+function dateToInputValue(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+
+export function TrophyForm({
+  categories,
+  trophy,
+}: {
+  categories: Category[];
+  trophy?: TrophyEditData;
+}) {
+  const [state, formAction, isPending] = useActionState(saveTrophyAction, initialState);
+  const [titleLength, setTitleLength] = useState(trophy?.title.length ?? 0);
+  const [memoLength, setMemoLength] = useState(trophy?.memo?.length ?? 0);
   const router = useRouter();
 
   if (state.success) {
@@ -38,6 +56,8 @@ export function TrophyForm({ categories }: { categories: Category[] }) {
       action={formAction}
       className="space-y-5 bg-card rounded-3xl p-6 shadow-sm border border-border"
     >
+      {trophy && <input type="hidden" name="id" value={trophy.id} />}
+
       <div>
         <label className="block text-sm font-bold text-foreground mb-1" htmlFor="title">
           達成したこと
@@ -47,6 +67,7 @@ export function TrophyForm({ categories }: { categories: Category[] }) {
           name="title"
           maxLength={40}
           required
+          defaultValue={trophy?.title}
           onChange={(e) => setTitleLength(e.target.value.length)}
           placeholder="例: 5km完走した！"
           className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
@@ -63,6 +84,7 @@ export function TrophyForm({ categories }: { categories: Category[] }) {
           name="memo"
           maxLength={200}
           rows={3}
+          defaultValue={trophy?.memo ?? ""}
           onChange={(e) => setMemoLength(e.target.value.length)}
           placeholder="詳しく振り返っておこう"
           className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-accent resize-none"
@@ -78,7 +100,7 @@ export function TrophyForm({ categories }: { categories: Category[] }) {
           id="achievedAt"
           name="achievedAt"
           type="date"
-          defaultValue={todayString()}
+          defaultValue={trophy ? dateToInputValue(trophy.achievedAt) : todayString()}
           required
           className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
         />
@@ -91,7 +113,7 @@ export function TrophyForm({ categories }: { categories: Category[] }) {
         <select
           id="categoryId"
           name="categoryId"
-          defaultValue=""
+          defaultValue={trophy?.categoryId ?? ""}
           className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
         >
           <option value="">選択しない</option>
@@ -116,7 +138,7 @@ export function TrophyForm({ categories }: { categories: Category[] }) {
         disabled={isPending}
         className="w-full rounded-full bg-accent hover:bg-accent-strong transition-colors text-white font-bold py-3 shadow-md disabled:opacity-60"
       >
-        {isPending ? "登録中..." : "トロフィーを登録する"}
+        {isPending ? "保存中..." : trophy ? "変更を保存する" : "トロフィーを登録する"}
       </button>
     </form>
   );

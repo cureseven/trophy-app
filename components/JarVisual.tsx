@@ -10,6 +10,16 @@ type JarVisualProps = {
 
 const JAR_CAPACITY = 30;
 
+const BEAKER_PATH =
+  "M52 44 L66 248 Q68 258 78 258 L142 258 Q152 258 154 248 L165 50 L176 38 L160 44 L148 40 Z";
+
+const TICK_MARKS = [
+  { x1: 56.5, y: 110, x2: 68.5 },
+  { x1: 59.3, y: 150, x2: 71.3 },
+  { x1: 62, y: 190, x2: 74 },
+  { x1: 64.8, y: 230, x2: 76.8 },
+];
+
 function pseudoRandom(seed: number): number {
   const x = Math.sin(seed * 999) * 10000;
   return x - Math.floor(x);
@@ -22,10 +32,10 @@ export function JarVisual({ count, size = "large", maxVisible = JAR_CAPACITY }: 
   const visibleCount = Math.min(count, maxVisible);
   const overflow = count - visibleCount;
 
-  const innerLeft = 55;
-  const innerRight = 165;
+  const innerLeft = 68;
+  const innerRight = 132;
   const innerBottom = 250;
-  const innerTop = 95;
+  const innerTop = 100;
   const perRow = 6;
 
   const trophies = Array.from({ length: visibleCount }, (_, i) => {
@@ -42,31 +52,39 @@ export function JarVisual({ count, size = "large", maxVisible = JAR_CAPACITY }: 
   return (
     <div className="relative inline-block" style={{ width, height }}>
       <svg viewBox="0 0 220 280" width={width} height={height} className="overflow-visible">
-        <rect x="78" y="8" width="64" height="18" rx="7" fill="var(--accent-strong)" />
-        <rect x="64" y="22" width="92" height="16" rx="6" fill="var(--accent)" />
+        {/* ビーカー本体(ガラス) */}
         <path
-          d="M62 46
-             Q62 38 76 38
-             L144 38
-             Q158 38 158 46
-             L172 232
-             Q172 262 142 262
-             L78 262
-             Q48 262 48 232
-             Z"
-          fill="rgba(255,255,255,0.5)"
-          stroke="rgba(210,180,130,0.55)"
+          d={BEAKER_PATH}
+          fill="rgba(255,255,255,0.4)"
+          stroke="rgba(150,165,175,0.6)"
           strokeWidth="3"
+          strokeLinejoin="round"
         />
+
+        {/* ハイライト */}
         <path
-          d="M68 54 L62 224"
+          d="M60 54 L70 240"
           stroke="rgba(255,255,255,0.85)"
-          strokeWidth="7"
+          strokeWidth="6"
           strokeLinecap="round"
         />
 
+        {/* 目盛り */}
+        {TICK_MARKS.map((t) => (
+          <line
+            key={t.y}
+            x1={t.x1}
+            y1={t.y}
+            x2={t.x2}
+            y2={t.y}
+            stroke="rgba(150,165,175,0.6)"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        ))}
+
         <clipPath id={`jar-clip-${size}`}>
-          <path d="M62 46 Q62 38 76 38 L144 38 Q158 38 158 46 L172 232 Q172 262 142 262 L78 262 Q48 262 48 232 Z" />
+          <path d={BEAKER_PATH} />
         </clipPath>
 
         <g clipPath={`url(#jar-clip-${size})`}>
