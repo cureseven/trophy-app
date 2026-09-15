@@ -12,7 +12,9 @@ export function TrophyVisibilityToggle({ trophyId, initialIsPublic }: TrophyVisi
   const [isPublic, setIsPublic] = useState(initialIsPublic);
   const [isPending, startTransition] = useTransition();
 
-  function handleToggle() {
+  function handleToggle(e: React.MouseEvent<HTMLButtonElement>) {
+    e.preventDefault();
+    e.stopPropagation();
     const next = !isPublic;
     setIsPublic(next);
     startTransition(async () => {
@@ -26,6 +28,7 @@ export function TrophyVisibilityToggle({ trophyId, initialIsPublic }: TrophyVisi
       onClick={handleToggle}
       disabled={isPending}
       aria-pressed={isPublic}
+      aria-label={isPublic ? "公開中(タップで非公開にする)" : "非公開(タップで公開にする)"}
       className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors disabled:opacity-60 ${
         isPublic ? "bg-accent" : "bg-border"
       }`}
