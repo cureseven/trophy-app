@@ -25,6 +25,21 @@ function pseudoRandom(seed: number): number {
   return x - Math.floor(x);
 }
 
+function computeGridLayout(count: number, availWidth: number, availHeight: number, maxSize: number) {
+  if (count === 0) {
+    return { cols: 0, rows: 0, size: maxSize };
+  }
+  let best = { cols: 1, rows: count, size: 0 };
+  for (let cols = 1; cols <= count; cols++) {
+    const rows = Math.ceil(count / cols);
+    const size = Math.min(availWidth / cols, availHeight / rows, maxSize);
+    if (size > best.size) {
+      best = { cols, rows, size };
+    }
+  }
+  return best;
+}
+
 export function JarVisual({
   trophies,
   shape = DEFAULT_JAR_SHAPE,
@@ -38,22 +53,27 @@ export function JarVisual({
   const count = trophies.length;
   const visibleTrophies = trophies.slice(0, Math.min(count, maxVisible));
   const overflow = count - visibleTrophies.length;
-  const trophySize = isLarge ? 40 : 26;
+  const baseTrophySize = isLarge ? 40 : 26;
 
   const jarDef = JAR_SHAPES[shape];
   const { innerLeft, innerRight, innerTop, innerBottom } = jarDef;
-  const perRow = 4;
+  const availWidth = innerRight - innerLeft;
+  const availHeight = innerBottom - innerTop;
+
+  const layout = computeGridLayout(visibleTrophies.length, availWidth, availHeight, baseTrophySize);
+  const trophySize = layout.size * 0.82;
+  const colSpacing = layout.cols > 0 ? availWidth / layout.cols : availWidth;
+  const rowSpacing = layout.rows > 0 ? availHeight / layout.rows : availHeight;
+  const jitterRange = Math.min(colSpacing, rowSpacing) * 0.1;
 
   const positions = visibleTrophies.map((_, i) => {
     const jitterX = pseudoRandom(i + 1);
     const jitterY = pseudoRandom(i + 50);
-    const layer = Math.floor(i / perRow);
-    const posInLayer = i % perRow;
-    const x =
-      innerLeft + ((posInLayer + 0.5) / perRow) * (innerRight - innerLeft) + (jitterX - 0.5) * 12;
-    const y = Math.max(innerBottom - layer * 18 - jitterY * 10, innerTop);
-    const rotate = (pseudoRandom(i + 100) - 0.5) * 30;
-    return { x, y, rotate };
+    const layer = Math.floor(i / layout.cols);
+    const posInLayer = i % layout.cols;
+    const x = innerLeft + (posInLayer + 0.5) * colSpacing + (jitterX - 0.5) * jitterRange;
+    const y = innerBottom - (layer + 0.5) * rowSpacing + (jitterY - 0.5) * jitterRange;
+    return { x, y };
   });
 
   return (
@@ -82,14 +102,13 @@ export function JarVisual({
                 height={trophySize}
                 viewBox="0 0 100 100"
                 initial={{ y: pos.y - 60 - trophySize / 2, opacity: 0 }}
-                animate={{ y: pos.y - trophySize / 2, opacity: 1, rotate: pos.rotate }}
+                animate={{ y: pos.y - trophySize / 2, opacity: 1 }}
                 transition={{
                   delay: Math.min(idx * 0.03, 0.9),
                   type: "spring",
                   stiffness: 260,
                   damping: 16,
                 }}
-                style={{ transformOrigin: `${trophySize / 2}px ${trophySize / 2}px` }}
               >
                 <TrophyMascotGraphic
                   cupGradientId={`jar-cup-${uid}-${idx}`}
