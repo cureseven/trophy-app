@@ -1,10 +1,11 @@
 "use client";
 
-import { useId } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useId, useRef } from "react";
+import Matter from "matter-js";
 import { TrophyMascotGraphic } from "@/components/TrophyMascot";
 import { toMascotColorKey, toMascotExpressionKey } from "@/lib/mascot-presets";
 import { JAR_SHAPES, DEFAULT_JAR_SHAPE, type JarShapeKey } from "@/lib/jar-shapes";
+import { buildJarWalls, getJarMouth } from "@/lib/jar-physics";
 
 export type JarTrophyData = {
   mascotColor: string;
@@ -25,21 +26,6 @@ function pseudoRandom(seed: number): number {
   return x - Math.floor(x);
 }
 
-function computeGridLayout(count: number, availWidth: number, availHeight: number, maxSize: number) {
-  if (count === 0) {
-    return { cols: 0, rows: 0, size: maxSize };
-  }
-  let best = { cols: 1, rows: count, size: 0 };
-  for (let cols = 1; cols <= count; cols++) {
-    const rows = Math.ceil(count / cols);
-    const size = Math.min(availWidth / cols, availHeight / rows, maxSize);
-    if (size > best.size) {
-      best = { cols, rows, size };
-    }
-  }
-  return best;
-}
-
 export function JarVisual({
   trophies,
   shape = DEFAULT_JAR_SHAPE,
@@ -53,28 +39,149 @@ export function JarVisual({
   const count = trophies.length;
   const visibleTrophies = trophies.slice(0, Math.min(count, maxVisible));
   const overflow = count - visibleTrophies.length;
-  const baseTrophySize = isLarge ? 40 : 26;
+  const trophySize = isLarge ? 40 : 26;
+  const trophyRadius = trophySize / 2;
 
   const jarDef = JAR_SHAPES[shape];
-  const { innerLeft, innerRight, innerTop, innerBottom } = jarDef;
-  const availWidth = innerRight - innerLeft;
-  const availHeight = innerBottom - innerTop;
+  const mouth = getJarMouth(shape);
+  const groupRefs = useRef<(SVGGElement | null)[]>([]);
 
-  const layout = computeGridLayout(visibleTrophies.length, availWidth, availHeight, baseTrophySize);
-  const trophySize = layout.size * 0.82;
-  const colSpacing = layout.cols > 0 ? availWidth / layout.cols : availWidth;
-  const rowSpacing = layout.rows > 0 ? availHeight / layout.rows : availHeight;
-  const jitterRange = Math.min(colSpacing, rowSpacing) * 0.1;
+  // Some jar necks (goldfish, milk) are narrower than a trophy's full visual
+  // size. Cap the invisible collision circle so it can actually pass through
+  // the opening it's meant to fall in from; the rendered mascot icon keeps
+  // its normal size regardless.
+  const mouthWidth = mouth.x2 - mouth.x1;
+  const physicsRadius = Math.min(trophyRadius * 0.88, (mouthWidth / 2) * 0.6);
 
-  const positions = visibleTrophies.map((_, i) => {
-    const jitterX = pseudoRandom(i + 1);
-    const jitterY = pseudoRandom(i + 50);
-    const layer = Math.floor(i / layout.cols);
-    const posInLayer = i % layout.cols;
-    const x = innerLeft + (posInLayer + 0.5) * colSpacing + (jitterX - 0.5) * jitterRange;
-    const y = innerBottom - (layer + 0.5) * rowSpacing + (jitterY - 0.5) * jitterRange;
+  function spawnPosition(idx: number) {
+    const margin = physicsRadius * 1.15;
+    const span = Math.max(mouthWidth - margin * 2, 1);
+    const x = mouth.x1 + margin + pseudoRandom(idx + 1) * span;
+    // Kept close to the mouth: a long fall before a body first meets the
+    // walls builds up enough speed that a single physics step can carry it
+    // past a wall's thickness entirely (tunnelling), which then reads as an
+    // explosive, physically-implausible launch once it does hit something.
+    const y = mouth.y - 20 - pseudoRandom(idx + 50) * 10;
     return { x, y };
-  });
+  }
+
+  function applyTransform(el: SVGGElement, x: number, y: number, angleRad: number) {
+    const deg = (angleRad * 180) / Math.PI;
+    el.setAttribute("transform", `translate(${x} ${y}) rotate(${deg})`);
+  }
+
+  useEffect(() => {
+    groupRefs.current.forEach((el, idx) => {
+      if (!el) {
+        return;
+      }
+      const spawn = spawnPosition(idx);
+      applyTransform(el, spawn.x, spawn.y, 0);
+    });
+
+    if (visibleTrophies.length === 0) {
+      return;
+    }
+
+    const engine = Matter.Engine.create({
+      positionIterations: 12,
+      velocityIterations: 10,
+    });
+    engine.gravity.y = 1;
+
+    const walls = buildJarWalls(shape, 8);
+    Matter.Composite.add(engine.world, walls);
+
+    // Bodies are dropped in one at a time rather than all created at once:
+    // each has time to fall clear of the mouth before the next arrives, so
+    // they never spawn overlapping one another there.
+    const bodies: Matter.Body[] = [];
+    const timeouts: ReturnType<typeof setTimeout>[] = [];
+    visibleTrophies.forEach((_, idx) => {
+      const timeout = setTimeout(() => {
+        const spawn = spawnPosition(idx);
+        const body = Matter.Bodies.circle(spawn.x, spawn.y, physicsRadius, {
+          restitution: 0,
+          friction: 0.5,
+          frictionAir: 0.02,
+          density: 0.001,
+        });
+        bodies[idx] = body;
+        Matter.Composite.add(engine.world, body);
+      }, idx * 220);
+      timeouts.push(timeout);
+    });
+
+    let running = true;
+    let lastTime = performance.now();
+    let accumulator = 0;
+    const FIXED_STEP = 1000 / 60;
+
+    function tick(now: number) {
+      if (!running) {
+        return;
+      }
+      // Step the engine at a fixed, small dt regardless of the actual frame
+      // rate. A single large variable-sized update (e.g. after a slow frame)
+      // lets fast-moving circles tunnel through the thin wall segments.
+      accumulator += Math.min(now - lastTime, 100);
+      lastTime = now;
+      while (accumulator >= FIXED_STEP) {
+        Matter.Engine.update(engine, FIXED_STEP);
+        accumulator -= FIXED_STEP;
+
+        // Safety net: a body wedged between two nearly-parallel wall
+        // segments (or landing squarely on another body) can occasionally
+        // pick up an unrealistic, explosive velocity from the solver's
+        // penetration correction. Clamping speed every step keeps a rare
+        // bad correction from ever being visible, without touching the
+        // jar's day-to-day settling behaviour.
+        bodies.forEach((body) => {
+          const speed = Math.hypot(body.velocity.x, body.velocity.y);
+          const MAX_SPEED = 12;
+          if (speed > MAX_SPEED) {
+            const scale = MAX_SPEED / speed;
+            Matter.Body.setVelocity(body, { x: body.velocity.x * scale, y: body.velocity.y * scale });
+          }
+        });
+      }
+
+      bodies.forEach((body, idx) => {
+        // Safety net: on rare occasions the solver can launch a body wedged
+        // in a tight curved passage well outside the jar entirely. Rather
+        // than let it vanish off-screen forever, drop it back in to re-settle.
+        const escaped =
+          !Number.isFinite(body.position.x) ||
+          !Number.isFinite(body.position.y) ||
+          body.position.y > jarDef.innerBottom + 40 ||
+          Math.abs(body.position.x - 110) > 160;
+        if (escaped) {
+          const respawn = spawnPosition(idx);
+          Matter.Body.setPosition(body, respawn);
+          Matter.Body.setVelocity(body, { x: 0, y: 0 });
+          Matter.Body.setAngularVelocity(body, 0);
+        }
+
+        const el = groupRefs.current[idx];
+        if (el) {
+          applyTransform(el, body.position.x, body.position.y, body.angle);
+        }
+      });
+
+      requestAnimationFrame(tick);
+    }
+
+    const frame = requestAnimationFrame(tick);
+
+    return () => {
+      running = false;
+      cancelAnimationFrame(frame);
+      timeouts.forEach(clearTimeout);
+      Matter.Composite.clear(engine.world, false);
+      Matter.Engine.clear(engine);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shape, trophySize, visibleTrophies.length]);
 
   return (
     <div className="relative inline-block" style={{ width, height }}>
@@ -92,23 +199,14 @@ export function JarVisual({
         </clipPath>
 
         <g clipPath={`url(#jar-clip-${uid})`}>
-          {visibleTrophies.map((trophy, idx) => {
-            const pos = positions[idx];
-            return (
-              <motion.svg
-                key={idx}
-                x={pos.x - trophySize / 2}
+          {visibleTrophies.map((trophy, idx) => (
+            <g key={idx} ref={(el) => { groupRefs.current[idx] = el; }}>
+              <svg
+                x={-trophyRadius}
+                y={-trophyRadius}
                 width={trophySize}
                 height={trophySize}
                 viewBox="0 0 100 100"
-                initial={{ y: pos.y - 60 - trophySize / 2, opacity: 0 }}
-                animate={{ y: pos.y - trophySize / 2, opacity: 1 }}
-                transition={{
-                  delay: Math.min(idx * 0.03, 0.9),
-                  type: "spring",
-                  stiffness: 260,
-                  damping: 16,
-                }}
               >
                 <TrophyMascotGraphic
                   cupGradientId={`jar-cup-${uid}-${idx}`}
@@ -116,9 +214,9 @@ export function JarVisual({
                   color={toMascotColorKey(trophy.mascotColor)}
                   expression={toMascotExpressionKey(trophy.mascotExpression)}
                 />
-              </motion.svg>
-            );
-          })}
+              </svg>
+            </g>
+          ))}
         </g>
       </svg>
       {overflow > 0 && (
