@@ -39,7 +39,7 @@ export function JarVisual({
   const count = trophies.length;
   const visibleTrophies = trophies.slice(0, Math.min(count, maxVisible));
   const overflow = count - visibleTrophies.length;
-  const trophySize = isLarge ? 40 : 26;
+  const trophySize = isLarge ? 40 : 52;
   const trophyRadius = trophySize / 2;
 
   const jarDef = JAR_SHAPES[shape];
