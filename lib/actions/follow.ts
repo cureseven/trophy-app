@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { getTranslations } from "next-intl/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { toMascotColorKey, toMascotExpressionKey, type MascotColorKey, type MascotExpressionKey } from "@/lib/mascot-presets";
 
 async function requireUserId(): Promise<string> {
   const session = await auth();
@@ -65,6 +66,8 @@ export type FollowListEntry = {
   id: string;
   username: string;
   isFollowedByMe: boolean;
+  mascotColor: MascotColorKey;
+  mascotExpression: MascotExpressionKey;
 };
 
 export async function getFollowers(userId: string): Promise<FollowListEntry[]> {
@@ -73,7 +76,9 @@ export async function getFollowers(userId: string): Promise<FollowListEntry[]> {
   const rows = await prisma.follow.findMany({
     where: { followingId: userId },
     orderBy: { createdAt: "desc" },
-    include: { follower: { select: { id: true, username: true } } },
+    include: {
+      follower: { select: { id: true, username: true, mascotColor: true, mascotExpression: true } },
+    },
   });
 
   const myFollowingIds = currentUserId
@@ -91,6 +96,8 @@ export async function getFollowers(userId: string): Promise<FollowListEntry[]> {
     id: r.follower.id,
     username: r.follower.username,
     isFollowedByMe: myFollowingIds.has(r.follower.id),
+    mascotColor: toMascotColorKey(r.follower.mascotColor),
+    mascotExpression: toMascotExpressionKey(r.follower.mascotExpression),
   }));
 }
 
@@ -100,7 +107,7 @@ export async function getDiscoverableUsers(): Promise<FollowListEntry[]> {
   const [users, following] = await Promise.all([
     prisma.user.findMany({
       where: { id: { not: currentUserId } },
-      select: { id: true, username: true },
+      select: { id: true, username: true, mascotColor: true, mascotExpression: true },
     }),
     prisma.follow.findMany({
       where: { followerId: currentUserId },
@@ -114,6 +121,8 @@ export async function getDiscoverableUsers(): Promise<FollowListEntry[]> {
     id: u.id,
     username: u.username,
     isFollowedByMe: followingIds.has(u.id),
+    mascotColor: toMascotColorKey(u.mascotColor),
+    mascotExpression: toMascotExpressionKey(u.mascotExpression),
   }));
 }
 
@@ -123,7 +132,9 @@ export async function getFollowing(userId: string): Promise<FollowListEntry[]> {
   const rows = await prisma.follow.findMany({
     where: { followerId: userId },
     orderBy: { createdAt: "desc" },
-    include: { following: { select: { id: true, username: true } } },
+    include: {
+      following: { select: { id: true, username: true, mascotColor: true, mascotExpression: true } },
+    },
   });
 
   const myFollowingIds = currentUserId
@@ -141,5 +152,7 @@ export async function getFollowing(userId: string): Promise<FollowListEntry[]> {
     id: r.following.id,
     username: r.following.username,
     isFollowedByMe: myFollowingIds.has(r.following.id),
+    mascotColor: toMascotColorKey(r.following.mascotColor),
+    mascotExpression: toMascotExpressionKey(r.following.mascotExpression),
   }));
 }
