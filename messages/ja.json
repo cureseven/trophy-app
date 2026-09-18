@@ -134,7 +134,15 @@
     "followers": "フォロワー",
     "following": "フォロー中",
     "customize": "トロフィーをカスタマイズ",
-    "changePassword": "パスワード変更"
+    "changePassword": "パスワード変更",
+    "deleteAccount": "アカウントを削除"
+  },
+  "deleteAccount": {
+    "title": "アカウント削除",
+    "warning": "アカウントを削除すると、すべてのトロフィー・カテゴリ・フォロー関係が完全に削除されます。この操作は取り消せません。",
+    "passwordLabel": "パスワードを入力して確認してください",
+    "submit": "アカウントを完全に削除する",
+    "submitting": "削除中..."
   },
   "customize": {
     "title": "トロフィーをカスタマイズ",

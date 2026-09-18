@@ -134,7 +134,15 @@
     "followers": "followers",
     "following": "following",
     "customize": "Customize your trophy",
-    "changePassword": "Change password"
+    "changePassword": "Change password",
+    "deleteAccount": "Delete account"
+  },
+  "deleteAccount": {
+    "title": "Delete account",
+    "warning": "Deleting your account permanently removes all your trophies, categories, and follow relationships. This cannot be undone.",
+    "passwordLabel": "Enter your password to confirm",
+    "submit": "Permanently delete my account",
+    "submitting": "Deleting..."
   },
   "customize": {
     "title": "Customize your trophy",
