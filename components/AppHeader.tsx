@@ -22,7 +22,6 @@ export async function AppHeader() {
         <span className="font-extrabold text-lg text-foreground">Trophy Jar</span>
       </Link>
       <div className="flex items-center gap-4">
-        <LanguageSwitcher />
         {isLoggedIn ? (
           <>
             <Link
@@ -44,6 +43,7 @@ export async function AppHeader() {
           </>
         ) : (
           <>
+            <LanguageSwitcher />
             <Link
               href="/login"
               className="text-sm font-bold text-foreground-soft hover:text-foreground transition-colors"
