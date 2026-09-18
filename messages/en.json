@@ -114,6 +114,7 @@
     "backHome": "Back to home",
     "followers": "{count} followers",
     "following": "{count} following",
+    "given": "{count} given",
     "giveButton": "Give a trophy",
     "tapToViewList": "Tap to see the list",
     "count": "{count, plural, one {# trophy} other {# trophies}}"
@@ -163,6 +164,11 @@
     "changed": "Password changed",
     "submit": "Change password",
     "submitting": "Changing..."
+  },
+  "given": {
+    "title": "Given trophies",
+    "empty": "You haven't given any trophies yet",
+    "to": "Given to {username}"
   },
   "mascotColors": {
     "gold": "Gold",

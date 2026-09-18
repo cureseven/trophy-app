@@ -43,9 +43,9 @@ export function HomeView({
           <Link href="/settings/following" className="hover:text-foreground transition-colors">
             <span className="font-bold text-foreground">{followingCount}</span> {t("following")}
           </Link>
-          <span>
+          <Link href="/settings/given" className="hover:text-foreground transition-colors">
             <span className="font-bold text-foreground">{givenCount}</span> {t("given")}
-          </span>
+          </Link>
         </div>
       </div>
 
