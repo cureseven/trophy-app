@@ -3,6 +3,7 @@ import { Link, redirect } from "@/i18n/navigation";
 import { ChevronRight } from "lucide-react";
 import { auth } from "@/auth";
 import { getFollowCounts } from "@/lib/actions/follow";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 export default async function SettingsPage() {
   const session = await auth();
@@ -35,6 +36,10 @@ export default async function SettingsPage() {
       </section>
 
       <section className="space-y-2">
+        <div className="flex items-center justify-between bg-card rounded-2xl p-4 border border-border">
+          <span className="font-bold text-foreground">{t("language")}</span>
+          <LanguageSwitcher />
+        </div>
         <Link
           href="/settings/customize"
           className="flex items-center justify-between bg-card rounded-2xl p-4 border border-border hover:bg-background transition-colors"
