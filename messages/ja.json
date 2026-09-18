@@ -114,6 +114,7 @@
     "backHome": "ホームに戻る",
     "followers": "フォロワー {count}",
     "following": "フォロー中 {count}",
+    "given": "贈った数 {count}",
     "giveButton": "トロフィーをあげる",
     "tapToViewList": "タップして一覧を見る",
     "count": "{count}個"
@@ -163,6 +164,11 @@
     "changed": "パスワードを変更しました",
     "submit": "パスワードを変更する",
     "submitting": "変更中..."
+  },
+  "given": {
+    "title": "贈った履歴",
+    "empty": "まだ誰にもトロフィーを贈っていません",
+    "to": "{username} さんへ贈った"
   },
   "mascotColors": {
     "gold": "ゴールド",

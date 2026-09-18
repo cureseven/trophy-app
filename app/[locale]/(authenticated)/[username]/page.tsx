@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { auth } from "@/auth";
 import { getPublicProfile, getAllTrophyMascots } from "@/lib/actions/profile";
 import { getFollowCounts, isFollowing } from "@/lib/actions/follow";
+import { getGivenTrophyCount } from "@/lib/actions/gift";
 import { JarVisual } from "@/components/JarVisual";
 import { FollowButton } from "@/components/FollowButton";
 
@@ -22,9 +23,10 @@ export default async function UserProfilePage({
   const session = await auth();
   const isSelf = session?.user?.id === profile.id;
 
-  const [trophies, counts, followingAlready, t] = await Promise.all([
+  const [trophies, counts, givenCount, followingAlready, t] = await Promise.all([
     getAllTrophyMascots(profile.id),
     getFollowCounts(profile.id),
+    getGivenTrophyCount(profile.id),
     isSelf ? Promise.resolve(false) : isFollowing(profile.id),
     getTranslations("profile"),
   ]);
@@ -44,6 +46,13 @@ export default async function UserProfilePage({
           <div className="flex gap-4 text-sm text-foreground-soft mt-1">
             <span>{t("followers", { count: counts.followers })}</span>
             <span>{t("following", { count: counts.following })}</span>
+            {isSelf ? (
+              <Link href="/settings/given" className="hover:text-foreground transition-colors">
+                {t("given", { count: givenCount })}
+              </Link>
+            ) : (
+              <span>{t("given", { count: givenCount })}</span>
+            )}
           </div>
         </div>
         {!isSelf && (
