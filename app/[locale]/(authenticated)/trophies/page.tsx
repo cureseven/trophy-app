@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Plus } from "lucide-react";
 import { getTrophies, getCategoriesWithCounts } from "@/lib/actions/trophy";
-import { getLikeCounts } from "@/lib/actions/like";
+import { getLikeCounts, getMyLikedTrophyIds } from "@/lib/actions/like";
 import { TrophyCard } from "@/components/TrophyCard";
 
 export default async function TrophiesPage({
@@ -18,7 +18,11 @@ export default async function TrophiesPage({
     getTranslations("trophyList"),
   ]);
   const activeCategory = categories.find((c) => c.id === categoryId);
-  const likeCounts = await getLikeCounts(trophies.map((trophy) => trophy.id));
+  const trophyIds = trophies.map((trophy) => trophy.id);
+  const [likeCounts, likedIds] = await Promise.all([
+    getLikeCounts(trophyIds),
+    getMyLikedTrophyIds(trophyIds),
+  ]);
 
   return (
     <main className="flex-1 w-full max-w-3xl mx-auto px-4 py-8 pb-24">
@@ -39,7 +43,13 @@ export default async function TrophiesPage({
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
           {trophies.map((trophy) => (
             <Link key={trophy.id} href={`/trophies/${trophy.id}/edit`} className="block">
-              <TrophyCard trophy={trophy} showVisibilityToggle likeCount={likeCounts[trophy.id] ?? 0} />
+              <TrophyCard
+                trophy={trophy}
+                showVisibilityToggle
+                likeCount={likeCounts[trophy.id] ?? 0}
+                likedByMe={likedIds.has(trophy.id)}
+                canLike
+              />
             </Link>
           ))}
         </div>
