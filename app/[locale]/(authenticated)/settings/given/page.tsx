@@ -38,7 +38,7 @@ export default async function GivenTrophiesPage() {
           {given.map((entry) => (
             <li
               key={entry.id}
-              className="flex items-center gap-3 bg-card rounded-2xl p-4 border border-border"
+              className="flex items-start gap-3 bg-card rounded-2xl p-4 border border-border"
             >
               <TrophyMascot
                 size={40}
@@ -47,8 +47,21 @@ export default async function GivenTrophiesPage() {
               />
               <div className="flex-1 min-w-0">
                 <p className="font-bold text-foreground truncate">{entry.title}</p>
-                <p className="text-xs text-foreground-soft">
-                  {tGiven("to", { username: entry.recipientUsername })} ・ {formatDate(entry.achievedAt)}
+                {entry.memo && (
+                  <p className="text-sm text-foreground-soft mt-1 whitespace-pre-wrap break-words">
+                    {entry.memo}
+                  </p>
+                )}
+                <p className="text-xs text-foreground-soft mt-1">
+                  {tGiven.rich("to", {
+                    username: entry.recipientUsername,
+                    link: (chunks) => (
+                      <Link href={`/${entry.recipientUsername}`} className="font-bold hover:underline">
+                        {chunks}
+                      </Link>
+                    ),
+                  })}{" "}
+                  ・ {formatDate(entry.achievedAt)}
                 </p>
               </div>
             </li>

@@ -168,7 +168,7 @@
   "given": {
     "title": "贈った履歴",
     "empty": "まだ誰にもトロフィーを贈っていません",
-    "to": "{username} さんへ贈った"
+    "to": "<link>{username}</link> さんへ贈った"
   },
   "mascotColors": {
     "gold": "ゴールド",
