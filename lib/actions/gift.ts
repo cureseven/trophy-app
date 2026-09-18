@@ -12,6 +12,10 @@ export type GiveTrophyFormState = {
   success?: boolean;
 };
 
+export async function getGivenTrophyCount(userId: string): Promise<number> {
+  return prisma.trophy.count({ where: { givenByUserId: userId } });
+}
+
 export async function giveTrophyAction(
   targetUserId: string,
   _prevState: GiveTrophyFormState,

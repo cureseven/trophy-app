@@ -16,6 +16,7 @@ type HomeViewProps = {
   categories: CategoryData[];
   followerCount: number;
   followingCount: number;
+  givenCount: number;
   jarShape: JarShapeKey;
 };
 
@@ -25,6 +26,7 @@ export function HomeView({
   categories,
   followerCount,
   followingCount,
+  givenCount,
   jarShape,
 }: HomeViewProps) {
   const [view, setView] = useState<"all" | "category">("all");
@@ -41,6 +43,9 @@ export function HomeView({
           <Link href="/settings/following" className="hover:text-foreground transition-colors">
             <span className="font-bold text-foreground">{followingCount}</span> {t("following")}
           </Link>
+          <span>
+            <span className="font-bold text-foreground">{givenCount}</span> {t("given")}
+          </span>
         </div>
       </div>
 
