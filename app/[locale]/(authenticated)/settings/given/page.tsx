@@ -46,7 +46,7 @@ export default async function GivenTrophiesPage() {
                 expression={toMascotExpressionKey(entry.mascotExpression)}
               />
               <div className="flex-1 min-w-0">
-                <p className="font-bold text-foreground truncate">{entry.title}</p>
+                <p className="font-bold text-foreground break-words">{entry.title}</p>
                 {entry.memo && (
                   <p className="text-sm text-foreground-soft mt-1 whitespace-pre-wrap break-words">
                     {entry.memo}
