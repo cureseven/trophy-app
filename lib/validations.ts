@@ -40,7 +40,7 @@ export function createSignUpSchema(t: Translator) {
 
 export function createLoginSchema(t: Translator) {
   return z.object({
-    email: z.string().trim().email(t("emailInvalid")),
+    identifier: z.string().trim().min(1, t("identifierRequired")),
     password: z.string().min(1, t("passwordRequired")),
   });
 }

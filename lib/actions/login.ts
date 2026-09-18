@@ -20,7 +20,7 @@ export async function loginAction(
   ]);
 
   const parsed = createLoginSchema(tValidation).safeParse({
-    email: formData.get("email"),
+    identifier: formData.get("identifier"),
     password: formData.get("password"),
   });
 
@@ -33,7 +33,7 @@ export async function loginAction(
 
   try {
     await signIn("credentials", {
-      email: parsed.data.email,
+      identifier: parsed.data.identifier,
       password: parsed.data.password,
       redirectTo: homePath,
     });
