@@ -31,7 +31,7 @@ export default async function UserTrophiesPage({
   ]);
 
   return (
-    <main className="flex-1 w-full max-w-3xl mx-auto px-4 py-8 pb-24">
+    <main className="flex-1 w-full max-w-2xl mx-auto px-4 py-8 pb-24">
       <Link
         href={`/${profile.username}`}
         className="inline-flex items-center gap-1 text-sm text-foreground-soft mb-4"
@@ -46,7 +46,7 @@ export default async function UserTrophiesPage({
       {trophies.length === 0 ? (
         <p className="text-center text-foreground-soft py-16">{tList("emptyPublic")}</p>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+        <div className="flex flex-col gap-3">
           {trophies.map((trophy) => (
             <TrophyCard
               key={trophy.id}
