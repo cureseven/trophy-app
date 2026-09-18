@@ -24,13 +24,14 @@ export function LoginForm() {
       </div>
 
       <div>
-        <label className="block text-sm font-bold text-foreground mb-1" htmlFor="email">
-          {t("email")}
+        <label className="block text-sm font-bold text-foreground mb-1" htmlFor="identifier">
+          {t("identifier")}
         </label>
         <input
-          id="email"
-          name="email"
-          type="email"
+          id="identifier"
+          name="identifier"
+          type="text"
+          autoComplete="username"
           required
           onKeyDown={submitOnEnter}
           className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-accent"

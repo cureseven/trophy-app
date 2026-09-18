@@ -50,7 +50,7 @@ export async function signUpAction(
   const homePath = locale === routing.defaultLocale ? "/" : `/${locale}`;
 
   try {
-    await signIn("credentials", { email, password, redirectTo: homePath });
+    await signIn("credentials", { identifier: email, password, redirectTo: homePath });
   } catch (error) {
     if (error instanceof AuthError) {
       return { error: tErrors("autoLoginFailed") };

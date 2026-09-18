@@ -30,7 +30,7 @@
   "auth": {
     "login": {
       "title": "Log in",
-      "email": "Email",
+      "identifier": "Email or username",
       "password": "Password",
       "submit": "Log in",
       "submitting": "Logging in...",
@@ -199,6 +199,7 @@
     "usernameFormat": "Only letters, numbers, periods, and underscores are allowed",
     "usernameReserved": "This username can't be used",
     "emailInvalid": "Enter a valid email address",
+    "identifierRequired": "Enter your email or username",
     "passwordMin8": "Password must be at least 8 characters",
     "passwordMax": "Password is too long",
     "passwordRequired": "Enter a password",
