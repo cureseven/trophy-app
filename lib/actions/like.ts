@@ -28,6 +28,7 @@ export async function toggleLikeAction(trophyId: string): Promise<void> {
   }
 
   revalidatePath("/[locale]/[username]/trophies", "page");
+  revalidatePath("/[locale]/trophies", "page");
 }
 
 export async function getLikeCounts(trophyIds: string[]): Promise<Record<string, number>> {
