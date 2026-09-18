@@ -199,6 +199,11 @@
     "publicAria": "公開中(タップで非公開にする)",
     "privateAria": "非公開(タップで公開にする)"
   },
+  "like": {
+    "likeAria": "いいねする",
+    "unlikeAria": "いいねを取り消す",
+    "likersTitle": "いいねをくれた人 ({count})"
+  },
   "validation": {
     "usernameRequired": "ユーザーIDを入力してください",
     "usernameMax": "30文字以内で入力してください",
