@@ -17,8 +17,8 @@
     "signup": "Sign up"
   },
   "landingDemo": {
-    "title": "Try it without signing in",
-    "subtitle": "Enter something you achieved and press the button to add a trophy to the jar",
+    "title": "Turn small wins into trophies.",
+    "subtitle": "Enter what you achieved, tap the button, and get a trophy",
     "inputPlaceholder": "e.g. Did 10 push-ups today",
     "submitButton": "This is my trophy!",
     "count": "{count, plural, one {# trophy} other {# trophies}}",
@@ -116,6 +116,7 @@
     "following": "{count} following",
     "given": "{count} given",
     "giveButton": "Give a trophy",
+    "loginToInteract": "Log in to interact",
     "tapToViewList": "Tap to see the list",
     "count": "{count, plural, one {# trophy} other {# trophies}}"
   },
