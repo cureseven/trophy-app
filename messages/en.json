@@ -12,7 +12,20 @@
   },
   "header": {
     "settingsAria": "Account settings",
-    "logout": "Log out"
+    "logout": "Log out",
+    "login": "Log in",
+    "signup": "Sign up"
+  },
+  "landingDemo": {
+    "title": "Try it without signing in",
+    "subtitle": "Enter something you achieved and press the button to add a trophy to the jar",
+    "inputPlaceholder": "e.g. Did 10 push-ups today",
+    "submitButton": "This is my trophy!",
+    "count": "{count, plural, one {# trophy} other {# trophies}}",
+    "resetNote": "These demo trophies aren't saved — they'll disappear on reload.",
+    "ctaText": "Sign up to keep and grow your trophies for good",
+    "signupLink": "Sign up",
+    "loginLink": "Log in"
   },
   "auth": {
     "login": {

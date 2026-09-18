@@ -24,9 +24,10 @@ export const authConfig = {
       const { pathname, origin } = request.nextUrl;
       const { locale, path } = stripLocalePrefix(pathname);
       const isAuthPage = path === "/login" || path === "/signup";
+      const isPublicPage = isAuthPage || path === "/";
       const localePrefix = locale === routing.defaultLocale ? "" : `/${locale}`;
 
-      if (!isLoggedIn && !isAuthPage) {
+      if (!isLoggedIn && !isPublicPage) {
         return Response.redirect(new URL(`${localePrefix}/login`, origin));
       }
       if (isLoggedIn && isAuthPage) {

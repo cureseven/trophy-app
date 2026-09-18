@@ -12,7 +12,20 @@
   },
   "header": {
     "settingsAria": "アカウント設定",
-    "logout": "ログアウト"
+    "logout": "ログアウト",
+    "login": "ログイン",
+    "signup": "新規登録"
+  },
+  "landingDemo": {
+    "title": "ログインなしで試してみる",
+    "subtitle": "達成したことを入力して、ボタンを押すとジャーにトロフィーが増えます",
+    "inputPlaceholder": "例: 毎日腹筋10回できた",
+    "submitButton": "これが私のトロフィー！",
+    "count": "{count}個",
+    "resetNote": "※このデモのトロフィーは保存されません。リロードすると消えます",
+    "ctaText": "登録すると、トロフィーをずっと保存して育てられます",
+    "signupLink": "新規登録",
+    "loginLink": "ログイン"
   },
   "auth": {
     "login": {
