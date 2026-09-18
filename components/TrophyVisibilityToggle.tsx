@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
+import { Eye, EyeOff } from "lucide-react";
 import { toggleTrophyVisibilityAction } from "@/lib/actions/trophy";
 
 type TrophyVisibilityToggleProps = {
@@ -31,15 +32,12 @@ export function TrophyVisibilityToggle({ trophyId, initialIsPublic }: TrophyVisi
       disabled={isPending}
       aria-pressed={isPublic}
       aria-label={isPublic ? t("publicAria") : t("privateAria")}
-      className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors disabled:opacity-60 ${
-        isPublic ? "bg-accent" : "bg-border"
+      className={`flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold transition-colors disabled:opacity-60 ${
+        isPublic ? "bg-accent-soft/40 text-accent-strong" : "bg-border/60 text-foreground-soft"
       }`}
     >
-      <span
-        className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-          isPublic ? "translate-x-6" : "translate-x-1"
-        }`}
-      />
+      {isPublic ? <Eye size={14} /> : <EyeOff size={14} />}
+      {isPublic ? t("public") : t("private")}
     </button>
   );
 }

@@ -86,6 +86,7 @@ export async function saveTrophyAction(
     data: {
       ...data,
       userId,
+      isPublic: false,
       mascotColor: mascotSettings.mascotColor,
       mascotExpression: mascotSettings.mascotExpression,
     },
