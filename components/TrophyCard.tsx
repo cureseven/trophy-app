@@ -7,6 +7,7 @@ import { toMascotColorKey, toMascotExpressionKey } from "@/lib/mascot-presets";
 type TrophyCardData = {
   id: string;
   title: string;
+  memo?: string | null;
   achievedAt: Date;
   isPublic?: boolean;
   mascotColor: string;
@@ -41,6 +42,11 @@ export function TrophyCard({
       <p className="font-bold text-foreground text-sm leading-snug break-words w-full">
         {trophy.title}
       </p>
+      {trophy.memo && (
+        <p className="text-xs text-foreground-soft leading-snug break-words w-full whitespace-pre-wrap">
+          {trophy.memo}
+        </p>
+      )}
       {trophy.category && (
         <span
           className="text-[10px] px-2 py-0.5 rounded-full font-medium"
