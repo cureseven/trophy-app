@@ -2,8 +2,9 @@
 
 import bcrypt from "bcryptjs";
 import { revalidatePath } from "next/cache";
-import { getTranslations } from "next-intl/server";
-import { auth } from "@/auth";
+import { getLocale, getTranslations } from "next-intl/server";
+import { auth, signOut } from "@/auth";
+import { routing } from "@/i18n/routing";
 import { prisma } from "@/lib/prisma";
 import { createChangePasswordSchema } from "@/lib/validations";
 import {
@@ -136,4 +137,38 @@ export async function changePasswordAction(
   await prisma.user.update({ where: { id: userId }, data: { passwordHash } });
 
   return { success: true };
+}
+
+export type DeleteAccountFormState = {
+  error?: string;
+};
+
+export async function deleteAccountAction(
+  _prevState: DeleteAccountFormState,
+  formData: FormData,
+): Promise<DeleteAccountFormState> {
+  const tErrors = await getTranslations("actionErrors");
+
+  const session = await auth();
+  const userId = session?.user?.id;
+  if (!userId) {
+    throw new Error(tErrors("loginRequired"));
+  }
+
+  const user = await prisma.user.findUnique({ where: { id: userId } });
+  if (!user) {
+    return { error: tErrors("userNotFound") };
+  }
+
+  const isValid = await bcrypt.compare(String(formData.get("password") ?? ""), user.passwordHash);
+  if (!isValid) {
+    return { error: tErrors("currentPasswordWrong") };
+  }
+
+  await prisma.user.delete({ where: { id: userId } });
+
+  const locale = await getLocale();
+  const loginPath = locale === routing.defaultLocale ? "/login" : `/${locale}/login`;
+  await signOut({ redirectTo: loginPath });
+  return {};
 }

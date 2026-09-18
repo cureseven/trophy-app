@@ -49,6 +49,13 @@ export default async function SettingsPage() {
           <span className="font-bold text-foreground">{t("changePassword")}</span>
           <ChevronRight size={18} className="text-foreground-soft" />
         </Link>
+        <Link
+          href="/settings/delete-account"
+          className="flex items-center justify-between bg-card rounded-2xl p-4 border border-border hover:bg-background transition-colors"
+        >
+          <span className="font-bold text-red-500">{t("deleteAccount")}</span>
+          <ChevronRight size={18} className="text-foreground-soft" />
+        </Link>
       </section>
     </main>
   );
