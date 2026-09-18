@@ -188,6 +188,8 @@
     "square": "Square canister"
   },
   "visibility": {
+    "public": "Visible",
+    "private": "Hidden",
     "publicAria": "Public (tap to make private)",
     "privateAria": "Private (tap to make public)"
   },
