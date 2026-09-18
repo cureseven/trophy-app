@@ -168,7 +168,7 @@
   "given": {
     "title": "Given trophies",
     "empty": "You haven't given any trophies yet",
-    "to": "Given to {username}"
+    "to": "Given to <link>{username}</link>"
   },
   "mascotColors": {
     "gold": "Gold",

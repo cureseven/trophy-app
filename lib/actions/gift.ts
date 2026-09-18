@@ -19,6 +19,7 @@ export async function getGivenTrophyCount(userId: string): Promise<number> {
 export type GivenTrophyEntry = {
   id: string;
   title: string;
+  memo: string | null;
   achievedAt: Date;
   recipientUsername: string;
   mascotColor: string;
@@ -34,6 +35,7 @@ export async function getGivenTrophies(userId: string): Promise<GivenTrophyEntry
   return rows.map((r) => ({
     id: r.id,
     title: r.title,
+    memo: r.memo,
     achievedAt: r.achievedAt,
     recipientUsername: r.user.username,
     mascotColor: r.mascotColor,
