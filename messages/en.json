@@ -199,6 +199,11 @@
     "publicAria": "Public (tap to make private)",
     "privateAria": "Private (tap to make public)"
   },
+  "like": {
+    "likeAria": "Like",
+    "unlikeAria": "Unlike",
+    "likersTitle": "Liked by ({count})"
+  },
   "validation": {
     "usernameRequired": "Enter a username",
     "usernameMax": "Use 30 characters or fewer",

@@ -26,6 +26,7 @@ model User {
   givenTrophies Trophy[]   @relation("GivenTrophies")
   following     Follow[]   @relation("Following")
   followers     Follow[]   @relation("Followers")
+  likes         Like[]
 }
 
 model Follow {
@@ -76,6 +77,22 @@ model Trophy {
   givenByUserId String?
   givenBy       User?   @relation("GivenTrophies", fields: [givenByUserId], references: [id], onDelete: SetNull)
 
+  likes Like[]
+
   @@index([userId])
   @@index([userId, categoryId])
+}
+
+model Like {
+  id        String   @id @default(cuid())
+  trophyId  String
+  userId    String
+  createdAt DateTime @default(now())
+
+  trophy Trophy @relation(fields: [trophyId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([trophyId, userId])
+  @@index([trophyId])
+  @@index([userId])
 }

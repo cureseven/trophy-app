@@ -1,4 +1,6 @@
+import { Heart } from "lucide-react";
 import { TrophyVisibilityToggle } from "@/components/TrophyVisibilityToggle";
+import { LikeButton } from "@/components/LikeButton";
 import { TrophyMascot } from "@/components/TrophyMascot";
 import { toMascotColorKey, toMascotExpressionKey } from "@/lib/mascot-presets";
 
@@ -19,9 +21,15 @@ function formatDate(date: Date): string {
 export function TrophyCard({
   trophy,
   showVisibilityToggle,
+  likeCount,
+  likedByMe,
+  canLike,
 }: {
   trophy: TrophyCardData;
   showVisibilityToggle?: boolean;
+  likeCount?: number;
+  likedByMe?: boolean;
+  canLike?: boolean;
 }) {
   return (
     <div className="bg-card rounded-2xl p-4 shadow-sm border border-border flex flex-col items-center text-center gap-2 transition-shadow hover:shadow-md">
@@ -45,6 +53,15 @@ export function TrophyCard({
       {showVisibilityToggle && trophy.isPublic !== undefined && (
         <TrophyVisibilityToggle trophyId={trophy.id} initialIsPublic={trophy.isPublic} />
       )}
+      {likeCount !== undefined &&
+        (canLike ? (
+          <LikeButton trophyId={trophy.id} initialCount={likeCount} initialLiked={Boolean(likedByMe)} />
+        ) : (
+          <span className="flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold bg-border/60 text-foreground-soft">
+            <Heart size={14} fill={likedByMe ? "currentColor" : "none"} />
+            {likeCount}
+          </span>
+        ))}
     </div>
   );
 }
