@@ -116,6 +116,7 @@
     "following": "フォロー中 {count}",
     "given": "贈った数 {count}",
     "giveButton": "トロフィーをあげる",
+    "loginToInteract": "ログインして交流する",
     "tapToViewList": "タップして一覧を見る",
     "count": "{count}個"
   },

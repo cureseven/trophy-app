@@ -55,7 +55,7 @@ export default async function UserProfilePage({
             )}
           </div>
         </div>
-        {!isSelf && (
+        {!isSelf && session && (
           <div className="flex items-center gap-2 shrink-0">
             <Link
               href={`/${profile.username}/gift`}
@@ -65,6 +65,14 @@ export default async function UserProfilePage({
             </Link>
             <FollowButton targetUserId={profile.id} initialIsFollowing={followingAlready} />
           </div>
+        )}
+        {!isSelf && !session && (
+          <Link
+            href="/login"
+            className="rounded-full border border-border text-foreground font-bold px-4 py-2 text-sm whitespace-nowrap hover:bg-background transition-colors shrink-0"
+          >
+            {t("loginToInteract")}
+          </Link>
         )}
       </div>
 

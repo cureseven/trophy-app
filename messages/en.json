@@ -116,6 +116,7 @@
     "following": "{count} following",
     "given": "{count} given",
     "giveButton": "Give a trophy",
+    "loginToInteract": "Log in to interact",
     "tapToViewList": "Tap to see the list",
     "count": "{count, plural, one {# trophy} other {# trophies}}"
   },
