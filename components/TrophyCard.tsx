@@ -1,4 +1,6 @@
 import { Heart } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import { LinkifiedText } from "@/components/LinkifiedText";
 import { TrophyVisibilityToggle } from "@/components/TrophyVisibilityToggle";
 import { LikeButton } from "@/components/LikeButton";
 import { TrophyMascot } from "@/components/TrophyMascot";
@@ -21,19 +23,21 @@ function formatDate(date: Date): string {
 
 export function TrophyCard({
   trophy,
+  href,
   showVisibilityToggle,
   likeCount,
   likedByMe,
   canLike,
 }: {
   trophy: TrophyCardData;
+  href?: string;
   showVisibilityToggle?: boolean;
   likeCount?: number;
   likedByMe?: boolean;
   canLike?: boolean;
 }) {
   return (
-    <div className="bg-card rounded-2xl p-4 shadow-sm border border-border flex items-start gap-3 transition-shadow hover:shadow-md">
+    <div className="relative bg-card rounded-2xl p-4 shadow-sm border border-border flex items-start gap-3 transition-shadow hover:shadow-md">
       <TrophyMascot
         size={40}
         color={toMascotColorKey(trophy.mascotColor)}
@@ -41,10 +45,18 @@ export function TrophyCard({
         className="shrink-0"
       />
       <div className="flex-1 min-w-0">
-        <p className="font-bold text-foreground text-sm leading-snug break-words">{trophy.title}</p>
+        <p className="font-bold text-foreground text-sm leading-snug break-words">
+          {href ? (
+            <Link href={href} className="after:absolute after:inset-0 after:rounded-2xl">
+              {trophy.title}
+            </Link>
+          ) : (
+            trophy.title
+          )}
+        </p>
         {trophy.memo && (
           <p className="text-sm text-foreground-soft leading-snug break-words whitespace-pre-wrap mt-1">
-            {trophy.memo}
+            <LinkifiedText text={trophy.memo} />
           </p>
         )}
         <div className="flex items-center gap-2 flex-wrap mt-1.5">
@@ -59,7 +71,7 @@ export function TrophyCard({
           )}
         </div>
       </div>
-      <div className="flex flex-col items-end gap-1.5 shrink-0">
+      <div className="relative z-10 flex flex-col items-end gap-1.5 shrink-0">
         {showVisibilityToggle && trophy.isPublic !== undefined && (
           <TrophyVisibilityToggle trophyId={trophy.id} initialIsPublic={trophy.isPublic} />
         )}
