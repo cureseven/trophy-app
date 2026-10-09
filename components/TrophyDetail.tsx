@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { TrophyForm } from "@/components/TrophyForm";
 import { DeleteTrophyButton } from "@/components/DeleteTrophyButton";
 import { TrophyMascot } from "@/components/TrophyMascot";
+import { LinkifiedText } from "@/components/LinkifiedText";
 import type { MascotColorKey, MascotExpressionKey } from "@/lib/mascot-presets";
 
 type TrophyDetailData = {
@@ -80,7 +81,7 @@ export function TrophyDetail({ trophy, categories, category, mascotColor, mascot
 
           {trophy.memo && (
             <p className="text-sm text-foreground-soft leading-relaxed whitespace-pre-wrap break-words">
-              {trophy.memo}
+              <LinkifiedText text={trophy.memo} />
             </p>
           )}
 
