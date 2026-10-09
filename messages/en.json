@@ -76,7 +76,9 @@
   },
   "trophyForm": {
     "newTitle": "Add a trophy",
-    "editTitle": "Edit trophy",
+    "detailTitle": "Trophy details",
+    "editAria": "Edit",
+    "cancelEditAria": "Cancel editing",
     "backHome": "Back to home",
     "backToList": "Back to list",
     "givenBy": "A trophy from <link>{username}</link>",

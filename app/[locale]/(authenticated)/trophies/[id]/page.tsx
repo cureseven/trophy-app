@@ -4,12 +4,11 @@ import { Link } from "@/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
 import { getTrophyById, getCategoriesWithCounts } from "@/lib/actions/trophy";
 import { getLikers } from "@/lib/actions/like";
-import { TrophyForm } from "@/components/TrophyForm";
-import { DeleteTrophyButton } from "@/components/DeleteTrophyButton";
+import { TrophyDetail } from "@/components/TrophyDetail";
 import { TrophyMascot } from "@/components/TrophyMascot";
 import { toMascotColorKey, toMascotExpressionKey } from "@/lib/mascot-presets";
 
-export default async function EditTrophyPage({
+export default async function TrophyDetailPage({
   params,
 }: {
   params: Promise<{ id: string }>;
@@ -36,16 +35,14 @@ export default async function EditTrophyPage({
       >
         <ArrowLeft size={16} /> {t("backToList")}
       </Link>
-      <h1 className="text-2xl font-extrabold text-foreground mb-6">{t("editTitle")}</h1>
-      <TrophyForm
+      <h1 className="text-2xl font-extrabold text-foreground mb-6">{t("detailTitle")}</h1>
+      <TrophyDetail
         categories={categories}
         trophy={{ ...trophy, givenByUsername: trophy.givenBy?.username ?? null }}
+        category={categories.find((c) => c.id === trophy.categoryId) ?? null}
         mascotColor={toMascotColorKey(trophy.mascotColor)}
         mascotExpression={toMascotExpressionKey(trophy.mascotExpression)}
       />
-      <div className="mt-4">
-        <DeleteTrophyButton trophyId={trophy.id} />
-      </div>
       {likers.length > 0 && (
         <div className="mt-6">
           <h2 className="text-sm font-bold text-foreground-soft mb-2">

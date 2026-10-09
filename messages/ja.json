@@ -76,7 +76,9 @@
   },
   "trophyForm": {
     "newTitle": "トロフィーを追加",
-    "editTitle": "トロフィーを編集",
+    "detailTitle": "トロフィーの詳細",
+    "editAria": "編集する",
+    "cancelEditAria": "編集をやめる",
     "backHome": "ホームに戻る",
     "backToList": "一覧に戻る",
     "givenBy": "<link>{username}</link> さんからもらったトロフィーです",

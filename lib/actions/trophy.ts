@@ -78,7 +78,8 @@ export async function saveTrophyAction(
     await prisma.trophy.update({ where: { id: trophyId }, data: updateData });
     revalidatePath("/[locale]", "page");
     revalidatePath("/[locale]/trophies", "page");
-    redirect({ href: "/trophies", locale: await getLocale() });
+    revalidatePath("/[locale]/trophies/[id]", "page");
+    redirect({ href: `/trophies/${trophyId}`, locale: await getLocale() });
   }
 
   const mascotSettings = await getMyMascotSettings();
