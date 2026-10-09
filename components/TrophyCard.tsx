@@ -1,4 +1,5 @@
 import { Heart } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { LinkifiedText } from "@/components/LinkifiedText";
 import { TrophyVisibilityToggle } from "@/components/TrophyVisibilityToggle";
@@ -10,6 +11,7 @@ type TrophyCardData = {
   id: string;
   title: string;
   memo?: string | null;
+  givenBy?: { username: string } | null;
   achievedAt: Date;
   isPublic?: boolean;
   mascotColor: string;
@@ -36,6 +38,8 @@ export function TrophyCard({
   likedByMe?: boolean;
   canLike?: boolean;
 }) {
+  const t = useTranslations("trophyList");
+
   return (
     <div className="relative bg-card rounded-2xl p-4 shadow-sm border border-border flex items-start gap-3 transition-shadow hover:shadow-md">
       <TrophyMascot
@@ -52,6 +56,11 @@ export function TrophyCard({
             </Link>
           ) : (
             trophy.title
+          )}
+          {trophy.givenBy && (
+            <span className="ml-2 text-xs font-light text-accent-strong">
+              {t("from", { username: trophy.givenBy.username })}
+            </span>
           )}
         </p>
         {trophy.memo && (
