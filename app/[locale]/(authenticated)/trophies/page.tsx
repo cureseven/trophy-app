@@ -42,7 +42,7 @@ export default async function TrophiesPage({
       ) : (
         <div className="flex flex-col gap-3">
           {trophies.map((trophy) => (
-            <Link key={trophy.id} href={`/trophies/${trophy.id}/edit`} className="block">
+            <Link key={trophy.id} href={`/trophies/${trophy.id}`} className="block">
               <TrophyCard
                 trophy={trophy}
                 showVisibilityToggle
