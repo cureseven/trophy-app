@@ -1,5 +1,5 @@
 import { auth } from "@/auth";
-import { getTrophies, getCategoriesWithCounts } from "@/lib/actions/trophy";
+import { getTrophies, getCategoriesWithCounts, getReceivedTrophyMascots } from "@/lib/actions/trophy";
 import { getFollowCounts } from "@/lib/actions/follow";
 import { getGivenTrophyCount } from "@/lib/actions/gift";
 import { getMyJarShape } from "@/lib/actions/account";
@@ -20,9 +20,10 @@ export default async function HomePage() {
     );
   }
 
-  const [trophies, categories, followCounts, givenCount, jarShape] = await Promise.all([
+  const [trophies, categories, receivedTrophies, followCounts, givenCount, jarShape] = await Promise.all([
     getTrophies(),
     getCategoriesWithCounts(),
+    getReceivedTrophyMascots(),
     getFollowCounts(userId),
     getGivenTrophyCount(userId),
     getMyJarShape(),
@@ -35,6 +36,7 @@ export default async function HomePage() {
         username={session?.user?.name ?? ""}
         trophies={trophies}
         categories={categories}
+        receivedTrophies={receivedTrophies}
         followerCount={followCounts.followers}
         followingCount={followCounts.following}
         givenCount={givenCount}
