@@ -74,7 +74,8 @@
     "empty": "No trophies yet",
     "emptyPublic": "No public trophies yet",
     "addAria": "Add a trophy",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "from": "from {username}"
   },
   "trophyForm": {
     "newTitle": "Add a trophy",

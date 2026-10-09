@@ -74,7 +74,8 @@
     "empty": "まだトロフィーがありません",
     "emptyPublic": "まだ公開トロフィーがありません",
     "addAria": "トロフィーを追加",
-    "backHome": "ホームに戻る"
+    "backHome": "ホームに戻る",
+    "from": "{username} より"
   },
   "trophyForm": {
     "newTitle": "トロフィーを追加",

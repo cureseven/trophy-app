@@ -160,7 +160,7 @@ export async function getTrophies(categoryId?: string) {
       ...categoryFilter,
     },
     orderBy: { achievedAt: "desc" },
-    include: { category: true },
+    include: { category: true, givenBy: { select: { username: true } } },
   });
 }
 
