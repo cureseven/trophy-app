@@ -8,6 +8,7 @@ import { prisma } from "@/lib/prisma";
 import { createTrophySchema } from "@/lib/validations";
 import { getMyMascotSettings } from "@/lib/actions/account";
 import { RECEIVED_JAR_ID } from "@/lib/received-jar";
+import { NOTIFICATION_TYPE } from "@/lib/notification-types";
 
 async function requireUserId(): Promise<string> {
   const session = await auth();
@@ -173,6 +174,26 @@ export async function toggleTrophyVisibilityAction(trophyId: string, isPublic: b
 
   await prisma.trophy.update({ where: { id: trophyId }, data: { isPublic } });
 
+  if (isPublic) {
+    const followers = await prisma.follow.findMany({
+      where: { followingId: userId },
+      select: { followerId: true },
+    });
+    await prisma.notification.createMany({
+      data: followers.map((f) => ({
+        type: NOTIFICATION_TYPE.followingPublished,
+        userId: f.followerId,
+        actorId: userId,
+        trophyId,
+      })),
+      skipDuplicates: true,
+    });
+  } else {
+    await prisma.notification.deleteMany({
+      where: { trophyId, type: NOTIFICATION_TYPE.followingPublished },
+    });
+  }
+
   revalidatePath("/[locale]/settings", "page");
   revalidatePath("/[locale]/[username]", "page");
 }
@@ -181,10 +202,18 @@ export async function getTrophyById(trophyId: string) {
   const userId = await requireUserId();
   const trophy = await prisma.trophy.findUnique({
     where: { id: trophyId },
-    include: { givenBy: { select: { username: true } } },
+    include: {
+      givenBy: { select: { username: true } },
+      category: { select: { name: true, colorHex: true } },
+      user: { select: { username: true } },
+    },
   });
-  if (!trophy || trophy.userId !== userId) {
+  if (!trophy) {
     return null;
   }
-  return trophy;
+  const isOwner = trophy.userId === userId;
+  if (!isOwner && !trophy.isPublic) {
+    return null;
+  }
+  return { ...trophy, isOwner };
 }

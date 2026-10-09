@@ -6,6 +6,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { createGiveTrophySchema } from "@/lib/validations";
 import { getMyMascotSettings } from "@/lib/actions/account";
+import { NOTIFICATION_TYPE } from "@/lib/notification-types";
 
 export type GiveTrophyFormState = {
   error?: string;
@@ -78,7 +79,7 @@ export async function giveTrophyAction(
 
   const mascotSettings = await getMyMascotSettings();
 
-  await prisma.trophy.create({
+  const trophy = await prisma.trophy.create({
     data: {
       userId: targetUserId,
       title: parsed.data.title,
@@ -88,6 +89,15 @@ export async function giveTrophyAction(
       givenByUserId: giverId,
       mascotColor: mascotSettings.mascotColor,
       mascotExpression: mascotSettings.mascotExpression,
+    },
+  });
+
+  await prisma.notification.create({
+    data: {
+      type: NOTIFICATION_TYPE.trophyReceived,
+      userId: targetUserId,
+      actorId: giverId,
+      trophyId: trophy.id,
     },
   });
 

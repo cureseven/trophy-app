@@ -14,9 +14,8 @@ export default async function TrophyDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const [trophy, categories, t, tLike] = await Promise.all([
+  const [trophy, t, tLike] = await Promise.all([
     getTrophyById(id),
-    getCategoriesWithCounts(),
     getTranslations("trophyForm"),
     getTranslations("like"),
   ]);
@@ -25,23 +24,38 @@ export default async function TrophyDetailPage({
     notFound();
   }
 
-  const likers = await getLikers(id);
+  const [categories, likers] = trophy.isOwner
+    ? await Promise.all([getCategoriesWithCounts(), getLikers(id)])
+    : [[], []];
 
   return (
     <main className="flex-1 w-full max-w-md mx-auto px-4 py-8">
       <Link
-        href="/trophies"
+        href={trophy.isOwner ? "/trophies" : `/${trophy.user.username}`}
         className="inline-flex items-center gap-1 text-sm text-foreground-soft mb-4"
       >
-        <ArrowLeft size={16} /> {t("backToList")}
+        <ArrowLeft size={16} /> {trophy.isOwner ? t("backToList") : t("backToProfile")}
       </Link>
       <h1 className="text-2xl font-extrabold text-foreground mb-6">{t("detailTitle")}</h1>
+      {!trophy.isOwner && (
+        <p className="text-sm text-foreground-soft mb-3">
+          {t.rich("ownedBy", {
+            username: trophy.user.username,
+            link: (chunks) => (
+              <Link href={`/${trophy.user.username}`} className="font-bold text-accent-strong hover:underline">
+                {chunks}
+              </Link>
+            ),
+          })}
+        </p>
+      )}
       <TrophyDetail
         categories={categories}
         trophy={{ ...trophy, givenByUsername: trophy.givenBy?.username ?? null }}
-        category={categories.find((c) => c.id === trophy.categoryId) ?? null}
+        category={trophy.category}
         mascotColor={toMascotColorKey(trophy.mascotColor)}
         mascotExpression={toMascotExpressionKey(trophy.mascotExpression)}
+        readOnly={!trophy.isOwner}
       />
       {likers.length > 0 && (
         <div className="mt-6">
