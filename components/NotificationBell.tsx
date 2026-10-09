@@ -2,12 +2,32 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { Bell } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
 import { deleteNotificationAction, type NotificationSummary } from "@/lib/actions/notification";
 import { NOTIFICATION_TYPE } from "@/lib/notification-types";
 
 const MAX_BADGE = 9;
+
+// Lucide's Bell with the clapper removed and the viewBox cropped to the bell
+// body, so the icon's box matches its visible shape and centers like the
+// neighbouring header icons.
+function BellBody() {
+  return (
+    <svg
+      width="20"
+      height="14.2"
+      viewBox="0 1 24 17"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+    </svg>
+  );
+}
 
 export function NotificationBell({ items, totalCount }: NotificationSummary) {
   const [isOpen, setIsOpen] = useState(false);
@@ -54,11 +74,11 @@ export function NotificationBell({ items, totalCount }: NotificationSummary) {
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label={t("aria")}
         aria-expanded={isOpen}
-        className="relative flex text-foreground-soft hover:text-foreground transition-colors"
+        className="relative flex p-1 -m-1 text-foreground-soft hover:text-foreground transition-colors"
       >
-        <Bell size={20} />
+        <BellBody />
         {totalCount > 0 && (
-          <span className="absolute -top-1.5 -right-2 min-w-4 h-4 px-1 rounded-full bg-accent-strong text-white text-[10px] font-bold flex items-center justify-center">
+          <span className="absolute -top-1 -right-1.5 min-w-4 h-4 px-1 rounded-full bg-accent-strong text-white text-[10px] font-bold flex items-center justify-center">
             {totalCount > MAX_BADGE ? `${MAX_BADGE}+` : totalCount}
           </span>
         )}
