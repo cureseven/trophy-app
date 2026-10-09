@@ -8,10 +8,10 @@ import { NOTIFICATION_TYPE } from "@/lib/notification-types";
 
 const MAX_BADGE = 9;
 
-// Lucide's Bell with the clapper removed and the viewBox cropped to the bell
-// body, so the icon's box matches its visible shape and centers like the
-// neighbouring header icons.
-function BellBody() {
+// Lucide's Bell, but the SVG box is cropped to the bell body (down to its
+// bottom line) so it centers like the neighbouring header icons. The clapper
+// arc is still drawn below it by letting the SVG overflow its box.
+function BellIcon() {
   return (
     <svg
       width="20"
@@ -23,7 +23,9 @@ function BellBody() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
+      className="overflow-visible"
     >
+      <path d="M10.268 21a2 2 0 0 0 3.464 0" />
       <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
     </svg>
   );
@@ -76,7 +78,7 @@ export function NotificationBell({ items, totalCount }: NotificationSummary) {
         aria-expanded={isOpen}
         className="relative flex p-1 -m-1 text-foreground-soft hover:text-foreground transition-colors"
       >
-        <BellBody />
+        <BellIcon />
         {totalCount > 0 && (
           <span className="absolute -top-1 -right-1.5 min-w-4 h-4 px-1 rounded-full bg-accent-strong text-white text-[10px] font-bold flex items-center justify-center">
             {totalCount > MAX_BADGE ? `${MAX_BADGE}+` : totalCount}
