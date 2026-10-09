@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { saveTrophyAction, type SaveTrophyFormState } from "@/lib/actions/trophy";
 import { CelebrationOverlay } from "@/components/CelebrationOverlay";
+import { TrophyMascot } from "@/components/TrophyMascot";
 import type { MascotColorKey, MascotExpressionKey } from "@/lib/mascot-presets";
 
 type Category = { id: string; name: string };
@@ -67,6 +68,12 @@ export function TrophyForm({
       className="space-y-5 bg-card rounded-3xl p-6 shadow-sm border border-border"
     >
       {trophy && <input type="hidden" name="id" value={trophy.id} />}
+
+      {trophy && (
+        <div className="flex justify-center">
+          <TrophyMascot size={80} color={mascotColor} expression={mascotExpression} />
+        </div>
+      )}
 
       {trophy?.givenByUsername && (
         <p className="text-sm text-accent-strong bg-accent-soft/30 rounded-lg px-3 py-2">
