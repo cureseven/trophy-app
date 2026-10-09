@@ -48,13 +48,13 @@ export function NotificationBell({ items, totalCount }: NotificationSummary) {
   }
 
   return (
-    <div ref={containerRef} className="relative">
+    <div ref={containerRef} className="relative flex items-center">
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label={t("aria")}
         aria-expanded={isOpen}
-        className="relative text-foreground-soft hover:text-foreground transition-colors"
+        className="relative flex text-foreground-soft hover:text-foreground transition-colors"
       >
         <Bell size={20} />
         {totalCount > 0 && (
