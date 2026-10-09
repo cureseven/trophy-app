@@ -97,7 +97,9 @@
     "submitting": "保存中...",
     "deleteConfirm": "このトロフィーを削除しますか？元に戻せません。",
     "delete": "削除する",
-    "deleting": "削除中..."
+    "deleting": "削除中...",
+    "backToProfile": "プロフィールに戻る",
+    "ownedBy": "<link>{username}</link> さんのトロフィー"
   },
   "giveTrophy": {
     "title": "{username} にトロフィーをあげる",
@@ -241,5 +243,11 @@
     "autoLoginFailed": "登録は完了しましたが、自動ログインに失敗しました。ログインし直してください。",
     "invalidCredentials": "メールアドレスまたはパスワードが正しくありません",
     "currentPasswordWrong": "現在のパスワードが正しくありません"
+  },
+  "notification": {
+    "aria": "通知",
+    "empty": "新しい通知はありません",
+    "published": "{username} さんが新しいトロフィー「{title}」を公開しました",
+    "received": "{username} さんからトロフィー「{title}」が届きました"
   }
 }

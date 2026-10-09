@@ -6,6 +6,8 @@ import { TrophyMascot } from "@/components/TrophyMascot";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { logoutAction } from "@/lib/actions/logout";
 import { getMyMascotSettings } from "@/lib/actions/account";
+import { getNotifications } from "@/lib/actions/notification";
+import { NotificationBell } from "@/components/NotificationBell";
 
 export async function AppHeader() {
   const [session, { mascotColor, mascotExpression }, t] = await Promise.all([
@@ -14,6 +16,7 @@ export async function AppHeader() {
     getTranslations("header"),
   ]);
   const isLoggedIn = Boolean(session?.user);
+  const notifications = isLoggedIn ? await getNotifications() : null;
 
   return (
     <header className="w-full max-w-3xl mx-auto px-4 pt-6 flex items-center justify-between">
@@ -24,6 +27,7 @@ export async function AppHeader() {
       <div className="flex items-center gap-4">
         {isLoggedIn ? (
           <>
+            {notifications && <NotificationBell {...notifications} />}
             <Link
               href="/settings"
               className="text-foreground-soft hover:text-foreground transition-colors"

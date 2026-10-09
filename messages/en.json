@@ -97,7 +97,9 @@
     "submitting": "Saving...",
     "deleteConfirm": "Delete this trophy? This can't be undone.",
     "delete": "Delete",
-    "deleting": "Deleting..."
+    "deleting": "Deleting...",
+    "backToProfile": "Back to profile",
+    "ownedBy": "A trophy by <link>{username}</link>"
   },
   "giveTrophy": {
     "title": "Give a trophy to {username}",
@@ -241,5 +243,11 @@
     "autoLoginFailed": "Your account was created, but automatic login failed. Please log in.",
     "invalidCredentials": "Incorrect email or password",
     "currentPasswordWrong": "Your current password is incorrect"
+  },
+  "notification": {
+    "aria": "Notifications",
+    "empty": "No new notifications",
+    "published": "{username} published a new trophy \"{title}\"",
+    "received": "{username} sent you the trophy \"{title}\""
   }
 }

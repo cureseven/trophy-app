@@ -25,26 +25,36 @@ type TrophyDetailProps = {
   category: { name: string; colorHex: string } | null;
   mascotColor: MascotColorKey;
   mascotExpression: MascotExpressionKey;
+  readOnly?: boolean;
 };
 
 function formatDate(date: Date): string {
   return `${date.getUTCFullYear()}/${date.getUTCMonth() + 1}/${date.getUTCDate()}`;
 }
 
-export function TrophyDetail({ trophy, categories, category, mascotColor, mascotExpression }: TrophyDetailProps) {
+export function TrophyDetail({
+  trophy,
+  categories,
+  category,
+  mascotColor,
+  mascotExpression,
+  readOnly = false,
+}: TrophyDetailProps) {
   const [isEditing, setIsEditing] = useState(false);
   const t = useTranslations("trophyForm");
 
   return (
     <div className="relative">
-      <button
-        type="button"
-        onClick={() => setIsEditing((prev) => !prev)}
-        aria-label={isEditing ? t("cancelEditAria") : t("editAria")}
-        className="absolute top-4 right-4 z-10 rounded-full p-2 text-foreground-soft hover:text-foreground hover:bg-background transition-colors"
-      >
-        {isEditing ? <X size={18} /> : <Pencil size={18} />}
-      </button>
+      {!readOnly && (
+        <button
+          type="button"
+          onClick={() => setIsEditing((prev) => !prev)}
+          aria-label={isEditing ? t("cancelEditAria") : t("editAria")}
+          className="absolute top-4 right-4 z-10 rounded-full p-2 text-foreground-soft hover:text-foreground hover:bg-background transition-colors"
+        >
+          {isEditing ? <X size={18} /> : <Pencil size={18} />}
+        </button>
+      )}
 
       {isEditing ? (
         <>
