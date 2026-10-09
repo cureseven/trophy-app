@@ -4,6 +4,7 @@ import { ArrowLeft, Plus } from "lucide-react";
 import { getTrophies, getCategoriesWithCounts } from "@/lib/actions/trophy";
 import { getLikeCounts, getMyLikedTrophyIds } from "@/lib/actions/like";
 import { TrophyCard } from "@/components/TrophyCard";
+import { RECEIVED_JAR_ID } from "@/lib/received-jar";
 
 export default async function TrophiesPage({
   searchParams,
@@ -33,7 +34,11 @@ export default async function TrophiesPage({
         <ArrowLeft size={16} /> {t("backHome")}
       </Link>
       <h1 className="text-2xl font-extrabold text-foreground mb-1">
-        {activeCategory ? t("categoryTrophies", { category: activeCategory.name }) : t("allTrophies")}
+        {categoryId === RECEIVED_JAR_ID
+          ? t("received")
+          : activeCategory
+            ? t("categoryTrophies", { category: activeCategory.name })
+            : t("allTrophies")}
       </h1>
       <p className="text-sm text-foreground-soft mb-6">{t("count", { count: trophies.length })}</p>
 

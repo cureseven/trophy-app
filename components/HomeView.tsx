@@ -14,6 +14,7 @@ type HomeViewProps = {
   username: string;
   trophies: JarTrophyData[];
   categories: CategoryData[];
+  receivedTrophies: JarTrophyData[];
   followerCount: number;
   followingCount: number;
   givenCount: number;
@@ -24,6 +25,7 @@ export function HomeView({
   username,
   trophies,
   categories,
+  receivedTrophies,
   followerCount,
   followingCount,
   givenCount,
@@ -80,7 +82,7 @@ export function HomeView({
         </Link>
       ) : (
         <div className="w-full">
-          <CategoryJarGrid categories={categories} jarShape={jarShape} />
+          <CategoryJarGrid categories={categories} receivedTrophies={receivedTrophies} jarShape={jarShape} />
         </div>
       )}
 

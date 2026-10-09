@@ -7,6 +7,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { createTrophySchema } from "@/lib/validations";
 import { getMyMascotSettings } from "@/lib/actions/account";
+import { RECEIVED_JAR_ID } from "@/lib/received-jar";
 
 async function requireUserId(): Promise<string> {
   const session = await auth();
@@ -135,12 +136,27 @@ export async function getCategoriesWithCounts() {
   }));
 }
 
+export async function getReceivedTrophyMascots() {
+  const userId = await requireUserId();
+  return prisma.trophy.findMany({
+    where: { userId, givenByUserId: { not: null } },
+    orderBy: { achievedAt: "desc" },
+    select: { mascotColor: true, mascotExpression: true },
+  });
+}
+
 export async function getTrophies(categoryId?: string) {
   const userId = await requireUserId();
+  const categoryFilter =
+    categoryId === RECEIVED_JAR_ID
+      ? { givenByUserId: { not: null } }
+      : categoryId
+        ? { categoryId }
+        : {};
   return prisma.trophy.findMany({
     where: {
       userId,
-      ...(categoryId ? { categoryId } : {}),
+      ...categoryFilter,
     },
     orderBy: { achievedAt: "desc" },
     include: { category: true },
