@@ -20,6 +20,10 @@ type JarVisualProps = {
 };
 
 const JAR_CAPACITY = 30;
+const WALL_THICKNESS = 8;
+// Distance between settled trophy centres, as a fraction of a trophy's size.
+const OVERLAP_SPACING = 0.5;
+const GROW_STEP = 1.03;
 
 function pseudoRandom(seed: number): number {
   const x = Math.sin(seed * 999) * 10000;
@@ -46,12 +50,16 @@ export function JarVisual({
   const mouth = getJarMouth(shape);
   const groupRefs = useRef<(SVGGElement | null)[]>([]);
 
-  // Some jar necks (goldfish, milk) are narrower than a trophy's full visual
-  // size. Cap the invisible collision circle so it can actually pass through
-  // the opening it's meant to fall in from; the rendered mascot icon keeps
-  // its normal size regardless.
+  // Settled trophies sit OVERLAP_SPACING * size apart, so every jar overlaps
+  // them by the same amount. Some jar necks (goldfish, milk) are too narrow
+  // for that: bodies fall through the neck at a smaller collision radius and
+  // are grown to the full radius once they reach the wide part of the jar
+  // (bodyStartY). The rendered mascot icon keeps its size regardless.
   const mouthWidth = mouth.x2 - mouth.x1;
-  const physicsRadius = Math.min(trophyRadius * 0.88, (mouthWidth / 2) * 0.6);
+  const targetRadius = trophySize * (OVERLAP_SPACING / 2);
+  const neckLimit = (mouthWidth / 2 - WALL_THICKNESS / 2) * 0.9;
+  const physicsRadius = Math.min(targetRadius, neckLimit);
+  const growStartY = jarDef.bodyStartY;
 
   function spawnPosition(idx: number) {
     const margin = physicsRadius * 1.15;
@@ -89,7 +97,7 @@ export function JarVisual({
     });
     engine.gravity.y = 1;
 
-    const walls = buildJarWalls(shape, 8);
+    const walls = buildJarWalls(shape, WALL_THICKNESS);
     Matter.Composite.add(engine.world, walls);
 
     // Bodies are dropped in one at a time rather than all created at once:
@@ -147,6 +155,16 @@ export function JarVisual({
       }
 
       bodies.forEach((body, idx) => {
+        if (
+          growStartY !== undefined &&
+          body.circleRadius !== undefined &&
+          body.circleRadius < targetRadius &&
+          body.position.y > growStartY
+        ) {
+          const factor = Math.min(GROW_STEP, targetRadius / body.circleRadius);
+          Matter.Body.scale(body, factor, factor);
+        }
+
         // Safety net: on rare occasions the solver can launch a body wedged
         // in a tight curved passage well outside the jar entirely. Rather
         // than let it vanish off-screen forever, drop it back in to re-settle.

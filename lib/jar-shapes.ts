@@ -23,6 +23,8 @@ type JarShapeDef = {
   wallStart: { x: number; y: number };
   wallSegments: WallSegment[];
   mouth: { x1: number; x2: number; y: number };
+  /** Below this y the interior is wide enough for trophies at full collision size (only needed for jars with a narrow neck). */
+  bodyStartY?: number;
 };
 
 export const JAR_SHAPES: Record<JarShapeKey, JarShapeDef> = {
@@ -82,6 +84,7 @@ export const JAR_SHAPES: Record<JarShapeKey, JarShapeDef> = {
       { type: "L", x: 125, y: 30 },
     ],
     mouth: { x1: 95, x2: 125, y: 30 },
+    bodyStartY: 100,
   },
   mason: {
     path: "M56 30 L56 250 Q56 262 68 262 L152 262 Q164 262 164 250 L164 30 Z",
@@ -120,6 +123,7 @@ export const JAR_SHAPES: Record<JarShapeKey, JarShapeDef> = {
       { type: "L", x: 124, y: 30 },
     ],
     mouth: { x1: 96, x2: 124, y: 30 },
+    bodyStartY: 105,
   },
   hex: {
     path: "M70 30 L150 30 L172 70 L172 220 L150 262 L70 262 L48 220 L48 70 Z",
