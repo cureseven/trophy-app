@@ -8,22 +8,21 @@ import { NOTIFICATION_TYPE } from "@/lib/notification-types";
 
 const MAX_BADGE = 9;
 
-// Lucide's Bell, but the SVG box is cropped to the bell body (down to its
-// bottom line) so it centers like the neighbouring header icons. The clapper
-// arc is still drawn below it by letting the SVG overflow its box.
+// Lucide's Bell with the SVG box cropped tightly around all of its ink
+// (bell body through the clapper arc), so the whole icon centers like the
+// neighbouring header icons.
 function BellIcon() {
   return (
     <svg
       width="20"
-      height="14.2"
-      viewBox="0 1 24 17"
+      height="17.75"
+      viewBox="0 1 24 21.3"
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="overflow-visible"
     >
       <path d="M10.268 21a2 2 0 0 0 3.464 0" />
       <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
