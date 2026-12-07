@@ -25,9 +25,17 @@
   --font-sans: var(--font-geist-sans);
 }
 
-body {
-  background: linear-gradient(180deg, var(--background) 0%, var(--background-alt) 100%);
+html {
+  /* 縦長の画面・オーバースクロール・fixed 非対応のブラウザでも白地が出ないよう、
+     グラデーションの終端色を下地として敷く */
+  background-color: var(--background-alt);
+  background-image: linear-gradient(180deg, var(--background) 0%, var(--background-alt) 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
   background-attachment: fixed;
+}
+
+body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
   min-height: 100vh;
