@@ -5,6 +5,10 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
+import { GoogleAnalytics } from "@next/third-parties/google";
+
+// GA4の計測ID（Trophy Jar専用のストリーム）。HTMLに埋め込まれて誰でも見られる値なので秘密情報ではないが、アプリごとにストリームを分けるため環境変数で渡す。
+const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -46,6 +50,10 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
+      {/* プレビューやローカルの閲覧も数えないよう、本番で、かつIDが設定されているときだけ読み込む */}
+      {process.env.VERCEL_ENV === "production" && GA_MEASUREMENT_ID && (
+        <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
+      )}
     </html>
   );
 }
