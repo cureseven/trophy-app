@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Trophy Jar
 
-## Getting Started
+小さな「できた」を、トロフィーで残そう。 / Turn small wins into trophies.
 
-First, run the development server:
+達成したことをトロフィーにして、ジャーに貯めていく Web アプリです。
+https://trophy.cureseven.tokyo
+
+## 機能
+
+- ログインなしで試せるデモ（トップページ）
+- トロフィーの登録・編集・削除、カテゴリ分け、ジャーの物理演算表示（Matter.js）
+- トロフィーごとの公開 / 非公開の切り替え（新規登録はデフォルト非公開）
+- 公開プロフィール（`/ユーザーID`）はログインなしで閲覧可能
+- フォロー、他の人へのトロフィー贈呈、いいね（誰が押したかは持ち主だけに表示）
+- 通知（フォロー中の人の公開、トロフィーが届いたとき）
+- マスコットの色・表情・ジャーの形のカスタマイズ
+- 日本語 / English
+- メールアドレスまたはユーザーIDでのログイン、アカウント削除
+
+## 技術スタック
+
+- Next.js 16（App Router）/ React 19 / TypeScript
+- Tailwind CSS 4
+- Auth.js v5（Credentials）
+- Prisma 7 + PostgreSQL
+- next-intl、framer-motion、Matter.js、Zod
+
+## セットアップ
+
+Node.js 20.9 以上と、PostgreSQL（Supabase や Neon など）が必要です。
 
 ```bash
+npm install
+cp .env.example .env   # 値を埋める
+npx prisma generate
+npx prisma migrate deploy
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+http://localhost:3000 を開きます。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 環境変数
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| 変数 | 内容 |
+| --- | --- |
+| `DATABASE_URL` | アプリの通常クエリ用の接続文字列（プーラー経由） |
+| `DIRECT_URL` | `prisma migrate` 用の直接接続の接続文字列 |
+| `AUTH_SECRET` | セッション署名用。`openssl rand -base64 32` などで生成 |
+| `NEXT_PUBLIC_GA_ID` | 任意。GA4 の計測ID（本番のみ設定） |
 
-## Learn More
+### スクリプト
 
-To learn more about Next.js, take a look at the following resources:
+| コマンド | 内容 |
+| --- | --- |
+| `npm run dev` | 開発サーバー |
+| `npm run build` | `prisma generate` 後に本番ビルド |
+| `npm run start` | 本番サーバー |
+| `npm run lint` | ESLint |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## コントリビュート
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Issue や PR は歓迎です。マージするかどうかはオーナーが判断します。
 
-## Deploy on Vercel
+## ライセンス
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[MIT](LICENSE)

@@ -25,7 +25,7 @@ export const authConfig = {
       const { locale, path } = stripLocalePrefix(pathname);
       const isAuthPage = path === "/login" || path === "/signup";
       // A single path segment other than the authenticated-only static
-      // routes is a public profile page (e.g. "/gomisleep").
+      // routes is a public profile page (e.g. "/alice").
       const isProfilePage = /^\/[^/]+$/.test(path) && path !== "/settings" && path !== "/trophies";
       const isPublicPage = isAuthPage || path === "/" || isProfilePage;
       const localePrefix = locale === routing.defaultLocale ? "" : `/${locale}`;
