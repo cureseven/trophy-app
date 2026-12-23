@@ -4,8 +4,8 @@ import { Link } from "@/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
 import { auth } from "@/auth";
 import { getPublicProfile, getAllTrophyMascots } from "@/lib/actions/profile";
-import { getFollowCounts, isFollowing } from "@/lib/actions/follow";
-import { getGivenTrophyCount } from "@/lib/actions/gift";
+import { getFollowCounts, isFollowing } from "@/lib/queries/follow";
+import { getGivenTrophyCount } from "@/lib/queries/gift";
 import { JarVisual } from "@/components/JarVisual";
 import { FollowButton } from "@/components/FollowButton";
 

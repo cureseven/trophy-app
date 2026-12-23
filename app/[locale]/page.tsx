@@ -1,8 +1,8 @@
 import { auth } from "@/auth";
-import { getTrophies, getCategoriesWithCounts, getReceivedTrophyMascots } from "@/lib/actions/trophy";
-import { getFollowCounts } from "@/lib/actions/follow";
-import { getGivenTrophyCount } from "@/lib/actions/gift";
-import { getMyJarShape } from "@/lib/actions/account";
+import { getTrophies, getCategoriesWithCounts, getReceivedTrophyMascots } from "@/lib/queries/trophy";
+import { getFollowCounts } from "@/lib/queries/follow";
+import { getGivenTrophyCount } from "@/lib/queries/gift";
+import { getMyJarShape } from "@/lib/queries/account";
 import { AppHeader } from "@/components/AppHeader";
 import { HomeView } from "@/components/HomeView";
 import { LandingDemo } from "@/components/LandingDemo";

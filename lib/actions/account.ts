@@ -3,45 +3,13 @@
 import bcrypt from "bcryptjs";
 import { revalidatePath } from "next/cache";
 import { getLocale, getTranslations } from "next-intl/server";
-import { auth, signOut } from "@/auth";
+import { auth, signIn, signOut } from "@/auth";
 import { routing } from "@/i18n/routing";
 import { prisma } from "@/lib/prisma";
 import { createChangePasswordSchema } from "@/lib/validations";
-import {
-  DEFAULT_MASCOT_COLOR,
-  DEFAULT_MASCOT_EXPRESSION,
-  toMascotColorKey,
-  toMascotExpressionKey,
-  type MascotColorKey,
-  type MascotExpressionKey,
-} from "@/lib/mascot-presets";
-import { DEFAULT_JAR_SHAPE, toJarShapeKey, type JarShapeKey } from "@/lib/jar-shapes";
-
-export type MascotSettings = {
-  mascotColor: MascotColorKey;
-  mascotExpression: MascotExpressionKey;
-};
-
-export async function getMyMascotSettings(): Promise<MascotSettings> {
-  const session = await auth();
-  const userId = session?.user?.id;
-  if (!userId) {
-    return { mascotColor: DEFAULT_MASCOT_COLOR, mascotExpression: DEFAULT_MASCOT_EXPRESSION };
-  }
-
-  const user = await prisma.user.findUnique({
-    where: { id: userId },
-    select: { mascotColor: true, mascotExpression: true },
-  });
-  if (!user) {
-    return { mascotColor: DEFAULT_MASCOT_COLOR, mascotExpression: DEFAULT_MASCOT_EXPRESSION };
-  }
-
-  return {
-    mascotColor: toMascotColorKey(user.mascotColor),
-    mascotExpression: toMascotExpressionKey(user.mascotExpression),
-  };
-}
+import { toMascotColorKey, toMascotExpressionKey, type MascotColorKey, type MascotExpressionKey } from "@/lib/mascot-presets";
+import { toJarShapeKey, type JarShapeKey } from "@/lib/jar-shapes";
+import { consumeRateLimits, passwordConfirmRateLimit } from "@/lib/rate-limit";
 
 export async function updateMascotAction(color: MascotColorKey, expression: MascotExpressionKey): Promise<void> {
   const session = await auth();
@@ -52,29 +20,11 @@ export async function updateMascotAction(color: MascotColorKey, expression: Masc
 
   await prisma.user.update({
     where: { id: userId },
-    data: { mascotColor: color, mascotExpression: expression },
+    data: { mascotColor: toMascotColorKey(color), mascotExpression: toMascotExpressionKey(expression) },
   });
 
   revalidatePath("/[locale]", "page");
   revalidatePath("/[locale]/[username]", "page");
-}
-
-export async function getMyJarShape(): Promise<JarShapeKey> {
-  const session = await auth();
-  const userId = session?.user?.id;
-  if (!userId) {
-    return DEFAULT_JAR_SHAPE;
-  }
-
-  const user = await prisma.user.findUnique({
-    where: { id: userId },
-    select: { jarShape: true },
-  });
-  if (!user) {
-    return DEFAULT_JAR_SHAPE;
-  }
-
-  return toJarShapeKey(user.jarShape);
 }
 
 export async function updateJarShapeAction(shape: JarShapeKey): Promise<void> {
@@ -86,7 +36,7 @@ export async function updateJarShapeAction(shape: JarShapeKey): Promise<void> {
 
   await prisma.user.update({
     where: { id: userId },
-    data: { jarShape: shape },
+    data: { jarShape: toJarShapeKey(shape) },
   });
 
   revalidatePath("/[locale]", "page");
@@ -123,6 +73,10 @@ export async function changePasswordAction(
     return { error: parsed.error.issues[0]?.message ?? tValidation("formInvalid") };
   }
 
+  if (!(await consumeRateLimits([passwordConfirmRateLimit(userId)]))) {
+    return { error: tErrors("tooManyAttempts") };
+  }
+
   const user = await prisma.user.findUnique({ where: { id: userId } });
   if (!user) {
     return { error: tErrors("userNotFound") };
@@ -134,7 +88,12 @@ export async function changePasswordAction(
   }
 
   const passwordHash = await bcrypt.hash(parsed.data.newPassword, 10);
-  await prisma.user.update({ where: { id: userId }, data: { passwordHash } });
+  // sessionVersion を上げて他の端末をログアウトさせ、この端末だけ入り直す
+  await prisma.user.update({
+    where: { id: userId },
+    data: { passwordHash, sessionVersion: { increment: 1 } },
+  });
+  await signIn("credentials", { identifier: user.email, password: parsed.data.newPassword, redirect: false });
 
   return { success: true };
 }
@@ -153,6 +112,10 @@ export async function deleteAccountAction(
   const userId = session?.user?.id;
   if (!userId) {
     throw new Error(tErrors("loginRequired"));
+  }
+
+  if (!(await consumeRateLimits([passwordConfirmRateLimit(userId)]))) {
+    return { error: tErrors("tooManyAttempts") };
   }
 
   const user = await prisma.user.findUnique({ where: { id: userId } });

@@ -2,7 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
 import { ChevronRight } from "lucide-react";
 import { auth } from "@/auth";
-import { getFollowCounts } from "@/lib/actions/follow";
+import { getFollowCounts } from "@/lib/queries/follow";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 export default async function SettingsPage() {

@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FollowListItem } from "@/components/FollowListItem";
-import type { FollowListEntry } from "@/lib/actions/follow";
+import type { FollowListEntry } from "@/lib/queries/follow";
 
 type FollowListWithSearchProps = {
   entries: FollowListEntry[];

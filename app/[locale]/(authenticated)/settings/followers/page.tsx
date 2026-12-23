@@ -2,7 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
 import { auth } from "@/auth";
-import { getFollowers, getDiscoverableUsers } from "@/lib/actions/follow";
+import { getFollowers, getDiscoverableUsers } from "@/lib/queries/follow";
 import { FollowListWithSearch } from "@/components/FollowListWithSearch";
 
 export default async function FollowersPage() {

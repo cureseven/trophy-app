@@ -2,7 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
 import { auth } from "@/auth";
-import { getGivenTrophies } from "@/lib/actions/gift";
+import { getGivenTrophies } from "@/lib/queries/gift";
 import { TrophyMascot } from "@/components/TrophyMascot";
 import { toMascotColorKey, toMascotExpressionKey } from "@/lib/mascot-presets";
 

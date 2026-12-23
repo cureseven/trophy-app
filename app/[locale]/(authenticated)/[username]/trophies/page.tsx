@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
 import { getPublicProfile, getPublicTrophies } from "@/lib/actions/profile";
-import { getLikeCounts, getMyLikedTrophyIds } from "@/lib/actions/like";
+import { getLikeCounts, getMyLikedTrophyIds } from "@/lib/queries/like";
 import { TrophyCard } from "@/components/TrophyCard";
 
 export default async function UserTrophiesPage({

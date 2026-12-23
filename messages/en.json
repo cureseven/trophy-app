@@ -235,6 +235,8 @@
     "formInvalid": "Check your input and try again"
   },
   "actionErrors": {
+    "tooManyAttempts": "Too many attempts. Please try again later",
+    "categoryNotFound": "Category not found",
     "loginRequired": "You need to be logged in",
     "userNotFound": "User not found",
     "trophyNotFound": "Trophy not found",

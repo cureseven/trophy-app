@@ -1,7 +1,7 @@
 import { Link } from "@/i18n/navigation";
 import { FollowButton } from "@/components/FollowButton";
 import { TrophyMascot } from "@/components/TrophyMascot";
-import type { FollowListEntry } from "@/lib/actions/follow";
+import type { FollowListEntry } from "@/lib/queries/follow";
 
 export function FollowListItem({ entry, currentUserId }: { entry: FollowListEntry; currentUserId?: string }) {
   const isSelf = entry.id === currentUserId;

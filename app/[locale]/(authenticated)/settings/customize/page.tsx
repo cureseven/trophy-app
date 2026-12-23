@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
-import { getMyMascotSettings, getMyJarShape } from "@/lib/actions/account";
+import { getMyMascotSettings, getMyJarShape } from "@/lib/queries/account";
 import { MascotCustomizer } from "@/components/MascotCustomizer";
 import { JarShapePicker } from "@/components/JarShapePicker";
 

@@ -235,6 +235,8 @@
     "formInvalid": "入力内容を確認してください"
   },
   "actionErrors": {
+    "tooManyAttempts": "試行回数が多すぎます。しばらくしてからもう一度お試しください",
+    "categoryNotFound": "カテゴリが見つかりません",
     "loginRequired": "ログインが必要です",
     "userNotFound": "ユーザーが見つかりません",
     "trophyNotFound": "トロフィーが見つかりません",
