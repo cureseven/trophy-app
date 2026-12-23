@@ -5,8 +5,8 @@ import { Settings, LogOut } from "lucide-react";
 import { TrophyMascot } from "@/components/TrophyMascot";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { logoutAction } from "@/lib/actions/logout";
-import { getMyMascotSettings } from "@/lib/actions/account";
-import { getNotifications } from "@/lib/actions/notification";
+import { getMyMascotSettings } from "@/lib/queries/account";
+import { getNotifications } from "@/lib/queries/notification";
 import { NotificationBell } from "@/components/NotificationBell";
 
 export async function AppHeader() {

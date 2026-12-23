@@ -1,8 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
-import { getCategoriesWithCounts } from "@/lib/actions/trophy";
-import { getMyMascotSettings } from "@/lib/actions/account";
+import { getCategoriesWithCounts } from "@/lib/queries/trophy";
+import { getMyMascotSettings } from "@/lib/queries/account";
 import { TrophyForm } from "@/components/TrophyForm";
 
 export default async function NewTrophyPage() {

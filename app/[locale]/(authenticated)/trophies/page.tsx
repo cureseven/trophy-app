@@ -1,8 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Plus } from "lucide-react";
-import { getTrophies, getCategoriesWithCounts } from "@/lib/actions/trophy";
-import { getLikeCounts, getMyLikedTrophyIds } from "@/lib/actions/like";
+import { getTrophies, getCategoriesWithCounts } from "@/lib/queries/trophy";
+import { getLikeCounts, getMyLikedTrophyIds } from "@/lib/queries/like";
 import { TrophyCard } from "@/components/TrophyCard";
 import { RECEIVED_JAR_ID } from "@/lib/received-jar";
 

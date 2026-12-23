@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
-import { deleteNotificationAction, type NotificationSummary } from "@/lib/actions/notification";
+import { deleteNotificationAction } from "@/lib/actions/notification";
+import { type NotificationSummary } from "@/lib/queries/notification";
 import { NOTIFICATION_TYPE } from "@/lib/notification-types";
 
 const MAX_BADGE = 9;

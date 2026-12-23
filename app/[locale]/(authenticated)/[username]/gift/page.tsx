@@ -4,7 +4,7 @@ import { Link, redirect } from "@/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
 import { auth } from "@/auth";
 import { getPublicProfile } from "@/lib/actions/profile";
-import { getMyMascotSettings } from "@/lib/actions/account";
+import { getMyMascotSettings } from "@/lib/queries/account";
 import { GiveTrophyForm } from "@/components/GiveTrophyForm";
 
 export default async function GiveTrophyPage({

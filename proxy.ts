@@ -1,9 +1,8 @@
-import NextAuth from "next-auth";
 import createMiddleware from "next-intl/middleware";
-import { authConfig } from "@/auth.config";
+// 無効になったセッションを未ログインとして扱うため、DBを確認する完全版の auth を使う
+import { auth } from "@/auth";
 import { routing } from "@/i18n/routing";
 
-const { auth } = NextAuth(authConfig);
 const handleI18nRouting = createMiddleware(routing);
 
 export default auth((req) => handleI18nRouting(req));

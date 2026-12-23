@@ -27,9 +27,9 @@ export const DEFAULT_MASCOT_COLOR: MascotColorKey = "gold";
 export const DEFAULT_MASCOT_EXPRESSION: MascotExpressionKey = "happy";
 
 export function toMascotColorKey(value: string): MascotColorKey {
-  return value in MASCOT_COLORS ? (value as MascotColorKey) : DEFAULT_MASCOT_COLOR;
+  return Object.hasOwn(MASCOT_COLORS, value) ? (value as MascotColorKey) : DEFAULT_MASCOT_COLOR;
 }
 
 export function toMascotExpressionKey(value: string): MascotExpressionKey {
-  return value in MASCOT_EXPRESSIONS ? (value as MascotExpressionKey) : DEFAULT_MASCOT_EXPRESSION;
+  return Object.hasOwn(MASCOT_EXPRESSIONS, value) ? (value as MascotExpressionKey) : DEFAULT_MASCOT_EXPRESSION;
 }

@@ -5,44 +5,14 @@ import { getTranslations } from "next-intl/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { createGiveTrophySchema } from "@/lib/validations";
-import { getMyMascotSettings } from "@/lib/actions/account";
+import { getMyMascotSettings } from "@/lib/queries/account";
+import { consumeRateLimits, giftRateLimit } from "@/lib/rate-limit";
 import { NOTIFICATION_TYPE } from "@/lib/notification-types";
 
 export type GiveTrophyFormState = {
   error?: string;
   success?: boolean;
 };
-
-export async function getGivenTrophyCount(userId: string): Promise<number> {
-  return prisma.trophy.count({ where: { givenByUserId: userId } });
-}
-
-export type GivenTrophyEntry = {
-  id: string;
-  title: string;
-  memo: string | null;
-  achievedAt: Date;
-  recipientUsername: string;
-  mascotColor: string;
-  mascotExpression: string;
-};
-
-export async function getGivenTrophies(userId: string): Promise<GivenTrophyEntry[]> {
-  const rows = await prisma.trophy.findMany({
-    where: { givenByUserId: userId },
-    orderBy: { achievedAt: "desc" },
-    include: { user: { select: { username: true } } },
-  });
-  return rows.map((r) => ({
-    id: r.id,
-    title: r.title,
-    memo: r.memo,
-    achievedAt: r.achievedAt,
-    recipientUsername: r.user.username,
-    mascotColor: r.mascotColor,
-    mascotExpression: r.mascotExpression,
-  }));
-}
 
 export async function giveTrophyAction(
   targetUserId: string,
@@ -70,6 +40,10 @@ export async function giveTrophyAction(
 
   if (!parsed.success) {
     return { error: parsed.error.issues[0]?.message ?? tValidation("formInvalid") };
+  }
+
+  if (!(await consumeRateLimits([giftRateLimit(giverId)]))) {
+    return { error: tErrors("tooManyAttempts") };
   }
 
   const targetUser = await prisma.user.findUnique({ where: { id: targetUserId } });

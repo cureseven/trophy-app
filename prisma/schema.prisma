@@ -16,6 +16,8 @@ model User {
   email        String   @unique
   passwordHash String
   createdAt    DateTime @default(now())
+  // パスワード変更で加算し、古いセッションを無効にする
+  sessionVersion Int    @default(0)
 
   mascotColor      String @default("gold")
   mascotExpression String @default("happy")
@@ -115,4 +117,12 @@ model Notification {
 
   @@unique([userId, type, trophyId])
   @@index([userId, createdAt])
+}
+
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime
+
+  @@index([resetAt])
 }

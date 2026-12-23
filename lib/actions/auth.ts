@@ -2,10 +2,12 @@
 
 import bcrypt from "bcryptjs";
 import { AuthError } from "next-auth";
+import { headers } from "next/headers";
 import { getLocale, getTranslations } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import { createSignUpSchema } from "@/lib/validations";
 import { signIn } from "@/auth";
+import { clientIp, consumeRateLimits, signUpRateLimit } from "@/lib/rate-limit";
 import { routing } from "@/i18n/routing";
 
 export type SignUpFormState = {
@@ -33,10 +35,17 @@ export async function signUpAction(
 
   const { username, email, password } = parsed.data;
 
-  const existing = await prisma.user.findFirst({
-    where: { OR: [{ email }, { username }] },
-  });
-  if (existing) {
+  if (!(await consumeRateLimits([signUpRateLimit(clientIp(await headers()))]))) {
+    return { error: tErrors("tooManyAttempts") };
+  }
+
+  // 「Alice」と「alice」のような紛らわしい重複を作らせない
+  const existing = await prisma.$queryRaw<{ id: string }[]>`
+    SELECT "id" FROM "User"
+    WHERE lower("username") = lower(${username}) OR lower("email") = lower(${email})
+    LIMIT 1
+  `;
+  if (existing.length > 0) {
     return { error: tErrors("accountTaken") };
   }
 

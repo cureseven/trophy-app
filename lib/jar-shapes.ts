@@ -183,5 +183,5 @@ export const JAR_SHAPES: Record<JarShapeKey, JarShapeDef> = {
 export const DEFAULT_JAR_SHAPE: JarShapeKey = "jam";
 
 export function toJarShapeKey(value: string): JarShapeKey {
-  return value in JAR_SHAPES ? (value as JarShapeKey) : DEFAULT_JAR_SHAPE;
+  return Object.hasOwn(JAR_SHAPES, value) ? (value as JarShapeKey) : DEFAULT_JAR_SHAPE;
 }
