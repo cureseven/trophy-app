@@ -132,11 +132,13 @@
     "followingTitle": "フォロー中",
     "emptyFollowers": "まだフォロワーがいません",
     "emptyFollowing": "まだ誰もフォローしていません",
-    "searchPlaceholder": "ユーザーIDで検索",
+    "searchPlaceholder": "ユーザーIDを正確に入力",
     "noResults": "該当するユーザーが見つかりません",
-    "notFollowingYet": "まだフォローしていないユーザー",
     "following": "フォロー中",
-    "follow": "フォローする"
+    "follow": "フォローする",
+    "search": "検索",
+    "searchResult": "検索結果",
+    "searchHint": "検索を押すと、IDが完全に一致する人を探します"
   },
   "settings": {
     "title": "アカウント設定",

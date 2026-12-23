@@ -132,11 +132,13 @@
     "followingTitle": "Following",
     "emptyFollowers": "No followers yet",
     "emptyFollowing": "Not following anyone yet",
-    "searchPlaceholder": "Search by username",
+    "searchPlaceholder": "Enter an exact username",
     "noResults": "No matching users found",
-    "notFollowingYet": "Users you're not following yet",
     "following": "Following",
-    "follow": "Follow"
+    "follow": "Follow",
+    "search": "Search",
+    "searchResult": "Search result",
+    "searchHint": "Press Search to find a user with that exact username"
   },
   "settings": {
     "title": "Account settings",
