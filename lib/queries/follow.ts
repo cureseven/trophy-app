@@ -1,7 +1,6 @@
 import "server-only";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { requireUserId } from "@/lib/session";
 import { toMascotColorKey, toMascotExpressionKey, type MascotColorKey, type MascotExpressionKey } from "@/lib/mascot-presets";
 
 export async function getFollowCounts(userId: string): Promise<{ followers: number; following: number }> {
@@ -60,31 +59,6 @@ export async function getFollowers(userId: string): Promise<FollowListEntry[]> {
     isFollowedByMe: myFollowingIds.has(r.follower.id),
     mascotColor: toMascotColorKey(r.follower.mascotColor),
     mascotExpression: toMascotExpressionKey(r.follower.mascotExpression),
-  }));
-}
-
-export async function getDiscoverableUsers(): Promise<FollowListEntry[]> {
-  const currentUserId = await requireUserId();
-
-  const [users, following] = await Promise.all([
-    prisma.user.findMany({
-      where: { id: { not: currentUserId } },
-      select: { id: true, username: true, mascotColor: true, mascotExpression: true },
-    }),
-    prisma.follow.findMany({
-      where: { followerId: currentUserId },
-      select: { followingId: true },
-    }),
-  ]);
-
-  const followingIds = new Set(following.map((f) => f.followingId));
-
-  return users.map((u) => ({
-    id: u.id,
-    username: u.username,
-    isFollowedByMe: followingIds.has(u.id),
-    mascotColor: toMascotColorKey(u.mascotColor),
-    mascotExpression: toMascotExpressionKey(u.mascotExpression),
   }));
 }
 

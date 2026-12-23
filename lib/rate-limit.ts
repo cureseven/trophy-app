@@ -41,6 +41,13 @@ export const giftRateLimit = (userId: string): RateLimitRule => ({
   windowSeconds: HOUR,
 });
 
+// ユーザーIDの総当たりで一覧を作られないようにする
+export const userSearchRateLimit = (userId: string): RateLimitRule => ({
+  key: `user-search:${userId}`,
+  limit: 30,
+  windowSeconds: 15 * MINUTE,
+});
+
 // キーにはメールアドレスやIPが含まれるので、ハッシュ化して保存する
 function hashKey(key: string): string {
   return createHash("sha256").update(key).digest("hex");

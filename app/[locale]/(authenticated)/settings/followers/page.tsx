@@ -2,7 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
 import { auth } from "@/auth";
-import { getFollowers, getDiscoverableUsers } from "@/lib/queries/follow";
+import { getFollowers } from "@/lib/queries/follow";
 import { FollowListWithSearch } from "@/components/FollowListWithSearch";
 
 export default async function FollowersPage() {
@@ -13,9 +13,8 @@ export default async function FollowersPage() {
     return;
   }
 
-  const [followers, discoverableUsers, tCommon, tFollow] = await Promise.all([
+  const [followers, tCommon, tFollow] = await Promise.all([
     getFollowers(userId),
-    getDiscoverableUsers(),
     getTranslations("common"),
     getTranslations("follow"),
   ]);
@@ -29,7 +28,6 @@ export default async function FollowersPage() {
 
       <FollowListWithSearch
         entries={followers}
-        discoverableUsers={discoverableUsers}
         currentUserId={userId}
         emptyMessage={tFollow("emptyFollowers")}
       />
