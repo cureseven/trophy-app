@@ -2,6 +2,7 @@
 
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { LogOut } from "lucide-react";
 import { plainButton } from "@/components/admin/styles";
 import { adminLogoutAction } from "@/lib/actions/admin-auth";
 
@@ -21,6 +22,7 @@ export function LogoutButton() {
         })
       }
     >
+      <LogOut size={14} aria-hidden />
       ログアウト
     </button>
   );

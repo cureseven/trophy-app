@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { AuthCard } from "@/components/admin/AuthCard";
 import { PasskeyLoginButton } from "@/components/admin/PasskeyLoginButton";
 import { getAdminSession } from "@/lib/admin/session";
 
@@ -7,9 +8,8 @@ export default async function AdminLoginPage() {
     redirect("/");
   }
   return (
-    <main className="flex-1 w-full max-w-sm mx-auto px-4 py-16">
-      <h1 className="text-xl font-extrabold text-foreground mb-6 text-center">Trophy Jar 管理画面</h1>
+    <AuthCard title="Trophy Jar 管理画面">
       <PasskeyLoginButton />
-    </main>
+    </AuthCard>
   );
 }

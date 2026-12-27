@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { startAuthentication } from "@simplewebauthn/browser";
+import { Fingerprint } from "lucide-react";
 import { primaryButton } from "@/components/admin/styles";
 import { beginLoginAction, finishLoginAction } from "@/lib/actions/admin-auth";
 
@@ -39,6 +40,7 @@ export function PasskeyLoginButton() {
   return (
     <div className="flex flex-col gap-3">
       <button type="button" onClick={handleLogin} disabled={isPending} className={primaryButton}>
+        <Fingerprint size={18} aria-hidden />
         パスキーでログイン
       </button>
       {error && <p className="text-sm text-red-600">{error}</p>}

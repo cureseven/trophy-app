@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { ChevronRight, Search, Trophy } from "lucide-react";
+import { Avatar } from "@/components/admin/Avatar";
+import { PageHeader } from "@/components/admin/PageHeader";
 import { Pagination } from "@/components/admin/Pagination";
 import { card, input, primaryButton } from "@/components/admin/styles";
 import { formatDateTime, parsePage } from "@/lib/admin/format";
@@ -16,22 +19,29 @@ export default async function AdminUsersPage({
 
   return (
     <main>
-      <form method="get" className="flex gap-2 mb-4">
+      <PageHeader title="ユーザー" count={`${total} 人`} />
+      <form method="get" className={`${card} flex gap-2 mb-3`}>
         <input name="q" type="search" defaultValue={query} placeholder="ユーザーIDかメールで検索" className={input} />
         <button type="submit" className={`${primaryButton} whitespace-nowrap`}>
+          <Search size={16} aria-hidden />
           検索
         </button>
       </form>
-      <p className="text-xs text-foreground-soft mb-2">{total} 人</p>
       <ul className="space-y-2">
         {users.map((user) => (
           <li key={user.id}>
-            <Link href={`/users/${user.id}`} className={`${card} block hover:bg-background`}>
-              <p className="font-bold text-foreground break-all">{user.username}</p>
-              <p className="text-xs text-foreground-soft break-all">{user.email}</p>
-              <p className="text-xs text-foreground-soft">
-                登録 {formatDateTime(user.createdAt)} ・ トロフィー {user._count.trophies}
-              </p>
+            <Link href={`/users/${user.id}`} className={`${card} flex items-center gap-3 hover:border-accent-soft`}>
+              <Avatar name={user.username} />
+              <div className="min-w-0 flex-1">
+                <p className="font-bold text-foreground break-all">{user.username}</p>
+                <p className="text-xs text-foreground-soft break-all">{user.email}</p>
+                <p className="text-xs text-foreground-soft">登録 {formatDateTime(user.createdAt)}</p>
+              </div>
+              <span className="flex shrink-0 items-center gap-1 rounded-full bg-background-alt px-2.5 py-1 text-xs font-bold text-accent-strong">
+                <Trophy size={12} aria-label="トロフィー" />
+                {user._count.trophies}
+              </span>
+              <ChevronRight size={18} aria-hidden className="shrink-0 text-foreground-soft" />
             </Link>
           </li>
         ))}
