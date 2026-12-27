@@ -61,6 +61,29 @@ export async function getAdminUser(userId: string) {
   return prisma.user.findUnique({ where: { id: userId }, select: userSummary });
 }
 
+// 非公開のトロフィーは、タイトルとメモを返さない
+export type AdminUserTrophy = { id: string; createdAt: Date } & (
+  | { visibility: "private" }
+  | { visibility: "public" | "hidden"; title: string; memo: string | null }
+);
+
+export async function getAdminUserTrophies(userId: string, page: number): Promise<AdminUserTrophy[]> {
+  await requireAdmin();
+  const trophies = await prisma.trophy.findMany({
+    where: { userId },
+    select: { id: true, title: true, memo: true, createdAt: true, isPublic: true, hiddenByAdminAt: true },
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    skip: (page - 1) * ADMIN_PAGE_SIZE,
+    take: ADMIN_PAGE_SIZE,
+  });
+  return trophies.map(({ id, title, memo, createdAt, isPublic, hiddenByAdminAt }) => {
+    if (hiddenByAdminAt) {
+      return { id, createdAt, visibility: "hidden", title, memo };
+    }
+    return isPublic ? { id, createdAt, visibility: "public", title, memo } : { id, createdAt, visibility: "private" };
+  });
+}
+
 export type AdminTrophyFilter = "public" | "hidden";
 
 export async function getAdminTrophies(filter: AdminTrophyFilter, page: number) {
