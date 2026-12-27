@@ -48,6 +48,12 @@ export const userSearchRateLimit = (userId: string): RateLimitRule => ({
   windowSeconds: 15 * MINUTE,
 });
 
+export const adminAuthRateLimit = (ip: string): RateLimitRule => ({
+  key: `admin-auth:ip:${ip}`,
+  limit: 30,
+  windowSeconds: 15 * MINUTE,
+});
+
 // キーにはメールアドレスやIPが含まれるので、ハッシュ化して保存する
 function hashKey(key: string): string {
   return createHash("sha256").update(key).digest("hex");

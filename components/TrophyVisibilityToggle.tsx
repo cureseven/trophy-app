@@ -8,9 +8,10 @@ import { toggleTrophyVisibilityAction } from "@/lib/actions/trophy";
 type TrophyVisibilityToggleProps = {
   trophyId: string;
   initialIsPublic: boolean;
+  hiddenByAdmin: boolean;
 };
 
-export function TrophyVisibilityToggle({ trophyId, initialIsPublic }: TrophyVisibilityToggleProps) {
+export function TrophyVisibilityToggle({ trophyId, initialIsPublic, hiddenByAdmin }: TrophyVisibilityToggleProps) {
   const [isPublic, setIsPublic] = useState(initialIsPublic);
   const [isPending, startTransition] = useTransition();
   const t = useTranslations("visibility");
@@ -23,6 +24,15 @@ export function TrophyVisibilityToggle({ trophyId, initialIsPublic }: TrophyVisi
     startTransition(async () => {
       await toggleTrophyVisibilityAction(trophyId, next);
     });
+  }
+
+  if (hiddenByAdmin) {
+    return (
+      <span className="flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold bg-border/60 text-foreground-soft whitespace-nowrap">
+        <EyeOff size={14} />
+        {t("hiddenByAdmin")}
+      </span>
+    );
   }
 
   return (

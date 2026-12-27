@@ -122,7 +122,15 @@ export async function toggleTrophyVisibilityAction(trophyId: string, isPublic: b
     throw new Error((await getTranslations("actionErrors"))("trophyNotFound"));
   }
 
-  await prisma.trophy.update({ where: { id: trophyId }, data: { isPublic } });
+  // 管理者が非公開にしたトロフィーは、公開に戻せない
+  const { count } = await prisma.trophy.updateMany({
+    where: { id: trophyId, userId, ...(isPublic ? { hiddenByAdminAt: null } : {}) },
+    data: { isPublic },
+  });
+  if (count === 0) {
+    revalidatePath("/[locale]/trophies", "page");
+    return;
+  }
 
   if (isPublic) {
     const followers = await prisma.follow.findMany({
