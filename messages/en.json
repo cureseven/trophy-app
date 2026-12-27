@@ -208,7 +208,8 @@
     "public": "Visible",
     "private": "Hidden",
     "publicAria": "Public (tap to make private)",
-    "privateAria": "Private (tap to make public)"
+    "privateAria": "Private (tap to make public)",
+    "hiddenByAdmin": "Hidden by admin"
   },
   "like": {
     "likeAria": "Like",

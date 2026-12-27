@@ -208,7 +208,8 @@
     "public": "見せる",
     "private": "見せない",
     "publicAria": "公開中(タップで非公開にする)",
-    "privateAria": "非公開(タップで公開にする)"
+    "privateAria": "非公開(タップで公開にする)",
+    "hiddenByAdmin": "非公開（管理者）"
   },
   "like": {
     "likeAria": "いいねする",

@@ -73,6 +73,9 @@ model Trophy {
   mascotColor      String @default("gold")
   mascotExpression String @default("happy")
 
+  // 管理者が非公開にした日時。入っている間は、持ち主も公開に戻せない
+  hiddenByAdminAt DateTime?
+
   userId String
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -125,4 +128,51 @@ model RateLimit {
   resetAt DateTime
 
   @@index([resetAt])
+}
+
+// 管理画面(admin サブドメイン)のログインは、ユーザーのアカウントとは独立したパスキーのみ
+model AdminPasskey {
+  // credential ID (base64url)
+  id         String    @id
+  publicKey  Bytes
+  counter    BigInt    @default(0)
+  transports String[]
+  name       String
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+
+  sessions AdminSession[]
+}
+
+model AdminSession {
+  // Cookie に入れるトークンの SHA-256
+  id        String   @id
+  passkeyId String
+  expiresAt DateTime
+
+  passkey AdminPasskey @relation(fields: [passkeyId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+}
+
+model AdminChallenge {
+  id        String   @id
+  challenge String
+  expiresAt DateTime
+}
+
+// 最初のパスキーを登録するための、1回だけ使えるトークン(scripts/admin-setup.mjs で発行)
+model AdminSetupToken {
+  id        String    @id
+  expiresAt DateTime
+  usedAt    DateTime?
+}
+
+model AdminAuditLog {
+  id        String   @id @default(cuid())
+  action    String
+  target    String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
 }

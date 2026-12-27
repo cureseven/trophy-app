@@ -14,6 +14,7 @@ type TrophyCardData = {
   givenBy?: { username: string } | null;
   achievedAt: Date;
   isPublic?: boolean;
+  hiddenByAdminAt?: Date | null;
   mascotColor: string;
   mascotExpression: string;
   category: { name: string; colorHex: string } | null;
@@ -82,7 +83,11 @@ export function TrophyCard({
       </div>
       <div className="relative z-10 flex flex-col items-end gap-1.5 shrink-0">
         {showVisibilityToggle && trophy.isPublic !== undefined && (
-          <TrophyVisibilityToggle trophyId={trophy.id} initialIsPublic={trophy.isPublic} />
+          <TrophyVisibilityToggle
+            trophyId={trophy.id}
+            initialIsPublic={trophy.isPublic}
+            hiddenByAdmin={Boolean(trophy.hiddenByAdminAt)}
+          />
         )}
         {likeCount !== undefined &&
           (canLike ? (
