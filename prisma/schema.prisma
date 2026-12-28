@@ -66,6 +66,8 @@ model Trophy {
   id         String   @id @default(cuid())
   title      String
   memo       String?
+  // 贈った時のメッセージ。贈った履歴にはこちらを表示し、受け取った人の memo の編集は反映しない
+  giftMemo   String?
   achievedAt DateTime
   isPublic   Boolean  @default(true)
   createdAt  DateTime @default(now())

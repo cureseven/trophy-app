@@ -52,12 +52,14 @@ export async function giveTrophyAction(
   }
 
   const mascotSettings = await getMyMascotSettings();
+  const memo = parsed.data.memo && parsed.data.memo.length > 0 ? parsed.data.memo : null;
 
   const trophy = await prisma.trophy.create({
     data: {
       userId: targetUserId,
       title: parsed.data.title,
-      memo: parsed.data.memo && parsed.data.memo.length > 0 ? parsed.data.memo : null,
+      memo,
+      giftMemo: memo,
       achievedAt: new Date(),
       isPublic: false,
       givenByUserId: giverId,

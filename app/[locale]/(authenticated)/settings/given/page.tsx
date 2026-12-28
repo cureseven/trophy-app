@@ -61,7 +61,7 @@ export default async function GivenTrophiesPage() {
                       </Link>
                     ),
                   })}{" "}
-                  ・ {formatDate(entry.achievedAt)}
+                  ・ {formatDate(entry.givenAt)}
                 </p>
               </div>
             </li>
